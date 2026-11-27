@@ -7,7 +7,7 @@ namespace RetroIde.IntegrationTests;
 /// <remarks>2026-11-26. TEST-RETRO-014#ac-test-language-documents. Exercises the observable text, version and save behavior for the three synchronization modes.</remarks>
 public sealed partial class Phase03LanguageVersionContractTests
 {
-    private const string OriginalText = "int original;\n";
+    internal const string OriginalText = "int original;\n";
     private const string EditedText = "int changed;\n";
 
     /// <summary>Accepts each supported mode and rejects wrong versions or stale text.</summary>
@@ -32,7 +32,7 @@ public sealed partial class Phase03LanguageVersionContractTests
             await Assert.ThrowsAnyAsync<XunitException>(() => VerifyTimelineAsync(reference, timeout.Token)).ConfigureAwait(false);
     }
 
-    private static async Task VerifyTimelineAsync(IVersionProbe probe, CancellationToken token)
+    internal static async Task VerifyTimelineAsync(IVersionProbe probe, CancellationToken token)
     {
         Assert.Equal(new ServerDocument(1, OriginalText), await probe.ReadServerAsync(token).ConfigureAwait(false));
         await probe.EditAsync(EditedText, token).ConfigureAwait(false);
@@ -51,9 +51,9 @@ public sealed partial class Phase03LanguageVersionContractTests
         Assert.Equal(EditedText, await probe.ReadDiskAsync(token).ConfigureAwait(false));
     }
 
-    private sealed record ServerDocument(int Version, string Text);
+    internal sealed record ServerDocument(int Version, string Text);
 
-    private interface IVersionProbe
+    internal interface IVersionProbe
     {
         Task<ServerDocument> ReadServerAsync(CancellationToken token);
         Task<string> ReadDiskAsync(CancellationToken token);
