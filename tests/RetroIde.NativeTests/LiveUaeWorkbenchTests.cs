@@ -26,7 +26,7 @@ internal static partial class LiveUaeWorkbenchTests
                 var project = scratch.CreateSubdirectory("project");
                 var data = scratch.CreateSubdirectory("data");
                 var (preset, _) = await PrepareAsync(receipt, project, data, token).ConfigureAwait(true);
-                await WriteBuildRetryProjectAsync(project, token).ConfigureAwait(true);
+                await RemoteControlBuildRetry.WriteProjectAsync(project, RemoteControlBuildRetry.M68k, token).ConfigureAwait(true);
                 var store = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
                 var launch = await OpenNativeSessionAsync(store, data, project, reattach: false, token).ConfigureAwait(true);
                 await PrepareAttachAsync(preset, project, launch, token).ConfigureAwait(true);
@@ -93,7 +93,7 @@ internal static partial class LiveUaeWorkbenchTests
             while (!operation.CanExecute(null))
                 await Task.Delay(25, token).ConfigureAwait(true);
             if (!reattach)
-                await VerifyBuildRetryAsync(window, workbench, project, token).ConfigureAwait(true);
+                await RemoteControlBuildRetry.VerifyAsync(window, workbench, project, RemoteControlBuildRetry.M68k, token).ConfigureAwait(true);
             var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
             var command = reattach ? "project.debug.reattach" : "project.debug.start";
             workbench.View.CommandRequested += (_, request) =>

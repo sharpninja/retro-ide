@@ -13,8 +13,8 @@ namespace RetroIde.NativeTests;
 
 internal static class LiveTargetPickerTests
 {
-    /// <summary>TEST-RETRO-002#verify-ac-target-presets; TEST-RETRO-002#verify-ac-session-controls.</summary>
-    internal static async Task RunAsync(bool viceSharp, CancellationTokenSource finished)
+    /// <summary>TEST-RETRO-002#verify-ac-target-presets; TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-002#verify-ac-build-launch.</summary>
+    internal static async Task RunAsync(bool viceSharp, CancellationTokenSource finished, bool retryBuild = false)
     {
         try
         {
@@ -34,7 +34,9 @@ internal static class LiveTargetPickerTests
                 var (_, project, pin) = await LiveProviderConformance.InstallAsync(fixture, scratch,
                     target, viceSharp ? "1.0.0" : "3.10.0", token, selectForProject: false).ConfigureAwait(true);
                 var receipt = await PrepareProjectAsync(fixture, project.Path, target, viceSharp, token).ConfigureAwait(true);
-                var state = await ExercisePickerAsync(scratch, project.Path, pin, receipt, token).ConfigureAwait(true);
+                if (retryBuild)
+                    await RemoteControlBuildRetry.WriteProjectAsync(new DirectoryInfo(project.Path), RemoteControlBuildRetry.C64, token).ConfigureAwait(true);
+                var state = await ExercisePickerAsync(scratch, project.Path, pin, receipt, retryBuild, token).ConfigureAwait(true);
                 if (!viceSharp)
                 {
                     using var process = await LiveViceConformanceTests.ObserveWorkerAsync(nativeState, state.Identity.InstanceId, token).ConfigureAwait(true);
@@ -73,7 +75,7 @@ internal static class LiveTargetPickerTests
     }
 
     private static async Task<SessionState> ExercisePickerAsync(DirectoryInfo data, string project, EmulatorBundleStore.Pin pin,
-        TargetReceipt target, CancellationToken token)
+        TargetReceipt target, bool retryBuild, CancellationToken token)
     {
         var store = new WorkspaceExplorerStore(Path.Combine(data.FullName, "workspace.json"));
         await using var workbench = new WorkbenchSession(store, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
@@ -105,7 +107,21 @@ internal static class LiveTargetPickerTests
             var active = ProjectLaunchCatalog.CaptureActive(project);
             Require(active?.Preset.Id == target.Id && active.Preset.AdapterId == target.Adapter,
                 "The native preset picker persisted a different emulator target.");
-            return await OpenSelectedAsync(window, workbench, project, target, token).ConfigureAwait(true);
+            if (retryBuild)
+            {
+                await WaitAsync(() => workbench.View.StartDebuggingCommand.CanExecute(null), "enable the selected launch target", token)
+                    .ConfigureAwait(true);
+                await RemoteControlBuildRetry.VerifyAsync(window, workbench, new DirectoryInfo(project), RemoteControlBuildRetry.C64, token)
+                    .ConfigureAwait(true);
+            }
+            var opened = await OpenSelectedAsync(window, workbench, project, target, token).ConfigureAwait(true);
+            if (retryBuild)
+            {
+                var backend = window.TryGetPlatformHandle()?.HandleDescriptor
+                    ?? throw new InvalidOperationException("The native retry did not use a platform window.");
+                Console.WriteLine($"RemoteControl verified build retry on {backend} and launched the pinned VICE worker {opened.Identity.InstanceId:D}.");
+            }
+            return opened;
         }
         finally { window.Close(); }
     }

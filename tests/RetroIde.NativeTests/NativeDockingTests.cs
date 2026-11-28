@@ -56,7 +56,8 @@ internal static class NativeDockingTests
             var liveUaeStale = args is ["--live-uae-stale-open"];
             var liveUaeRecovery = args is ["--live-uae-rollback-receipt"];
             var liveViceStale = args is ["--live-vice-stale-open"];
-            var livePicker = args is ["--live-vice-picker"] or ["--live-vice-sharp-picker"];
+            var liveViceBuildRetry = args is ["--live-vice-build-retry"];
+            var livePicker = liveViceBuildRetry || args is ["--live-vice-picker"] or ["--live-vice-sharp-picker"];
             if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale &&
                 !liveUaeRecovery && !liveViceStale && !livePicker)
                 throw new ArgumentException("Use --remote-control to run without desktop keyboard or mouse input.");
@@ -71,7 +72,7 @@ internal static class NativeDockingTests
                 liveUae ? LiveUaeWorkbenchTests.RunAsync(finished) :
                 liveUaeStale || liveUaeRecovery ? LiveUaeStaleOpenTests.RunAsync(finished, verifyRecovery: liveUaeRecovery) :
                 liveViceStale ? LiveViceStaleOpenTests.RunAsync(finished) :
-                livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"], finished) :
+                livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"], finished, liveViceBuildRetry) :
                 remoteControl ? RemoteControlDockingTests.RunAsync(finished) : RunAsync(finished);
             Dispatcher.UIThread.MainLoop(finished.Token);
             result.GetAwaiter().GetResult();

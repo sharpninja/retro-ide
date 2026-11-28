@@ -7,18 +7,27 @@ using static RetroIde.NativeTests.RemoteControlWorkflowTests;
 
 namespace RetroIde.NativeTests;
 
-internal static partial class LiveUaeWorkbenchTests
+internal static class RemoteControlBuildRetry
 {
     private const string SourceFile = "main.asm";
 
-    private static async Task WriteBuildRetryProjectAsync(DirectoryInfo project, CancellationToken token)
+    internal sealed record Instruction(string Opcode, string Typo, string Operand)
     {
-        await File.WriteAllTextAsync(Path.Combine(project.FullName, SourceFile), "; UAE target fixture\n    move.l #1,d0\n", token)
+        internal string Correct => Opcode + Operand;
+        internal string Incorrect => Typo + Operand;
+    }
+
+    internal static Instruction M68k { get; } = new("move", "mvoe", ".l #1,d0");
+    internal static Instruction C64 { get; } = new("ldx", "lxd", " #1");
+
+    internal static async Task WriteProjectAsync(DirectoryInfo project, Instruction instruction, CancellationToken token)
+    {
+        await File.WriteAllTextAsync(Path.Combine(project.FullName, SourceFile), $"; Target fixture\n    {instruction.Correct}\n", token)
             .ConfigureAwait(false);
         await File.WriteAllTextAsync(Path.Combine(project.FullName, "build.ps1"),
-            """
+            $$"""
             $source = [IO.File]::ReadAllText('main.asm')
-            if (!$source.Contains('    move.l #1,d0', [StringComparison]::Ordinal)) {
+            if (!$source.Contains('    {{instruction.Correct}}', [StringComparison]::Ordinal)) {
                 [Console]::Error.WriteLine('main.asm(2,5): error B101: Bad instruction')
                 exit 7
             }
@@ -26,14 +35,16 @@ internal static partial class LiveUaeWorkbenchTests
             """, token).ConfigureAwait(false);
     }
 
-    private static async Task VerifyBuildRetryAsync(WorkbenchWindow window, WorkbenchSession workbench, DirectoryInfo project,
-        CancellationToken token)
+    internal static async Task VerifyAsync(WorkbenchWindow window, WorkbenchSession workbench, DirectoryInfo project,
+        Instruction instruction, CancellationToken token)
     {
+        if (!workbench.Layout.Focus("explorer"))
+            throw new InvalidOperationException("The native Project Explorer could not open the build source.");
         var source = await OpenBuildSourceAsync(window, workbench, token).ConfigureAwait(true);
         var editor = await EditorAsync(window, source, token).ConfigureAwait(true);
-        await EditAndSaveOpcodeAsync(window, source, editor, "mvoe", token).ConfigureAwait(true);
+        await EditAndSaveOpcodeAsync(window, source, editor, instruction.Opcode.Length, instruction.Typo, token).ConfigureAwait(true);
         var path = Path.Combine(project.FullName, SourceFile);
-        if (!(await File.ReadAllTextAsync(path, token).ConfigureAwait(true)).Contains("mvoe.l", StringComparison.Ordinal))
+        if (!(await File.ReadAllTextAsync(path, token).ConfigureAwait(true)).Contains(instruction.Incorrect, StringComparison.Ordinal))
             throw new InvalidOperationException("The fixture did not save the incorrect instruction before starting the build.");
 
         await ClickAsync(window, "project.debug.start.toolbar", token).ConfigureAwait(true);
@@ -47,8 +58,8 @@ internal static partial class LiveUaeWorkbenchTests
         editor = await EditorAsync(window, source, token).ConfigureAwait(true);
         await WaitAsync(() => editor.TextArea.Caret is { Line: 2, Column: 5 }, "open the compiler's exact source location", token)
             .ConfigureAwait(true);
-        await EditAndSaveOpcodeAsync(window, source, editor, "move", token).ConfigureAwait(true);
-        if (!(await File.ReadAllTextAsync(path, token).ConfigureAwait(true)).Contains("move.l", StringComparison.Ordinal))
+        await EditAndSaveOpcodeAsync(window, source, editor, instruction.Typo.Length, instruction.Opcode, token).ConfigureAwait(true);
+        if (!(await File.ReadAllTextAsync(path, token).ConfigureAwait(true)).Contains(instruction.Correct, StringComparison.Ordinal))
             throw new InvalidOperationException("The fixture did not save the correction in the original editor.");
         Console.WriteLine("RemoteControl edited and saved main.asm, observed Start Debugging fail, used the rendered B101 row to return to line 2 column 5, and saved the correction in the same editor.");
     }
@@ -82,9 +93,9 @@ internal static partial class LiveUaeWorkbenchTests
     }
 
     private static async Task EditAndSaveOpcodeAsync(WorkbenchWindow window, DocumentViewModel source,
-        TextEditor editor, string opcode, CancellationToken token)
+        TextEditor editor, int previousLength, string opcode, CancellationToken token)
     {
-        editor.Select(editor.Document.GetLineByNumber(2).Offset + 4, 4);
+        editor.Select(editor.Document.GetLineByNumber(2).Offset + 4, previousLength);
         if (!editor.TextArea.Focus())
             throw new InvalidOperationException("The fixture could not focus the source editor.");
         await SendAsync(window, [new RemoteInputEvent { Kind = RemoteInputKind.Text, Text = opcode }]).ConfigureAwait(true);
