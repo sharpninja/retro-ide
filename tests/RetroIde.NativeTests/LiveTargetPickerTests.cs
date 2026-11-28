@@ -114,12 +114,12 @@ internal static class LiveTargetPickerTests
                 await RemoteControlBuildRetry.VerifyAsync(window, workbench, new DirectoryInfo(project), RemoteControlBuildRetry.C64, token)
                     .ConfigureAwait(true);
             }
-            var opened = await OpenSelectedAsync(window, workbench, project, target, token).ConfigureAwait(true);
+            var opened = await OpenSelectedAsync(window, workbench, project, target, build: retryBuild || !target.Attaches, token).ConfigureAwait(true);
             if (retryBuild)
             {
                 var backend = window.TryGetPlatformHandle()?.HandleDescriptor
                     ?? throw new InvalidOperationException("The native retry did not use a platform window.");
-                Console.WriteLine($"RemoteControl verified build retry on {backend} and launched the pinned VICE worker {opened.Identity.InstanceId:D}.");
+                Console.WriteLine($"RemoteControl verified build retry on {backend} and opened the pinned {target.Id} instance {opened.Identity.InstanceId:D}.");
             }
             return opened;
         }
@@ -127,10 +127,10 @@ internal static class LiveTargetPickerTests
     }
 
     private static async Task<SessionState> OpenSelectedAsync(WorkbenchWindow window, WorkbenchSession workbench,
-        string project, TargetReceipt target, CancellationToken token)
+        string project, TargetReceipt target, bool build, CancellationToken token)
     {
-        var command = target.Attaches ? workbench.View.ReattachEmulatorCommand : workbench.View.StartDebuggingCommand;
-        var button = target.Attaches ? "project.debug.reattach.toolbar" : "project.debug.start.toolbar";
+        var command = build ? workbench.View.StartDebuggingCommand : workbench.View.ReattachEmulatorCommand;
+        var button = build ? "project.debug.start.toolbar" : "project.debug.reattach.toolbar";
         await ClickAsync(window, button, token).ConfigureAwait(true);
         var completion = command.ExecutionTask ?? throw new InvalidOperationException("The rendered emulator command did not dispatch.");
         await completion.WaitAsync(token).ConfigureAwait(true);
@@ -142,7 +142,7 @@ internal static class LiveTargetPickerTests
             state.Identity.InstanceId != Guid.Empty && (target.Expected is null || state.Identity.InstanceId == target.Expected) &&
             state.Execution == (target.Attaches ? ExecutionStatus.Running : ExecutionStatus.Paused),
             "The picker opened a different backend or reported unexpected guest execution.");
-        Require(File.Exists(Path.Combine(project, "build-complete")) == !target.Attaches,
+        Require(File.Exists(Path.Combine(project, "build-complete")) == build,
             "The picker build and attach routes did not follow the selected preset.");
         Require(state.Capabilities.Items.Any(capability => capability.Id == IMemoryPort.Capability) &&
             state.Capabilities.Items.Any(capability => capability.Id == IRegisterPort.Capability),
