@@ -12,7 +12,8 @@ internal static partial class ProductionAttachmentTests
     private const string UnconfirmedLaunchTool = "project_list_unconfirmed_emulator_launches";
 
     /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-015#ac-test-mcp-scope.</summary>
-    internal static async Task VerifyNativeLaunchRecoveryAsync(string data, string project, Guid worker, CancellationToken token)
+    internal static async Task VerifyNativeLaunchRecoveryAsync(string data, string project, Guid worker, CancellationToken token,
+        bool verifyBlockedRetry = false)
     {
         await using var desktop = new Desktop(data, remoteControl: true, captureCommands: true);
         var path = await desktop.WaitForAttachmentAsync(token).ConfigureAwait(false);
@@ -33,6 +34,17 @@ internal static partial class ProductionAttachmentTests
         Require(receipt.OperationId != Guid.Empty && receipt.Session.InstanceId == worker &&
             string.Equals(receipt.Session.AdapterId, "uae-developer", StringComparison.Ordinal),
             "The recovery receipt did not identify the retired operation's actual UAE instance.");
+        if (verifyBlockedRetry)
+        {
+            foreach (var transport in new[] { client, stdio })
+            {
+                var blocked = await StartForRootAsync(transport, projectId, token).ConfigureAwait(false);
+                Require(Code(blocked) == "unknown_outcome" &&
+                    blocked.StructuredContent!.Value.GetProperty("data").GetProperty("outstandingLaunch").GetProperty("instanceId").GetGuid() == worker,
+                    $"A retry did not identify the unreconciled UAE worker: {blocked.StructuredContent}.");
+            }
+            Console.WriteLine($"HTTP and stdio blocked a second launch while UAE {worker:D} was running.");
+        }
         input["rootId"] = Guid.NewGuid();
         var denied = await stdio.CallToolAsync(UnconfirmedLaunchTool, input, cancellationToken: token).ConfigureAwait(false);
         Require(Code(denied) == "project_not_open", "A different root could read the retired launch.");

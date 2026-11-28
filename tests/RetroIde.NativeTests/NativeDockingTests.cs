@@ -65,7 +65,8 @@ internal static class NativeDockingTests
             var liveUae = args is ["--live-uae"];
             var liveUaeProfile = args is ["--live-uae-profile-retry"];
             var liveUaeStale = args is ["--live-uae-stale-open"];
-            var liveUaeRecovery = args is ["--live-uae-rollback-receipt"];
+            var liveUaeStartup = args is ["--live-uae-startup-receipt"];
+            var liveUaeRecovery = liveUaeStartup || args is ["--live-uae-rollback-receipt"];
             var liveViceStale = args is ["--live-vice-stale-open"];
             var liveViceBuildRetry = args is ["--live-vice-build-retry"] or ["--live-vice-sharp-build-retry"];
             var liveTargetSwitch = args is ["--live-target-switch"];
@@ -83,7 +84,7 @@ internal static class NativeDockingTests
                 buildOnly ? RemoteControlBuildTests.RunAsync(finished) :
                 liveUae ? LiveUaeWorkbenchTests.RunAsync(finished) :
                 liveUaeProfile ? LiveUaeProfileRetryTests.RunAsync(finished) :
-                liveUaeStale || liveUaeRecovery ? LiveUaeStaleOpenTests.RunAsync(finished, verifyRecovery: liveUaeRecovery) :
+                liveUaeStale || liveUaeRecovery ? LiveUaeStaleOpenTests.RunAsync(finished, verifyRecovery: liveUaeRecovery, startup: liveUaeStartup) :
                 liveViceStale ? LiveViceStaleOpenTests.RunAsync(finished) :
                 liveTargetSwitch ? LiveTargetPickerTests.RunTargetSwitchAsync(finished) :
                 livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"] or ["--live-vice-sharp-build-retry"], finished, liveViceBuildRetry) :

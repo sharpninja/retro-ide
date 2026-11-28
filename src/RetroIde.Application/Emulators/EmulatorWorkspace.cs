@@ -30,7 +30,7 @@ internal sealed class EmulatorWorkspace
         _catalog = new(root);
         _store = new(root);
         _installer = new(_catalog, _store, DownloadClient);
-        _unconfirmed = new(root);
+        _unconfirmed = new(root, logger);
     }
 
     internal async Task<CatalogState> ReadAsync(CancellationToken token)
@@ -109,6 +109,9 @@ internal sealed class EmulatorWorkspace
 
     internal Task<FileStream> LockProjectAsync(Project project, CancellationToken token) =>
         BundleFileLock.OpenProjectAsync(_root, project.Path, token);
+
+    internal Task<FileStream> LockLaunchAsync(Project project, CancellationToken token) =>
+        BundleFileLock.OpenProjectAsync(_root, project.Path, token, "project-launch-locks");
 
     internal Task<ProjectLaunchCatalog.Snapshot> SelectPresetAsync(Project project, string id, string? expectedRevision, CancellationToken token) =>
         ProjectLaunchCatalog.SelectAsync(project.Path, _root, id, expectedRevision, token);
@@ -242,17 +245,34 @@ internal sealed class EmulatorWorkspace
     internal Task<UnconfirmedLaunchStore.Receipt[]> ReadUnconfirmedLaunchesAsync(Project project, CancellationToken token) =>
         Task.Run(() => _unconfirmed.Read(project.Path, token), token);
 
-    internal async Task RecordUnconfirmedLaunchAsync(Project project, Pin pin, string preset, Guid operation, SessionIdentity identity)
+    internal Task RecordUnconfirmedLaunchAsync(Project project, Pin pin, string preset, Guid operation, SessionIdentity identity) =>
+        Task.Run(() => _unconfirmed.Write(project.Path, new(operation, identity, pin, preset, DateTimeOffset.UtcNow)));
+
+    internal async Task<UnconfirmedLaunchStore.Receipt?> ReconcileLaunchesAsync(Project project, ProjectLaunchPreset preset, CancellationToken token)
     {
-        try
+        var receipts = await ReadUnconfirmedLaunchesAsync(project, token).ConfigureAwait(false);
+        foreach (var receipt in receipts)
         {
-            var receipt = new UnconfirmedLaunchStore.Receipt(operation, identity, pin, preset, DateTimeOffset.UtcNow);
-            await Task.Run(() => _unconfirmed.Write(project.Path, receipt)).ConfigureAwait(false);
+            if (!string.Equals(receipt.PresetId, preset.Id, StringComparison.Ordinal) ||
+                !await ConfirmLaunchStoppedAsync(preset.Plan, receipt, token).ConfigureAwait(false))
+                return receipt;
+
+            _unconfirmed.Remove(project.Path, receipt.OperationId);
         }
-        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        return null;
+    }
+
+    private async Task<bool> ConfirmLaunchStoppedAsync(EmulatorSessionPlan plan, UnconfirmedLaunchStore.Receipt receipt, CancellationToken token)
+    {
+        var binding = ResolveBinding(() => _store.Acquire(receipt.Pin, RuntimeInformation.RuntimeIdentifier, AdapterApi));
+        if (!binding.Succeeded)
+            return false;
+
+        try { return await EmulatorSessionCoordinator.ConfirmLaunchStoppedAsync(binding.Value, plan, receipt.Session, token).ConfigureAwait(false); }
+        catch (Exception error) when (!token.IsCancellationRequested && RuntimeFailures.CanRecover(error))
         {
-            _logger.LogWarning(error, "Could not save recovery for emulator launch {OperationId}, adapter {AdapterId}, instance {InstanceId}.",
-                operation, identity.AdapterId, identity.InstanceId);
+            ReportFailure(error);
+            return false;
         }
     }
 

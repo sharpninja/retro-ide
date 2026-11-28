@@ -4,7 +4,7 @@ using RetroIde.Emulation;
 
 namespace RetroIde.Application.Emulators;
 
-internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IDisposable
+internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IEmulatorLaunchRecovery, IDisposable
 {
     private BindingLoadContext? _context;
     private readonly IEmulatorAdapterFactory _factory;
@@ -40,6 +40,11 @@ internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IDispo
 
     public ValueTask<AdapterResult<IEmulatorSession>> OpenAsync(SessionRequest request, CancellationToken cancellationToken) =>
         _factory.OpenAsync(request, cancellationToken);
+
+    public ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, CancellationToken cancellationToken) =>
+        _factory is IEmulatorLaunchRecovery recovery
+            ? recovery.IsLaunchStoppedAsync(request, identity, cancellationToken)
+            : ValueTask.FromResult(false);
 
     public void Dispose()
     {

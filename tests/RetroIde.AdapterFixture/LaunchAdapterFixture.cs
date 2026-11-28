@@ -6,7 +6,7 @@ using RetroIde.Emulation;
 namespace RetroIde.Testing;
 
 /// <summary>Exercise the installed binding and session contracts during a controlled debug launch.</summary>
-public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
+public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory, IEmulatorLaunchRecovery
 {
     /// <summary>The adapter identity declared by the launch fixture manifest and preset.</summary>
     public const string AdapterId = "retro-launch-fixture";
@@ -23,10 +23,7 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
     public async ValueTask<AdapterResult<IEmulatorSession>> OpenAsync(SessionRequest request, CancellationToken cancellationToken)
     {
         if (request.Target is not SessionTarget.Launch launch || !File.Exists(launch.ExecutablePath) ||
-            request.ProviderSettings is not { ValueKind: JsonValueKind.Object } provider ||
-            !provider.TryGetProperty("settings", out var settings) || settings.ValueKind != JsonValueKind.Object ||
-            !settings.TryGetProperty("projectRoot", out var root) || root.ValueKind != JsonValueKind.String ||
-            root.GetString() is not { } directory || !Path.IsPathFullyQualified(directory))
+            FindProject(request) is not { } directory)
             return AdapterResult<IEmulatorSession>.Failure(new(AdapterErrorCodes.InvalidArgument, "Launch fixture settings are incomplete."));
 
         if (!File.Exists(Path.Combine(directory, "build-complete")))
@@ -45,6 +42,22 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
 
         return AdapterResult<IEmulatorSession>.Success(new FixtureSession(state, directory));
     }
+
+    /// <inheritdoc />
+    public async ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, CancellationToken cancellationToken)
+    {
+        if (FindProject(request) is not { } directory)
+            return false;
+        var state = Path.Combine(directory, "confirmed-worker-stop");
+        return File.Exists(state) && string.Equals(
+            await File.ReadAllTextAsync(state, cancellationToken).ConfigureAwait(false), identity.InstanceId.ToString("D"), StringComparison.Ordinal);
+    }
+
+    private static string? FindProject(SessionRequest request) =>
+        request.ProviderSettings is { ValueKind: JsonValueKind.Object } provider &&
+        provider.TryGetProperty("settings", out var settings) && settings.ValueKind == JsonValueKind.Object &&
+        settings.TryGetProperty("projectRoot", out var root) && root.ValueKind == JsonValueKind.String &&
+        root.GetString() is { } directory && Path.IsPathFullyQualified(directory) ? directory : null;
 
     private sealed class FixtureSession(SessionState state, string directory) : IEmulatorSession
     {

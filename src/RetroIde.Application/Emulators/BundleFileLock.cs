@@ -5,9 +5,9 @@ namespace RetroIde.Application.Emulators;
 
 internal static class BundleFileLock
 {
-    internal static Task<FileStream> OpenProjectAsync(string stateRoot, string project, CancellationToken token)
+    internal static Task<FileStream> OpenProjectAsync(string stateRoot, string project, CancellationToken token, string name = "project-locks")
     {
-        var locks = Path.Combine(Path.GetFullPath(stateRoot), "project-locks");
+        var locks = Path.Combine(Path.GetFullPath(stateRoot), name);
         Directory.CreateDirectory(locks);
         return OpenExclusiveAsync(Path.Combine(locks, ProjectKey(project) + ".lock"), token);
     }

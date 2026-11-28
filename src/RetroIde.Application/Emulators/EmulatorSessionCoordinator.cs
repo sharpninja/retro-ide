@@ -22,6 +22,27 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         }
     }
 
+    internal static async Task<bool> ConfirmLaunchStoppedAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan,
+        SessionIdentity identity, CancellationToken token)
+    {
+        using (binding)
+        {
+            var installed = binding.Installation;
+            if (ResolveTarget(installed, plan.Connection) is not SessionTarget.Launch target || !MatchesIdentity(identity, installed, target))
+                return false;
+            using var adapter = InstalledEmulatorAdapter.Load(installed);
+            var negotiated = await NegotiateAsync(adapter, installed, SessionMode.Launch, token).ConfigureAwait(false);
+            if (!negotiated.Succeeded)
+                return false;
+
+            var request = new SessionRequest(negotiated.Value, plan.ProfileId, identity.BundleId, identity.BundleVersion, target)
+            {
+                ProviderSettings = plan.ProviderSettings,
+            };
+            return await adapter.IsLaunchStoppedAsync(request, identity, token).ConfigureAwait(false);
+        }
+    }
+
     internal async Task<OpenResult> OpenAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan,
         Guid operationId, string actor, CancellationToken token)
     {
@@ -51,7 +72,16 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
             };
             var opened = await factory.OpenAsync(request, token).ConfigureAwait(false);
             if (!opened.Succeeded)
-                return OpenResult.Failure(opened.Error);
+            {
+                var error = opened.Error;
+                if (error.OutstandingLaunch is { } outstanding &&
+                    (target is not SessionTarget.Launch || !MatchesIdentity(outstanding, installed, target)))
+                {
+                    logger.LogWarning("Launch {OperationId} returned a recovery identity outside its package.", operationId);
+                    return OpenResult.Failure(error with { OutstandingLaunch = null });
+                }
+                return OpenResult.Failure(error);
+            }
 
             pending = opened.Value;
             var identity = pending.Identity;

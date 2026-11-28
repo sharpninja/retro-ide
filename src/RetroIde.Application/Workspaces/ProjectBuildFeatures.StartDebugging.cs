@@ -105,6 +105,17 @@ internal sealed partial class ProjectBuildFeatures
         projection.SetBuildBusy(true);
         try
         {
+            using var launchGate = captured.Target.Preset.Plan.Connection is EmulatorConnection.Launch
+                ? await captured.Workspace.LockLaunchAsync(captured.Project, linked.Token).ConfigureAwait(true) : null;
+            if (launchGate is not null &&
+                await captured.Workspace.ReconcileLaunchesAsync(captured.Project, captured.Target.Preset, linked.Token).ConfigureAwait(true) is { } pending)
+            {
+                var blocked = actor.Authorize(operationId, mutation: true, () => OperationResult.Failure(operationId,
+                    AdapterErrorCodes.UnknownOutcome, "Confirm the previous emulator worker has stopped before retrying this launch."));
+                return LaunchFailure(blocked.Code, blocked.Summary, build: null,
+                    blocked.Code == AdapterErrorCodes.UnknownOutcome ? pending.Session : null);
+            }
+
             if (captured.Build is null)
                 return await OpenDebugSessionAsync(captured, projection, actor, operationId, built: null, linked.Token).ConfigureAwait(true);
 
