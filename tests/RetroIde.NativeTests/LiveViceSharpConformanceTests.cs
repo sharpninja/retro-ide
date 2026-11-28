@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.Extensions.Logging;
 using RetroIde.Application.Emulators;
 using RetroIde.Emulation;
 using static RetroIde.NativeTests.LiveProviderConformance;
@@ -15,9 +16,12 @@ internal static class LiveViceSharpConformanceTests
         var scratch = Directory.CreateTempSubdirectory("retro-ide-live-vice-sharp-");
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(50));
         var token = timeout.Token;
+        using var log = LoggerFactory.Create(config => config.SetMinimumLevel(LogLevel.Warning).AddConsole(
+            options => options.LogToStandardErrorThreshold = LogLevel.Warning));
         try
         {
-            var (workspace, project, pin) = await InstallAsync(fixture, scratch, "vice-sharp", "1.0.0", token).ConfigureAwait(false);
+            var (workspace, project, pin) = await InstallAsync(fixture, scratch, "vice-sharp", "1.0.0", token,
+                logger: log.CreateLogger<EmulatorWorkspace>()).ConfigureAwait(false);
             using var settings = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(fixture, "vice-sharp.json"), token)
                 .ConfigureAwait(false));
             var provider = settings.RootElement.GetProperty("connection").Clone();

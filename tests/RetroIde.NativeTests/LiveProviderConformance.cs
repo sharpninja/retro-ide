@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 using RetroIde.Application.Emulators;
 using RetroIde.Application.Workspaces;
@@ -9,7 +10,8 @@ namespace RetroIde.NativeTests;
 internal static class LiveProviderConformance
 {
     internal static async Task<(EmulatorWorkspace Workspace, WorkspaceExplorer.Root Project, EmulatorBundleStore.Pin Pin)> InstallAsync(
-        string fixture, DirectoryInfo scratch, string bundleId, string version, CancellationToken token, bool selectForProject = true)
+        string fixture, DirectoryInfo scratch, string bundleId, string version, CancellationToken token, bool selectForProject = true,
+        ILogger? logger = null)
     {
         var emulatorRoot = scratch.CreateSubdirectory("emulators");
         var project = new WorkspaceExplorer.Root(Guid.NewGuid(), WorkspaceExplorer.RootKind.Project, scratch.CreateSubdirectory("project").FullName);
@@ -24,7 +26,7 @@ internal static class LiveProviderConformance
             var select = new EmulatorProjectSelectionStore(project.Path, emulatorRoot.FullName, bundle);
             await select.SelectAsync(pin, RuntimeInformation.RuntimeIdentifier, AdapterContract.CurrentVersion, token).ConfigureAwait(false);
         }
-        return (new EmulatorWorkspace(emulatorRoot.FullName, NullLogger.Instance), project, pin);
+        return (new EmulatorWorkspace(emulatorRoot.FullName, logger ?? NullLogger.Instance), project, pin);
     }
 
     internal static async Task InspectRawAsync(PinnedEmulatorSession session, ExecutionStatus expected, CancellationToken token)
