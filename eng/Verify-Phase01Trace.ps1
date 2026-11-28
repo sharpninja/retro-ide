@@ -29,6 +29,7 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.LiveUaeWorkbenchTests.RunAsync'
     'M:RetroIde.NativeTests.LiveUaeProfileRetryTests.RunAsync'
     'M:RetroIde.NativeTests.ProductionAttachmentTests.RunLiveUaeRestartAsync'
+    'M:RetroIde.NativeTests.ProductionAttachmentTests.RunLiveUaeIsolationAsync'
     'M:RetroIde.NativeTests.ProductionAttachmentTests.RunLiveUaeLifecycleAsync'
     'M:RetroIde.NativeTests.ProductionAttachmentTests.VerifyNativeLaunchRecoveryAsync'
     'M:RetroIde.NativeTests.LiveUaeCleanupTests.RunAsync'

@@ -42,6 +42,11 @@ internal static class NativeDockingTests
                 ProductionAttachmentTests.RunLiveUaeRestartAsync().GetAwaiter().GetResult();
                 return 0;
             }
+            if (args is ["--live-uae-isolation"])
+            {
+                ProductionAttachmentTests.RunLiveUaeIsolationAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--live-uae-lifecycle"])
             {
                 ProductionAttachmentTests.RunLiveUaeLifecycleAsync().GetAwaiter().GetResult();
