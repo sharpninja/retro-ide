@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using RetroIde.Application.Emulators;
 using RetroIde.Application.Workspaces;
 using RetroIde.Emulation;
@@ -23,7 +24,9 @@ internal static class LiveViceConformanceTests
         {
             var (workspace, project, pin) = await InstallAsync(fixture, scratch, "vice", "3.10.0", token).ConfigureAwait(false);
             using var settings = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(fixture, "vice.json"), token).ConfigureAwait(false));
-            var provider = settings.RootElement.GetProperty("connection").Clone();
+            var paused = JsonObject.Create(settings.RootElement.GetProperty("connection"))!;
+            paused["settings"]!["startRunning"] = false;
+            var provider = JsonSerializer.SerializeToElement(paused);
             var launch = new EmulatorSessionPlan("vice", new EmulatorConnection.Launch("emulator", [], SessionClosePolicy.Detach), provider);
             await using var original = Required(await workspace.OpenCapturedAsync(project, pin, launch, token).ConfigureAwait(false));
             var identity = original.InitialState.Identity;

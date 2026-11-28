@@ -21,7 +21,8 @@
       "ip4://127.0.0.1:{monitorPort}"
     ],
     "settings": {
-      "monitorPort": 0
+      "monitorPort": 0,
+      "startRunning": true
     }
   }
 }

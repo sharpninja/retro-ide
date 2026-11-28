@@ -30,6 +30,29 @@ internal sealed class ViceMonitor : IAsyncDisposable
     internal ExecutionStatus Execution => (ExecutionStatus)Volatile.Read(ref _execution);
     internal event EventHandler? Changed;
 
+    internal async Task ResumeAsync(CancellationToken cancellationToken)
+    {
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        var changed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        Changed += OnExecutionChanged;
+        try
+        {
+            _ = await ExchangeAsync(0xaa, ReadOnlyMemory<byte>.Empty, timeout.Token).ConfigureAwait(false);
+            OnExecutionChanged(this, EventArgs.Empty);
+            await changed.Task.WaitAsync(timeout.Token).ConfigureAwait(false);
+            if (!Connected || Execution != ExecutionStatus.Running)
+                throw new IOException("The VICE monitor did not confirm that the guest resumed.");
+        }
+        finally { Changed -= OnExecutionChanged; }
+
+        void OnExecutionChanged(object? sender, EventArgs args)
+        {
+            if (!Connected || Execution == ExecutionStatus.Running)
+                changed.TrySetResult();
+        }
+    }
+
     internal static async Task<ViceMonitor> ConnectAsync(int port, CancellationToken cancellationToken)
     {
         var client = new TcpClient(AddressFamily.InterNetwork) { NoDelay = true };

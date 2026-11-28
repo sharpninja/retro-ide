@@ -72,8 +72,7 @@ internal static partial class LiveTargetPickerTests
         async Task<SessionState> ActivateAsync(InstalledTarget target, bool build)
         {
             await SelectTargetAsync(window, workbench, project, target.Pin, target.Receipt, token).ConfigureAwait(true);
-            return await OpenSelectedAsync(window, workbench, project, target.Receipt, build, token, ExecutionStatus.Running)
-                .ConfigureAwait(true);
+            return await OpenSelectedAsync(window, workbench, project, target.Receipt, build, token).ConfigureAwait(true);
         }
     }
 

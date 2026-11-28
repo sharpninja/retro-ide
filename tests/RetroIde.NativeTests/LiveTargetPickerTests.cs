@@ -138,7 +138,7 @@ internal static partial class LiveTargetPickerTests
     }
 
     private static async Task<SessionState> OpenSelectedAsync(WorkbenchWindow window, WorkbenchSession workbench,
-        string project, TargetReceipt target, bool build, CancellationToken token, ExecutionStatus? expectedExecution = null)
+        string project, TargetReceipt target, bool build, CancellationToken token)
     {
         var command = build ? workbench.View.StartDebuggingCommand : workbench.View.ReattachEmulatorCommand;
         var button = build ? "project.debug.start.toolbar" : "project.debug.reattach.toolbar";
@@ -152,11 +152,10 @@ internal static partial class LiveTargetPickerTests
         Require(state.Identity.AdapterId == target.Adapter && state.Identity.BundleId == target.Id &&
             state.Identity.InstanceId != Guid.Empty && (target.Expected is null || state.Identity.InstanceId == target.Expected),
             "The picker opened a different backend or guest.");
-        var expected = expectedExecution ?? (target.Attaches ? ExecutionStatus.Running : ExecutionStatus.Paused);
-        Require(state.Execution == expected, $"The {target.Id} preset reported {state.Execution}; expected {expected}.");
+        Require(state.Execution == ExecutionStatus.Running, $"The {target.Id} preset reported {state.Execution}; expected Running.");
         Require(File.Exists(Path.Combine(project, "build-complete")) == build,
             "The picker build and attach routes did not follow the selected preset.");
-        var supportsRaw = target.Attaches || expected == ExecutionStatus.Paused;
+        var supportsRaw = target.Attaches;
         Require(state.Capabilities.Items.Any(capability => capability.Id == IMemoryPort.Capability) == supportsRaw &&
             state.Capabilities.Items.Any(capability => capability.Id == IRegisterPort.Capability) == supportsRaw,
             "The raw inspection ports did not match the selected backend's execution state.");

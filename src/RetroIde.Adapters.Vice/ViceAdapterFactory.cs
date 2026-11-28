@@ -40,6 +40,7 @@ public sealed class ViceAdapterFactory : IEmulatorAdapterFactory
         try
         {
             cancellationToken.ThrowIfCancellationRequested();
+            var resumeOnLaunch = launch is not null && ReadResumeOnLaunch(settings);
             var directory = ViceWorker.SessionDirectory(instance);
             if (launch is not null)
                 CreateDirectory(directory);
@@ -54,6 +55,8 @@ public sealed class ViceAdapterFactory : IEmulatorAdapterFactory
             var inspection = await ViceInspection.NegotiateAsync(monitor, cancellationToken).ConfigureAwait(false);
             if (!monitor.Connected || monitor.Execution != ExecutionStatus.Paused)
                 return Failure(AdapterErrorCodes.Disconnected, "The VICE monitor did not report a paused guest.");
+            if (resumeOnLaunch)
+                await monitor.ResumeAsync(cancellationToken).ConfigureAwait(false);
             var close = launch?.ClosePolicy ?? SessionClosePolicy.Detach;
             if (launch is not null && close == SessionClosePolicy.Detach)
                 await ViceWorker.StoreAsync(directory, process, port, request, cancellationToken).ConfigureAwait(false);
@@ -120,6 +123,18 @@ public sealed class ViceAdapterFactory : IEmulatorAdapterFactory
 
     private static JsonElement ReadSettings(JsonElement? settings) =>
         settings is { ValueKind: JsonValueKind.Object } provider && provider.TryGetProperty("settings", out var item) ? item : default;
+
+    private static bool ReadResumeOnLaunch(JsonElement settings)
+    {
+        if (settings.ValueKind != JsonValueKind.Object || !settings.TryGetProperty("startRunning", out var value))
+            return false;
+        return value.ValueKind switch
+        {
+            JsonValueKind.True => true,
+            JsonValueKind.False => false,
+            _ => throw new ArgumentException("VICE startRunning must be a boolean.", nameof(settings)),
+        };
+    }
 
     private static void CreateDirectory(string directory)
     {
