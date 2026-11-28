@@ -1,0 +1,76 @@
+using System.Diagnostics.CodeAnalysis;
+using System.Runtime.CompilerServices;
+using System.Text.Json;
+using RetroIde.Emulation;
+
+namespace RetroIde.Testing;
+
+/// <summary>Exercise the installed binding and session contracts during a controlled debug launch.</summary>
+public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
+{
+    /// <summary>The adapter identity declared by the launch fixture manifest and preset.</summary>
+    public const string AdapterId = "retro-launch-fixture";
+
+    /// <inheritdoc />
+    public ValueTask<AdapterResult<AdapterDescriptor>> DescribeAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        return ValueTask.FromResult(AdapterResult<AdapterDescriptor>.Success(
+            new(AdapterId, [AdapterContract.CurrentVersion], [SessionMode.Launch], ["fixture-machine"])));
+    }
+
+    /// <inheritdoc />
+    public async ValueTask<AdapterResult<IEmulatorSession>> OpenAsync(SessionRequest request, CancellationToken cancellationToken)
+    {
+        if (request.Target is not SessionTarget.Launch launch || !File.Exists(launch.ExecutablePath) ||
+            request.ProviderSettings is not { ValueKind: JsonValueKind.Object } provider ||
+            !provider.TryGetProperty("settings", out var settings) || settings.ValueKind != JsonValueKind.Object ||
+            !settings.TryGetProperty("projectRoot", out var root) || root.ValueKind != JsonValueKind.String ||
+            root.GetString() is not { } directory || !Path.IsPathFullyQualified(directory))
+            return AdapterResult<IEmulatorSession>.Failure(new(AdapterErrorCodes.InvalidArgument, "Launch fixture settings are incomplete."));
+
+        if (!File.Exists(Path.Combine(directory, "build-complete")))
+            return AdapterResult<IEmulatorSession>.Failure(new(AdapterErrorCodes.Failed, "The fixture cannot start before the build completes."));
+
+        var identity = new SessionIdentity(AdapterId, request.BundleId, request.BundleVersion, Guid.NewGuid());
+        var state = new SessionState(identity, SessionLifecycle.Connected, ExecutionStatus.Paused, 1, launch.ClosePolicy,
+            new CapabilitySnapshot(1, []), new EventCursor(identity, 1));
+        await File.WriteAllTextAsync(Path.Combine(directory, "adapter-started"), request.TargetProfileId, cancellationToken).ConfigureAwait(false);
+        return AdapterResult<IEmulatorSession>.Success(new FixtureSession(state, directory));
+    }
+
+    private sealed class FixtureSession(SessionState state, string directory) : IEmulatorSession
+    {
+        public SessionIdentity Identity => state.Identity;
+
+        public ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            return ValueTask.FromResult(AdapterResult<SessionState>.Success(state));
+        }
+
+        public async IAsyncEnumerable<SessionEvent> ReadEventsAsync(EventCursor? after,
+            [EnumeratorCancellation] CancellationToken cancellationToken)
+        {
+            await Task.Delay(TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
+            yield break;
+        }
+
+        public bool TryGetPort<TPort>(CapabilityId capability, [NotNullWhen(true)] out TPort? port)
+            where TPort : class, IEmulatorPort
+        {
+            port = null;
+            return false;
+        }
+
+        public async ValueTask<AdapterResult<SessionCloseResult>> CloseAsync(SessionCloseRequest request, CancellationToken cancellationToken)
+        {
+            if (request.Session != Identity)
+                return AdapterResult<SessionCloseResult>.Failure(new(AdapterErrorCodes.Incompatible, "The close request targets another session."));
+            await File.WriteAllTextAsync(Path.Combine(directory, "adapter-closed"), request.ActorId, cancellationToken).ConfigureAwait(false);
+            return AdapterResult<SessionCloseResult>.Success(new(request.OperationId, state.ClosePolicy));
+        }
+
+        public ValueTask DisposeAsync() => ValueTask.CompletedTask;
+    }
+}

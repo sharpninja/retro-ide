@@ -14,7 +14,7 @@ using Connection = RetroIde.IntegrationTests.GitWorkspaceStateTests.WorkspaceCon
 namespace RetroIde.IntegrationTests;
 
 /// <summary>Verifies the workbench build and debug-launch commands through the live dispatcher.</summary>
-public sealed class BuildLaunchWorkflowTests
+public sealed partial class BuildLaunchWorkflowTests
 {
     /// <summary>TEST-RETRO-002#verify-ac-build-launch. Build alone uses the captured project and keeps the selected document.</summary>
     [AvaloniaFact]

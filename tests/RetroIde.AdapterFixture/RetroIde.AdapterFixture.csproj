@@ -4,5 +4,6 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="../Support/AdapterFixtureSnapshot.cs" Link="AdapterFixtureSnapshot.cs" />
+    <ProjectReference Include="../../src/RetroIde.Emulation/RetroIde.Emulation.csproj" />
   </ItemGroup>
 </Project>
