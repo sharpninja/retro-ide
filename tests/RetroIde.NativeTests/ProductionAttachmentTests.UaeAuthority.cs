@@ -8,6 +8,8 @@ namespace RetroIde.NativeTests;
 
 internal static partial class ProductionAttachmentTests
 {
+    private const string RecoveryOwner = "native-recovery-fixture";
+
     private static async Task VerifySafeUaeRetryAsync(McpClient http, McpClient stdio, Guid project, Guid worker, CancellationToken token)
     {
         await VerifyRetryBlockedAsync(http, project, worker, token).ConfigureAwait(false);
@@ -76,13 +78,17 @@ internal static partial class ProductionAttachmentTests
         else
             await RequestWorkerStopAsync(host, path, initial.GetProperty("stateRevision").GetInt64(), token).ConfigureAwait(false);
 
+        JsonElement state;
         while (true)
         {
-            var state = await host.GetFromJsonAsync<JsonElement>(path, token).ConfigureAwait(false);
+            state = await host.GetFromJsonAsync<JsonElement>(path, token).ConfigureAwait(false);
             if (string.Equals(state.GetProperty("lifecycleState").GetString(), expected, StringComparison.Ordinal))
                 break;
             await Task.Delay(60, token).ConfigureAwait(false);
         }
+        if (expected == "faulted")
+            await RevokeAfterWorkerExitAsync(host, path, state, token).ConfigureAwait(false);
+
         var after = await host.GetFromJsonAsync<JsonElement>($"{path}/events?after=0", token).ConfigureAwait(false);
         var final = expected == "faulted" ? "worker_faulted" : "worker_stopped";
         Require(after.EnumerateArray().Any(item => string.Equals(item.GetProperty("eventType").GetString(), final, StringComparison.Ordinal)),
@@ -92,20 +98,46 @@ internal static partial class ProductionAttachmentTests
 
     private static async Task RequestWorkerStopAsync(HttpClient host, string path, long revision, CancellationToken token)
     {
-        const string owner = "native-recovery-fixture";
-        using var leaseResponse = await host.PostAsJsonAsync($"{path}/lease", new { owner, seconds = 30 }, token).ConfigureAwait(false);
-        leaseResponse.EnsureSuccessStatusCode();
-        var lease = await leaseResponse.Content.ReadFromJsonAsync<JsonElement>(token).ConfigureAwait(false);
-        Require(lease.GetProperty("accepted").GetBoolean(), "The host did not release the interrupted launch lease.");
+        var leaseId = await AcquireRecoveryLeaseAsync(host, path, token).ConfigureAwait(false);
         var key = new { value = $"recover-{Guid.NewGuid():N}" };
         using var stopResponse = await host.PostAsJsonAsync($"{path}/stop", new
         {
-            leaseId = lease.GetProperty("lease").GetProperty("id"), leaseOwner = owner, expectedRevision = revision,
+            leaseId, leaseOwner = RecoveryOwner, expectedRevision = revision,
             idempotencyKey = key, correlationId = key,
         }, token).ConfigureAwait(false);
         stopResponse.EnsureSuccessStatusCode();
         var stopped = await stopResponse.Content.ReadFromJsonAsync<JsonElement>(token).ConfigureAwait(false);
         Require(stopped.GetProperty("accepted").GetBoolean(), "The original UAE worker did not accept its authenticated stop.");
+    }
+
+    private static async Task RevokeAfterWorkerExitAsync(HttpClient host, string path, JsonElement exited, CancellationToken token)
+    {
+        var leaseId = await AcquireRecoveryLeaseAsync(host, path, token).ConfigureAwait(false);
+        using var response = await host.PostAsJsonAsync($"{path}/lease/revoke", new { leaseId, owner = RecoveryOwner }, token).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        var revoked = await response.Content.ReadFromJsonAsync<JsonElement>(token).ConfigureAwait(false);
+        Require(revoked.GetProperty("accepted").GetBoolean(), "The host rejected the post-exit fixture lease revocation.");
+
+        var revision = exited.GetProperty("stateRevision").GetInt64();
+        var exitCursor = exited.GetProperty("eventCursor").GetProperty("value").GetInt64();
+        var events = await host.GetFromJsonAsync<JsonElement>($"{path}/events?after={exitCursor - 1}", token).ConfigureAwait(false);
+        var exit = events[0];
+        var latest = events[events.GetArrayLength() - 1];
+        Require(string.Equals(exit.GetProperty("eventType").GetString(), "worker_faulted", StringComparison.Ordinal) &&
+            string.Equals(latest.GetProperty("eventType").GetString(), "lease_revoked", StringComparison.Ordinal) &&
+            latest.GetProperty("cursor").GetProperty("value").GetInt64() > exitCursor &&
+            exit.GetProperty("stateRevision").GetInt64() == revision && latest.GetProperty("stateRevision").GetInt64() == revision,
+            "The authoritative ledger did not place the lease revocation after the worker exit at the same revision.");
+        Console.WriteLine($"Native UAE confirmed worker_faulted before lease_revoked at revision {revision}.");
+    }
+
+    private static async Task<JsonElement> AcquireRecoveryLeaseAsync(HttpClient host, string path, CancellationToken token)
+    {
+        using var response = await host.PostAsJsonAsync($"{path}/lease", new { owner = RecoveryOwner, seconds = 30 }, token).ConfigureAwait(false);
+        response.EnsureSuccessStatusCode();
+        var lease = await response.Content.ReadFromJsonAsync<JsonElement>(token).ConfigureAwait(false);
+        Require(lease.GetProperty("accepted").GetBoolean(), "The host did not release the interrupted launch lease.");
+        return lease.GetProperty("lease").GetProperty("id");
     }
 
     private static async Task<JsonElement> ReadWorkerStateAsync(HttpClient host, Guid worker, string expected, CancellationToken token)
