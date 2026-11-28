@@ -5,31 +5,31 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{827E0CD3-B72D-47B6-A68D-7590B98EB39B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Application", "src\RetroIde.Application\RetroIde.Application.csproj", "{86BAB53C-9E8F-4F25-A273-5FD19C59D637}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Application", "src/RetroIde.Application/RetroIde.Application.csproj", "{86BAB53C-9E8F-4F25-A273-5FD19C59D637}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Mcp.Stdio", "src\RetroIde.Mcp.Stdio\RetroIde.Mcp.Stdio.csproj", "{6C9F6035-0196-48D6-8302-3E34B368A5DA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Mcp.Stdio", "src/RetroIde.Mcp.Stdio/RetroIde.Mcp.Stdio.csproj", "{6C9F6035-0196-48D6-8302-3E34B368A5DA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Mcp", "src\RetroIde.Mcp\RetroIde.Mcp.csproj", "{5987E118-F621-4E40-A111-D5E037EECDA5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Mcp", "src/RetroIde.Mcp/RetroIde.Mcp.csproj", "{5987E118-F621-4E40-A111-D5E037EECDA5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Workbench", "src\RetroIde.Workbench\RetroIde.Workbench.csproj", "{5864DEA4-466E-4845-B118-57255555060A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Workbench", "src/RetroIde.Workbench/RetroIde.Workbench.csproj", "{5864DEA4-466E-4845-B118-57255555060A}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.IntegrationTests", "tests\RetroIde.IntegrationTests\RetroIde.IntegrationTests.csproj", "{72219DEE-46AE-4475-9D7C-9B1494D394FF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.IntegrationTests", "tests/RetroIde.IntegrationTests/RetroIde.IntegrationTests.csproj", "{72219DEE-46AE-4475-9D7C-9B1494D394FF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.UnitTests", "tests\RetroIde.UnitTests\RetroIde.UnitTests.csproj", "{DA3961FA-DF03-4C5C-900B-ADBA33BA9FF2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.UnitTests", "tests/RetroIde.UnitTests/RetroIde.UnitTests.csproj", "{DA3961FA-DF03-4C5C-900B-ADBA33BA9FF2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.NativeTests", "tests\RetroIde.NativeTests\RetroIde.NativeTests.csproj", "{49F2882E-AD8E-44BF-87C1-80C8505691BD}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.NativeTests", "tests/RetroIde.NativeTests/RetroIde.NativeTests.csproj", "{49F2882E-AD8E-44BF-87C1-80C8505691BD}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.AdapterFixture", "tests\RetroIde.AdapterFixture\RetroIde.AdapterFixture.csproj", "{83C8163B-F2F4-4155-B316-24C28DEF2736}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.AdapterFixture", "tests/RetroIde.AdapterFixture/RetroIde.AdapterFixture.csproj", "{83C8163B-F2F4-4155-B316-24C28DEF2736}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.LspFixture", "tests\RetroIde.LspFixture\RetroIde.LspFixture.csproj", "{5D373D89-0BE4-4A74-B04B-9B638ABA542B}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.LspFixture", "tests/RetroIde.LspFixture/RetroIde.LspFixture.csproj", "{5D373D89-0BE4-4A74-B04B-9B638ABA542B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Emulation", "src\RetroIde.Emulation\RetroIde.Emulation.csproj", "{A040F59D-25F9-46F1-B5FC-0E099214D04A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Emulation", "src/RetroIde.Emulation/RetroIde.Emulation.csproj", "{A040F59D-25F9-46F1-B5FC-0E099214D04A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.Vice", "src\RetroIde.Adapters.Vice\RetroIde.Adapters.Vice.csproj", "{EC36CB49-727E-429E-8589-3595B5E752BF}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.Vice", "src/RetroIde.Adapters.Vice/RetroIde.Adapters.Vice.csproj", "{EC36CB49-727E-429E-8589-3595B5E752BF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.ViceSharp", "src\RetroIde.Adapters.ViceSharp\RetroIde.Adapters.ViceSharp.csproj", "{41BF50F0-74D2-49DA-913B-05C9C9103DBA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.ViceSharp", "src/RetroIde.Adapters.ViceSharp/RetroIde.Adapters.ViceSharp.csproj", "{41BF50F0-74D2-49DA-913B-05C9C9103DBA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

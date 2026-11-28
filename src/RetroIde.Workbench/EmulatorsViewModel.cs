@@ -8,6 +8,7 @@ using RetroIde.Application.Workspaces;
 using Bucket = RetroIde.Application.Emulators.EmulatorWorkspace.BucketState;
 using Installed = RetroIde.Application.Emulators.EmulatorWorkspace.InstalledState;
 using Pin = RetroIde.Application.Emulators.EmulatorBundleStore.Pin;
+using Preset = RetroIde.Application.Workspaces.ProjectLaunchCatalog.Choice;
 using Project = RetroIde.Application.Workspaces.WorkspaceExplorer.Root;
 using Release = RetroIde.Application.Emulators.EmulatorWorkspace.ReleaseState;
 
@@ -40,6 +41,10 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
     [ObservableProperty] public partial Installed? SelectedInstallation { get; set; }
     [ObservableProperty] public partial Project[] Projects { get; private set; } = [];
     [ObservableProperty] public partial Project? SelectedProject { get; set; }
+    [ObservableProperty] public partial Preset[] LaunchPresets { get; private set; } = [];
+    [ObservableProperty] public partial Preset? SelectedLaunchPreset { get; set; }
+    [ObservableProperty] public partial Preset? ActiveLaunchPreset { get; private set; }
+    [ObservableProperty] public partial string? ActiveLaunchRevision { get; private set; }
     [ObservableProperty] public partial Pin? ActivePin { get; private set; }
     [ObservableProperty] public partial EmulatorWorkspace.ProjectBinding? ActiveBinding { get; private set; }
     [ObservableProperty] public partial Pin[] PreviousPins { get; private set; } = [];
@@ -55,6 +60,10 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
     partial void OnSelectedProjectChanged(Project? value)
     {
         _projectSelectionRevision++;
+        LaunchPresets = [];
+        SelectedLaunchPreset = null;
+        ActiveLaunchPreset = null;
+        ActiveLaunchRevision = null;
         ActivePin = null;
         ActiveBinding = null;
         PreviousPins = [];
@@ -101,6 +110,10 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
     private Task SelectAsync(CancellationToken token) =>
         ChangeAsync(_registry.Emulators.Select, new(SelectedProject!.Id, SelectedInstallation!.Pin), token);
 
+    [RelayCommand(CanExecute = nameof(CanUsePreset))]
+    private Task UsePresetAsync(CancellationToken token) =>
+        ChangeAsync(_registry.Emulators.UsePreset, new(SelectedProject!.Id, SelectedLaunchPreset!.Id, ActiveLaunchRevision), token);
+
     [RelayCommand(CanExecute = nameof(CanRollback))]
     private Task RollbackAsync(CancellationToken token) =>
         ChangeAsync(_registry.Emulators.Rollback, new(SelectedProject!.Id, SelectedPrevious!), token);
@@ -119,6 +132,8 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
         string.Equals(installed.Pin.Bundle, release.Pin.Bundle, StringComparison.Ordinal) &&
         !string.Equals(installed.Pin.Version, release.Pin.Version, StringComparison.Ordinal);
     private bool CanSelect() => IsAvailable() && SelectedProject is not null && SelectedInstallation is { IsCompatible: true };
+    private bool CanUsePreset() => IsAvailable() && SelectedProject is not null && SelectedLaunchPreset is { } selection &&
+        LaunchPresets.Contains(selection);
     private bool CanRollback() => IsAvailable() && SelectedProject is not null && SelectedPrevious is { } pin &&
         Installations.Any(installed => installed.Pin == pin && installed.IsCompatible);
 
@@ -132,6 +147,7 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
         UpdateCommand.NotifyCanExecuteChanged();
         RemoveCommand.NotifyCanExecuteChanged();
         SelectCommand.NotifyCanExecuteChanged();
+        UsePresetCommand.NotifyCanExecuteChanged();
         RollbackCommand.NotifyCanExecuteChanged();
     }
 
@@ -198,6 +214,19 @@ internal sealed partial class EmulatorsViewModel : DockedToolViewModel
         ActiveBinding = read?.Binding;
         PreviousPins = read?.Selection?.Previous.ToArray() ?? [];
         SelectedPrevious = PreviousPins.FirstOrDefault(pin => pin == previous) ?? PreviousPins.FirstOrDefault();
+        if (selected is null)
+            return;
+
+        var presets = Data<ProjectLaunchCatalog.Snapshot>(await SendAsync(_registry.Emulators.ListPresets,
+            new EmulatorFeatures.ListPresetsInput(selected.Id), token).ConfigureAwait(true));
+        if (revision != _projectSelectionRevision)
+            return;
+        var selectedId = SelectedLaunchPreset?.Id ?? presets?.ActivePreset?.Id;
+        LaunchPresets = presets?.Presets ?? [];
+        ActiveLaunchPreset = presets?.ActivePreset;
+        ActiveLaunchRevision = presets?.ActiveRevision;
+        SelectedLaunchPreset = LaunchPresets.FirstOrDefault(preset => string.Equals(preset.Id, selectedId, StringComparison.Ordinal))
+            ?? LaunchPresets.FirstOrDefault();
     }
 
     internal void CancelPending()

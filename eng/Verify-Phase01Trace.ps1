@@ -1,7 +1,7 @@
 param(
     [ValidateSet('Release', 'Debug')][string]$Configuration = 'Release',
     [string]$QBrainExport,
-    [ValidateSet('01', '02', '03', '04')][string]$ThroughPhase = '01'
+    [ValidateSet('01', '02', '03', '04', '05')][string]$ThroughPhase = '01'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -12,7 +12,7 @@ $productProjects = @(
     'src/RetroIde.Mcp.Stdio'
     'src/RetroIde.Workbench'
 )
-if ($ThroughPhase -eq '04') {
+if ($ThroughPhase -ge '04') {
     $productProjects += 'src/RetroIde.Emulation'
 }
 $nativeEntryPoints = @(
@@ -25,6 +25,10 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.RemoteControlLanguageEditorTests.RunServerEditsAsync'
     'M:RetroIde.NativeTests.RemoteControlLanguageEditorTests.RunCapabilitiesAsync'
     'M:RetroIde.NativeTests.RemoteControlWorkflowTests.RunAsync'
+    'M:RetroIde.NativeTests.RemoteControlBuildTests.VerifyAsync'
+    'M:RetroIde.NativeTests.LiveUaeWorkbenchTests.RunAsync'
+    'M:RetroIde.NativeTests.LiveViceConformanceTests.RunAsync'
+    'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync'
 )
 $loaded = @{}
 function Get-ProjectXml([string]$ProjectPath) {
@@ -154,7 +158,7 @@ if ($PSBoundParameters.ContainsKey('QBrainExport')) {
     if ([string]::IsNullOrWhiteSpace($export)) { throw 'The supplied QBrain export is empty.' }
 }
 $knownCriteria = @{}
-foreach ($phase in '01', '02', '03', '04') {
+foreach ($phase in '01', '02', '03', '04', '05') {
     $projection = Get-Content -LiteralPath (Join-Path $root "docs/requirements/phase-$phase-test-criteria.yaml") -Raw
     $projected = foreach ($requirement in [regex]::Matches($projection, '(?ms)^    - id: (TEST-RETRO-\d+)\r?\n(.*?)(?=^    - id:|^  \w+:|\z)')) {
         foreach ($criterion in [regex]::Matches($requirement.Groups[2].Value, '(?m)^      - id: ([a-z0-9-]+)\r?$')) {

@@ -1,7 +1,21 @@
+using System.Security.Cryptography;
+using System.Text;
+
 namespace RetroIde.Application.Emulators;
 
 internal static class BundleFileLock
 {
+    internal static Task<FileStream> OpenProjectAsync(string stateRoot, string project, CancellationToken token)
+    {
+        var locks = Path.Combine(Path.GetFullPath(stateRoot), "project-locks");
+        Directory.CreateDirectory(locks);
+        var identity = Path.TrimEndingDirectorySeparator(Path.GetFullPath(project));
+        if (OperatingSystem.IsWindows())
+            identity = identity.Replace('\\', '/').ToUpperInvariant();
+        var name = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(identity))) + ".lock";
+        return OpenExclusiveAsync(Path.Combine(locks, name), token);
+    }
+
     internal static bool IsContended(IOException error)
     {
         const int WindowsSharingViolation = unchecked((int)0x80070020);

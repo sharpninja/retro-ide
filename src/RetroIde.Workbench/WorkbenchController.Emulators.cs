@@ -53,6 +53,8 @@ public sealed partial class WorkbenchController
             EmulatorFeatures.BundleInput bundle => Route(tools.Install, bundle) || Route(tools.RemoveBundle, bundle),
             EmulatorFeatures.UpdateInput update => Route(tools.Update, update),
             EmulatorFeatures.ProjectInput project => Route(tools.Selection, project),
+            EmulatorFeatures.ListPresetsInput presets => Route(tools.ListPresets, presets),
+            EmulatorFeatures.PresetInput preset => Route(tools.UsePreset, preset),
             EmulatorFeatures.SelectionInput pin => Route(tools.Select, pin) || Route(tools.Rollback, pin),
             _ => false,
         };

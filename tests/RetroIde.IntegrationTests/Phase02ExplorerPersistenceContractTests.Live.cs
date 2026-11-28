@@ -180,30 +180,25 @@ public sealed partial class Phase02ExplorerPersistenceContractTests
 
     private static FeatureRegistration MakeDeferredListing(WorkbenchSession session, TaskCompletionSource captured, TaskCompletionSource resume)
     {
-        var explorer = Assert.IsAssignableFrom<object>(Read(session.Registry, "Explorer"));
-        var original = Assert.IsAssignableFrom<FeatureRegistration>(Read(explorer, "ReadChildren"));
-        var prepare = Assert.IsAssignableFrom<Delegate>(Read(original, "PrepareAsync"));
-        var result = prepare.Method.ReturnType.GenericTypeArguments.Single();
-        var input = original.GetType().GenericTypeArguments.Single();
-        var factory = Assert.IsAssignableFrom<MethodInfo>(typeof(Phase02ExplorerPersistenceContractTests).GetMethod(nameof(WrapListing),
-            BindingFlags.Static | BindingFlags.NonPublic));
-        return Assert.IsAssignableFrom<FeatureRegistration>(factory.MakeGenericMethod(input, result).Invoke(null, [original, prepare, captured, resume]));
-    }
+        return Defer(session.Registry.Explorer.ReadChildren);
 
-    private static FeatureRegistration WrapListing<TInput, TResult>(FeatureRegistration original, Delegate prepare,
-        TaskCompletionSource captured, TaskCompletionSource resume) where TInput : class
-    {
-        var actual = Assert.IsType<Func<TInput, IWorkbenchRegistration, CancellationToken, Task<TResult>>>(prepare);
-        Func<TInput, IWorkbenchRegistration, CancellationToken, Task<TResult>> delay = async (input, view, token) =>
+        Feature<T> Defer<T>(Feature<T> original) where T : class
         {
-            var listing = await actual(input, view, token).ConfigureAwait(false);
-            captured.SetResult();
-            await resume.Task.WaitAsync(token).ConfigureAwait(false);
-            return listing;
-        };
-        var output = Assert.IsAssignableFrom<Type>(Read(original, "DataType"));
-        return Assert.IsAssignableFrom<FeatureRegistration>(Activator.CreateInstance(original.GetType(), Access, binder: null,
-            [original.Id, original.ToolName, original.Description, delay, output, false], culture: null));
+            var prepare = original.PrepareAsync;
+            Assert.NotNull(prepare);
+            var dataType = original.DataType;
+            Assert.NotNull(dataType);
+            return new Feature<T>(original.Id, original.ToolName, original.Description, DelayAsync, dataType,
+                original.IsMutation, original.SupportsBackground);
+
+            async Task<FeatureOutcome> DelayAsync(T input, IWorkbenchRegistration view, ActorGrant actor, Guid operationId, CancellationToken token)
+            {
+                var listing = await prepare(input, view, actor, operationId, token).ConfigureAwait(false);
+                captured.SetResult();
+                await resume.Task.WaitAsync(token).ConfigureAwait(false);
+                return listing;
+            }
+        }
     }
 
     private sealed class Attachment(LoopbackMcpHost host, HttpClient http, McpClient client) : IAsyncDisposable

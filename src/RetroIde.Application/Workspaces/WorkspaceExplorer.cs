@@ -320,7 +320,7 @@ internal sealed class WorkspaceExplorer
     internal static bool TraversesLink(string root, string relative)
     {
         var path = root;
-        foreach (var segment in relative.Split(Path.DirectorySeparatorChar))
+        foreach (var segment in relative.Split([Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar], StringSplitOptions.RemoveEmptyEntries))
         {
             path = Path.Combine(path, segment);
             if (File.GetAttributes(path).HasFlag(FileAttributes.ReparsePoint))

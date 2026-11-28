@@ -13,7 +13,7 @@ internal sealed record ProjectLaunchPreset(string Id, string Label, string Machi
         return document is null ? null : Parse(document.RootElement);
     }
 
-    private static ProjectLaunchPreset? Parse(JsonElement root)
+    internal static ProjectLaunchPreset? Parse(JsonElement root)
     {
         if (!ProjectConfiguration.IsVersionOne(root) ||
             ProjectConfiguration.ReadText(root, "id") is not { } id ||

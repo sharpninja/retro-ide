@@ -310,7 +310,7 @@ public sealed class FeatureRegistry
             Git.ExportPatch, Git.ReviewPatch, Git.ApplyPatch,
             Emulators.List, Emulators.Configure, Emulators.Refresh, Emulators.Remove,
             Emulators.Inventory, Emulators.Install, Emulators.Update, Emulators.RemoveBundle,
-            Emulators.Selection, Emulators.Select, Emulators.Rollback,
+            Emulators.Selection, Emulators.Select, Emulators.Rollback, Emulators.ListPresets, Emulators.UsePreset,
             Projects.Build, Projects.StartDebugging, Projects.Reattach);
     }
 

@@ -1,5 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Pin = RetroIde.Application.Emulators.EmulatorBundleStore.Pin;
@@ -13,7 +11,6 @@ internal sealed partial class EmulatorProjectSelectionStore(string projectRoot, 
     private const int CurrentSchema = 1;
     private const int MaximumBytes = 1024 * 1024;
     private readonly string _project = Path.TrimEndingDirectorySeparator(Path.GetFullPath(projectRoot));
-    private readonly string _locks = Path.Combine(Path.GetFullPath(stateRoot), "project-locks");
 
     internal Snapshot? Read()
     {
@@ -73,10 +70,7 @@ internal sealed partial class EmulatorProjectSelectionStore(string projectRoot, 
         pin = pin.Normalized();
         if (!Directory.Exists(_project))
             throw new DirectoryNotFoundException("The selected project folder no longer exists.");
-        Directory.CreateDirectory(_locks);
-        var identity = OperatingSystem.IsWindows() ? _project.Replace('\\', '/').ToUpperInvariant() : _project;
-        var name = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(identity))) + ".lock";
-        using var access = await BundleFileLock.OpenExclusiveAsync(Path.Combine(_locks, name), cancellationToken).ConfigureAwait(false);
+        using var access = await BundleFileLock.OpenProjectAsync(stateRoot, _project, cancellationToken).ConfigureAwait(false);
         var current = Read();
         if (requirePrevious && (current is null || !current.Previous.Contains(pin)))
             throw new InvalidOperationException("The selected bundle is not in this project's previous selections.");
@@ -123,13 +117,13 @@ internal sealed partial class EmulatorProjectSelectionStore(string projectRoot, 
         }
     }
 
-    private static bool ExistsAs(string path, bool directoryExpected)
+    internal static bool ExistsAs(string path, bool directoryExpected)
     {
         try
         {
             var attributes = File.GetAttributes(path);
             if (attributes.HasFlag(FileAttributes.ReparsePoint) || attributes.HasFlag(FileAttributes.Directory) != directoryExpected)
-                throw new InvalidDataException("The emulator project selection path has an unexpected file type.");
+                throw new InvalidDataException("The emulator project configuration path has an unexpected file type.");
             return true;
         }
         catch (Exception error) when (error is FileNotFoundException or DirectoryNotFoundException) { return false; }

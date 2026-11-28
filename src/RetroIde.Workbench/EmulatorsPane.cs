@@ -15,6 +15,8 @@ internal static class EmulatorsPane
     private const string Releases = "emulator.pane.releases";
     private const string Installed = "emulator.pane.installed";
     private const string Project = "emulator.pane.project";
+    private const string LaunchPreset = "emulator.pane.launch-preset";
+    private const string ActiveLaunchPreset = "emulator.pane.active-launch-preset";
     private const string Previous = "emulator.pane.previous";
     private const string Active = "emulator.pane.active";
     private const string BindingReady = "emulator.pane.binding-ready";
@@ -24,7 +26,7 @@ internal static class EmulatorsPane
     private const string Incompatible = "emulator.pane.incompatible";
 
     internal static readonly string[] TextSlugs =
-        [Buckets, BucketId, Repository, Configuration, Releases, Installed, Project, Previous, Active, Incompatible,
+        [Buckets, BucketId, Repository, Configuration, Releases, Installed, Project, LaunchPreset, ActiveLaunchPreset, Previous, Active, Incompatible,
          BindingReady, BindingUnavailable, BindingIncompatible, VerifiedProfiles,
          "emulator.pane.result-invalid"];
 
@@ -93,6 +95,20 @@ internal static class EmulatorsPane
         pane.Children.Add(Picker(pane, view, Project, "emulator.projects.items",
             () => view.Projects, () => view.SelectedProject, value => view.SelectedProject = value,
             value => ProjectLabel(value.Path)));
+        pane.Children.Add(Picker(pane, view, LaunchPreset, "emulator.project.presets.items",
+            () => view.LaunchPresets, () => view.SelectedLaunchPreset, value => view.SelectedLaunchPreset = value,
+            value => (value.Label, value.MachineId)));
+        pane.Children.Add(Action(pane, WorkbenchCommands.UseEmulatorLaunchPreset, view.UsePresetCommand, locale));
+        var preset = new TextBlock { TextWrapping = TextWrapping.Wrap };
+        Avalonia.Automation.AutomationProperties.SetAutomationId(preset, "emulator.project.preset.active");
+        var presetSection = Labelled(preset, locale, ActiveLaunchPreset);
+        Watch(pane, view, () =>
+        {
+            preset.Text = view.ActiveLaunchPreset?.Label;
+            presetSection.IsVisible = view.ActiveLaunchPreset is not null;
+        });
+        pane.Children.Add(presetSection);
+
         var active = new TextBlock { TextWrapping = TextWrapping.Wrap };
         Avalonia.Automation.AutomationProperties.SetAutomationId(active, "emulator.project.active");
         Watch(pane, view, () =>

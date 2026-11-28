@@ -1,0 +1,11 @@
+# Phase 05 test-criterion IDs from the effective QBrain requirements.
+payload:
+  result:
+    testing:
+    - id: TEST-RETRO-002
+      acceptanceCriteria:
+      - id: verify-ac-target-presets
+      - id: verify-ac-build-launch
+      - id: verify-ac-session-controls
+      - id: verify-ac-profile-contract
+      - id: verify-ac-capability-negotiation

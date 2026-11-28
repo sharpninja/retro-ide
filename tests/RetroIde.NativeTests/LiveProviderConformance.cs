@@ -30,6 +30,9 @@ internal static class LiveProviderConformance
         if (state.Execution != expected || state.Capabilities.Items.Any(item => item.Id == IMachineDescriptorPort.Capability))
             throw new InvalidOperationException("The installed binding did not report the expected raw inspection mode.");
         var scope = new SessionOperation(state.Identity, Guid.NewGuid(), "provider-probe", state.StateRevision);
+        var descriptor = await session.Control.DescribeMachineAsync(scope, token).ConfigureAwait(false);
+        if (descriptor.Succeeded || !string.Equals(descriptor.Error.Code, AdapterErrorCodes.Unsupported, StringComparison.Ordinal))
+            throw new InvalidOperationException("The raw provider did not distinguish unsupported machine descriptions.");
         var read = new MemoryReadRequest(scope, new MemoryAddress("main", 0xfffc), 4);
         var memory = Required(await session.Control.ReadMemoryAsync(read, token).ConfigureAwait(false));
         if (memory.Data.Length != 4 || memory.Scope != scope || memory.Address != read.Address)

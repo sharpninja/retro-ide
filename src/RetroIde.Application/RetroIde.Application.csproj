@@ -1,5 +1,9 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
+    <EmbeddedResource Include="../../profiles/*.json" Exclude="../../profiles/*.schema.json"
+                      LogicalName="RetroIde.Profiles.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="../RetroIde.Emulation/RetroIde.Emulation.csproj" />
   </ItemGroup>
   <ItemGroup>

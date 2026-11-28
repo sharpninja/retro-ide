@@ -135,6 +135,7 @@ internal static class WorkbenchCommands
     public static readonly CommandDescriptor RemoveEmulatorBundle = Create("emulator.bundle.remove", "Ctrl+Alt+Shift+D7");
     public static readonly CommandDescriptor SelectEmulatorBundle = Create("emulator.project.select", "Ctrl+Alt+Shift+D8");
     public static readonly CommandDescriptor RollbackEmulatorBundle = Create("emulator.project.rollback", "Ctrl+Alt+Shift+D9");
+    public static readonly CommandDescriptor UseEmulatorLaunchPreset = Create("emulator.project.preset.use", "Ctrl+Alt+Shift+D0");
 
     // A document key binding can be active inside a main or floating workbench window.
     // All commands in this catalog can share that input route, so check them together.
@@ -157,7 +158,7 @@ internal static class WorkbenchCommands
             LanguageActions, LanguageOpenResult, LanguageApply, OpenLanguageServers, OpenProblems, LanguageConfigureServer, LanguageRefreshServers,
             LanguageStopServer, LanguageRestartServer, LanguageRemoveServer, LanguageServerOutput, OpenLanguageProblem, LanguageApplyServerEdit, LanguageDeclineServerEdit,
             OpenEmulators, ReloadEmulators, ConfigureEmulatorBucket, RefreshEmulatorBucket, RemoveEmulatorBucket, InstallEmulatorBundle,
-            UpdateEmulatorBundle, RemoveEmulatorBundle, SelectEmulatorBundle, RollbackEmulatorBundle];
+            UpdateEmulatorBundle, RemoveEmulatorBundle, SelectEmulatorBundle, RollbackEmulatorBundle, UseEmulatorLaunchPreset];
 
     internal static void ValidateBundledResources()
     {

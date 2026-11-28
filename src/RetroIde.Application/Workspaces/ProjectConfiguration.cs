@@ -4,7 +4,7 @@ namespace RetroIde.Application.Workspaces;
 
 internal static class ProjectConfiguration
 {
-    private const int MaximumConfigurationBytes = 64 * 1024;
+    internal const int MaximumConfigurationBytes = 64 * 1024;
 
     internal static async Task<JsonDocument?> ReadAsync(string directory, string relativePath, CancellationToken token)
     {

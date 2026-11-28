@@ -9,7 +9,7 @@ namespace RetroIde.NativeTests;
 
 internal static class LiveViceConformanceTests
 {
-    /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-017#ac-test-machine-descriptor-contract.</summary>
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-002#verify-ac-capability-negotiation; TEST-RETRO-017#ac-test-machine-descriptor-contract.</summary>
     internal static async Task RunAsync()
     {
         var fixture = Environment.GetEnvironmentVariable("RETRO_IDE_VICE_TEST_ROOT")
