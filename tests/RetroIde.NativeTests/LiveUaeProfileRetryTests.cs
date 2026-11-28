@@ -64,13 +64,13 @@ internal static class LiveUaeProfileRetryTests
             await ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
             var source = await OpenProfileAsync(window, workbench, token).ConfigureAwait(true);
             var rejected = await StartAsync(window, workbench, token).ConfigureAwait(true);
+            var instances = Path.Combine(fixture, "host-state", "instances");
+            Require(!Directory.Exists(instances) || !Directory.EnumerateDirectories(instances).Any(),
+                $"The rejected profile allocated an instance at the native control host ({rejected.Code}).");
             Require(rejected.Code == AdapterErrorCodes.InvalidArgument &&
                 rejected.Summary.Contains("devices[5]", StringComparison.Ordinal) &&
                 ReferenceEquals(workbench.Layout.CurrentSource, source),
                 $"The invalid profile did not report its mandatory device in the originating editor: {rejected.Code} {rejected.Summary}");
-            var instances = Path.Combine(fixture, "host-state", "instances");
-            Require(!Directory.Exists(instances) || !Directory.EnumerateDirectories(instances).Any(),
-                "The rejected profile allocated an instance at the native control host.");
             Console.WriteLine("RemoteControl rejected the missing UAE40 audio device before the host created an instance.");
 
             await ReplaceAsync(window, source, "missing-audio", "audio", token).ConfigureAwait(true);
@@ -97,8 +97,10 @@ internal static class LiveUaeProfileRetryTests
         await WaitAsync(() => workbench.ExplorerView.TreeRoots.Count == 1, "register the profile project", token).ConfigureAwait(true);
         var root = workbench.ExplorerView.TreeRoots.Single();
         var row = await FindAsync(window, (TreeViewItem item) => ReferenceEquals(item.DataContext, root), token).ConfigureAwait(true);
+        await WaitAsync(() => row.IsLoaded, "load the native Explorer root row", token).ConfigureAwait(true);
         row.SetCurrentValue(TreeViewItem.IsExpandedProperty, true);
-        await WaitAsync(() => root.Children.Any(IsProfile), "show the UAE40 profile in Project Explorer", token).ConfigureAwait(true);
+        await WaitAsync(() => root.IsExpanded && root.Children.Any(IsProfile), "show the UAE40 profile in Project Explorer", token)
+            .ConfigureAwait(true);
         return await ActivateAsync(window, workbench, root.Children.Single(IsProfile), token).ConfigureAwait(true);
     }
 
