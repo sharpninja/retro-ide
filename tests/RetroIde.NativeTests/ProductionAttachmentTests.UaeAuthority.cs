@@ -121,6 +121,7 @@ internal static partial class ProductionAttachmentTests
         var revision = exited.GetProperty("stateRevision").GetInt64();
         var exitCursor = exited.GetProperty("eventCursor").GetProperty("value").GetInt64();
         var events = await host.GetFromJsonAsync<JsonElement>($"{path}/events?after={exitCursor - 1}", token).ConfigureAwait(false);
+        Require(events.GetArrayLength() >= 2, "The authoritative ledger did not record both exit and lease revocation.");
         var exit = events[0];
         var latest = events[events.GetArrayLength() - 1];
         Require(string.Equals(exit.GetProperty("eventType").GetString(), "worker_faulted", StringComparison.Ordinal) &&
