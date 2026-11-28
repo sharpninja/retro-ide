@@ -1,4 +1,5 @@
 using RetroIde.Application.Workspaces;
+using RetroIde.Emulation;
 
 namespace RetroIde.Workbench;
 
@@ -30,6 +31,28 @@ internal static class WorkbenchText
     internal const string LanguageProblemSource = "language.problem-source";
     internal const string BuildProblemSource = "build.problem-source";
     internal const string EmulationConnected = "pane.emulation.connected";
+    internal const string EmulationDisconnected = "pane.emulation.disconnected";
+    internal const string EmulationClosed = "pane.emulation.closed";
+    internal const string EmulationStatusUnavailable = "pane.emulation.status-unavailable";
+    internal const string EmulationRunning = "pane.emulation.running";
+    internal const string EmulationPaused = "pane.emulation.paused";
+    internal const string EmulationStopped = "pane.emulation.stopped";
+
+    internal static string EmulationLifecycle(SessionLifecycle lifecycle) => lifecycle switch
+    {
+        SessionLifecycle.Connected => EmulationConnected,
+        SessionLifecycle.Disconnected => EmulationDisconnected,
+        SessionLifecycle.Closed => EmulationClosed,
+        _ => EmulationStatusUnavailable,
+    };
+
+    internal static string EmulationExecution(ExecutionStatus execution) => execution switch
+    {
+        ExecutionStatus.Running => EmulationRunning,
+        ExecutionStatus.Paused => EmulationPaused,
+        ExecutionStatus.Stopped => EmulationStopped,
+        _ => EmulationStatusUnavailable,
+    };
     internal const string LanguageProblemLimit = "language.problem-limit";
     internal const string LanguageServerEditReviews = "language.server-edits.reviews";
     internal const string LanguageServerEditPreview = "language.server-edits.preview";
@@ -191,7 +214,8 @@ internal static class WorkbenchText
         [FileMenu, ViewMenu, ProjectMenu, LanguageMenu,
             LanguageProfiles, LanguageRoot, LanguageProfileId, LanguageExecutable, LanguageAssociations, LanguageArguments,
             LanguageInitialization, LanguageSettings, LanguageAdvanced, LanguageConfiguration, LanguageInvalidFields,
-            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, EmulationConnected, LanguageProblemLimit,
+            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, LanguageProblemLimit,
+            EmulationConnected, EmulationDisconnected, EmulationClosed, EmulationStatusUnavailable, EmulationRunning, EmulationPaused, EmulationStopped,
             LanguageServerEditReviews, LanguageServerEditPreview, LanguageServerEditIndicator,
             LanguageState("starting"), LanguageState("running"), LanguageState("stopped"), LanguageState("faulted"), LanguageState(""),
             LanguageSeverity(1), LanguageSeverity(2), LanguageSeverity(3), LanguageSeverity(4), LanguageSeverity(null), LanguageNewSymbol, LanguageTools, LanguageNoResults, SearchQuery, SearchReplacement, SearchMatchCase, FocusSelector, NoEmulator,

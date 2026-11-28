@@ -14,7 +14,8 @@ internal sealed partial class ProjectBuildFeatures
         void SetBuildBusy(bool busy);
         void PublishBuild(WorkspaceExplorer.Root project, ProjectBuild.Result result);
         bool IsCurrentProject(WorkspaceExplorer.Root project, WorkbenchAddress address);
-        bool TryAdoptSession(ProjectLaunchPreset preset, PinnedEmulatorSession session);
+        bool TryAdoptSession(Guid projectId, ProjectLaunchPreset preset, PinnedEmulatorSession session);
+        DebugSessionState[] ReadDebugSessions(Guid projectId);
     }
 
     internal Feature<ProjectInput> Build { get; } = new(BuildId, "project_build",

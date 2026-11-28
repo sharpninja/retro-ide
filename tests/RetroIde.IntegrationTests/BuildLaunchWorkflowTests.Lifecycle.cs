@@ -1,0 +1,78 @@
+using Avalonia.Controls;
+using Avalonia.Headless;
+using Avalonia.Headless.XUnit;
+using Avalonia.VisualTree;
+using RetroIde.Application.Workspaces;
+using RetroIde.Emulation;
+using RetroIde.Workbench;
+using Xunit;
+using Connection = RetroIde.IntegrationTests.GitWorkspaceStateTests.WorkspaceConnection;
+
+namespace RetroIde.IntegrationTests;
+
+public sealed partial class BuildLaunchWorkflowTests
+{
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls. The Emulation tab and both MCP transports observe real adapter lifecycle events.</summary>
+    [AvaloniaFact]
+    public async Task Adapter_control_loss_updates_the_emulation_tab_and_both_transports()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var scratch = Directory.CreateTempSubdirectory("retro-ide-debug-lifecycle-");
+        try
+        {
+            var project = scratch.CreateSubdirectory("project");
+            var data = scratch.CreateSubdirectory("data");
+            var (_, pin) = await InstallLaunchFixtureAsync(data.FullName, token).ConfigureAwait(true);
+            await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'built')", token).ConfigureAwait(true);
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "watch-adapter"), "subscribe", token).ConfigureAwait(true);
+            var workspace = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
+            await using var workbench = new WorkbenchSession(workspace, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+            await using var http = await Connection.ConnectAsync(workbench, token).ConfigureAwait(true);
+            var projectId = await OpenProjectAsync(http, project).ConfigureAwait(true);
+            await SelectFixturePinAsync(http, projectId, pin).ConfigureAwait(true);
+            await using var stdio = await http.ConnectStdioAsync(Path.Combine(scratch.FullName, "attach.json"), shareGrant: true).ConfigureAwait(true);
+
+            var window = new WorkbenchWindow(workbench);
+            window.Show();
+            try
+            {
+                var arguments = await BuildArgumentsAsync(http, projectId).ConfigureAwait(true);
+                var launched = await http.CallAsync("project_start_debugging", arguments).ConfigureAwait(true);
+                Assert.Equal("ok", launched.GetProperty("code").GetString(), StringComparer.Ordinal);
+                var session = launched.GetProperty("data").GetProperty("session").GetProperty("identity").GetProperty("instanceId").GetGuid();
+                Assert.Equal("emulation", workbench.Layout.SelectedDocumentId, StringComparer.Ordinal);
+                await WaitForSessionTextAsync(window, $"{session:D} · Connected", token).ConfigureAwait(true);
+                await File.WriteAllTextAsync(Path.Combine(project.FullName, "adapter-control-lost"), "disconnected", token).ConfigureAwait(true);
+                await WaitForSessionTextAsync(window, $"{session:D} · Disconnected", token).ConfigureAwait(true);
+
+                Dictionary<string, object?> input = new(StringComparer.Ordinal) { ["rootId"] = projectId };
+                var fromHttp = await http.CallAsync("project_list_emulator_sessions", input).ConfigureAwait(true);
+                var fromStdio = await http.CallAsync("project_list_emulator_sessions", input, stdio).ConfigureAwait(true);
+                var entry = Assert.Single(fromHttp.GetProperty("data").EnumerateArray());
+                var state = entry.GetProperty("state");
+                Assert.Equal(session, state.GetProperty("identity").GetProperty("instanceId").GetGuid());
+                Assert.Equal((int)SessionLifecycle.Disconnected, state.GetProperty("lifecycle").GetInt32());
+                Assert.Equal(2UL, state.GetProperty("stateRevision").GetUInt64());
+                Assert.Equal(fromHttp.GetProperty("data").GetRawText(), fromStdio.GetProperty("data").GetRawText(), StringComparer.Ordinal);
+                Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-closed")));
+            }
+            finally { window.Close(); }
+        }
+        finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task WaitForSessionTextAsync(Window window, string expected, CancellationToken token)
+    {
+        var until = DateTimeOffset.UtcNow.AddSeconds(4);
+        do
+        {
+            window.UpdateLayout();
+            AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+            if (window.GetVisualDescendants().OfType<TextBlock>().Any(text => text.Text?.Contains(expected, StringComparison.Ordinal) == true))
+                return;
+            await Task.Delay(25, token).ConfigureAwait(true);
+        } while (DateTimeOffset.UtcNow < until);
+        Assert.Fail($"The Emulation tab did not display {expected}.");
+    }
+}

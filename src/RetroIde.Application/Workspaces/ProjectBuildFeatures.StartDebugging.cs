@@ -11,6 +11,13 @@ internal sealed partial class ProjectBuildFeatures
     internal const string ReattachId = "project.debug.reattach";
 
     internal sealed record DebugResult(ProjectBuild.Result? Build, SessionState? Session);
+    internal sealed record DebugSessionState(SessionState State, bool Selected, string? ObservationErrorCode);
+
+    internal Feature<ProjectInput> DebugSessions { get; } = new("project.debug.sessions", "project_list_emulator_sessions",
+        "Read the live emulator session snapshots for the given project in this workbench.", false,
+        static (input, view) => FindProject(view, input.RootId) is not null && view is IRegistration registration
+            ? FeatureOutcome.Success("Emulator sessions read.", registration.ReadDebugSessions(input.RootId))
+            : MissingProject(), typeof(DebugSessionState[]));
 
     internal Feature<ProjectInput> StartDebugging { get; } = new(StartDebuggingId, "project_start_debugging",
         "Build the registered project and then open its captured emulator target.", PrepareDebuggingAsync,
@@ -125,7 +132,7 @@ internal sealed partial class ProjectBuildFeatures
                 if (!captured.Workspace.IsSelectedPin(captured.Project, captured.Binding))
                     return OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict,
                         "The selected emulator bundle changed while opening the debugger session.");
-                adopted = projection.TryAdoptSession(captured.Preset, session);
+                adopted = projection.TryAdoptSession(captured.Project.Id, captured.Preset, session);
                 duplicate = !adopted;
                 return adopted ? new OperationResult(operationId, "ok", built is null ? "Emulator session reattached." : "Debugger session opened.")
                     : OperationResult.Failure(operationId, "emulator_session_exists", "This emulator session is already attached.");

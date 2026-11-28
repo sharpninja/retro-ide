@@ -1,3 +1,4 @@
+using Avalonia.Threading;
 using RetroIde.Application;
 using RetroIde.Application.Emulators;
 using RetroIde.Application.Workspaces;
@@ -40,14 +41,71 @@ public sealed partial class WorkbenchController
     {
         var restored = identity is { } key && _debugSessions.TryGetValue(key, out var session) ? session : null;
         _displayedDebugSession = restored is null ? null : identity;
-        try { _layout.PresentEmulationSession(restored?.Description); }
+        try { PresentDebugSession(restored); }
         catch (Exception error) when (RuntimeFailures.CanRecover(error))
         {
             RuntimeFailures.Report(_logger, error, "restore emulation session presentation");
         }
     }
 
-    private sealed record DebugSession(Guid Owner, PinnedEmulatorSession Session, string Description);
+    private void OnDebugLocaleChanged(object? sender, EventArgs args) => RestoreDebugPresentation(_displayedDebugSession);
+
+    private void PresentDebugSession(DebugSession? session)
+    {
+        if (session is null)
+        {
+            _layout.PresentEmulationSession(null);
+            return;
+        }
+        var state = session.Session.Control.State;
+        var status = session.ObservationErrorCode switch
+        {
+            AdapterErrorCodes.Disconnected => WorkbenchText.EmulationDisconnected,
+            not null => WorkbenchText.EmulationStatusUnavailable,
+            _ => WorkbenchText.EmulationLifecycle(state.Lifecycle),
+        };
+        var description = $"{session.Label} · {session.MachineId} · {state.Identity.InstanceId:D} · {_localization.Text(status)}";
+        if (state.Lifecycle == SessionLifecycle.Connected && session.ObservationErrorCode is null && state.Execution != ExecutionStatus.Unknown)
+            description += $" · {_localization.Text(WorkbenchText.EmulationExecution(state.Execution))}";
+        _layout.PresentEmulationSession(description);
+    }
+
+    private async Task ObserveDebugSessionAsync(SessionIdentity identity, DebugSession watched)
+    {
+        try
+        {
+            await foreach (var result in watched.Session.Control.WatchAsync(watched.Session.InitialState.Cursor, CancellationToken.None).ConfigureAwait(false))
+            {
+                if (!result.Succeeded || result.Value is SessionStateChanged)
+                    QueueDebugObservation(identity, watched, result.Error?.Code);
+            }
+        }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            RuntimeFailures.Report(_logger, error, "observe emulation session lifecycle");
+            QueueDebugObservation(identity, watched, AdapterErrorCodes.Unavailable);
+        }
+    }
+
+    private void QueueDebugObservation(SessionIdentity identity, DebugSession watched, string? errorCode) =>
+        Dispatcher.UIThread.Post(() =>
+        {
+            if (_disposed || !_debugSessions.TryGetValue(identity, out var current) || !ReferenceEquals(watched, current))
+                return;
+            current.ObservationErrorCode = errorCode;
+            if (_displayedDebugSession == identity)
+                RestoreDebugPresentation(identity);
+        }, DispatcherPriority.Background);
+
+    private sealed class DebugSession(Guid owner, Guid projectId, PinnedEmulatorSession session, string label, string machineId)
+    {
+        internal Guid Owner { get; } = owner;
+        internal Guid ProjectId { get; } = projectId;
+        internal PinnedEmulatorSession Session { get; } = session;
+        internal string Label { get; } = label;
+        internal string MachineId { get; } = machineId;
+        internal string? ObservationErrorCode { get; set; }
+    }
 
     private Guid? EligibleBuildProject()
     {
@@ -79,20 +137,25 @@ public sealed partial class WorkbenchController
         public bool IsCurrentProject(WorkspaceExplorer.Root project, WorkbenchAddress address) =>
             ReferenceEquals(Controller.Resolve(View.ViewKey), this) && View.Address == address && Explorer.FindProject(project.Id) == project;
 
-        public bool TryAdoptSession(ProjectLaunchPreset preset, PinnedEmulatorSession session)
+        public ProjectBuildFeatures.DebugSessionState[] ReadDebugSessions(Guid projectId) =>
+            Controller._debugSessions.Where(pair => pair.Value.Owner == View.ViewKey && pair.Value.ProjectId == projectId)
+                .Select(pair => new ProjectBuildFeatures.DebugSessionState(pair.Value.Session.Control.State,
+                    pair.Key == Controller._displayedDebugSession, pair.Value.ObservationErrorCode)).ToArray();
+
+        public bool TryAdoptSession(Guid projectId, ProjectLaunchPreset preset, PinnedEmulatorSession session)
         {
             var identity = session.InitialState.Identity;
-            var connected = Controller._localization.Text(WorkbenchText.EmulationConnected);
-            var description = $"{preset.Label} · {preset.MachineId} · {identity.InstanceId:D} · {connected}";
-            if (!Controller._debugSessions.TryAdd(identity, new DebugSession(View.ViewKey, session, description)))
+            var tracked = new DebugSession(View.ViewKey, projectId, session, preset.Label, preset.MachineId);
+            if (!Controller._debugSessions.TryAdd(identity, tracked))
                 return false;
 
             var previous = Controller._displayedDebugSession;
             try
             {
                 Controller._displayedDebugSession = identity;
-                Controller._layout.PresentEmulationSession(description);
+                Controller.PresentDebugSession(tracked);
                 Controller._layout.SelectDocument("emulation");
+                _ = Controller.ObserveDebugSessionAsync(identity, tracked);
                 return Controller._debugSessions.ContainsKey(identity);
             }
             catch

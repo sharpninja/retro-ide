@@ -48,19 +48,33 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
 
     private sealed class FixtureSession(SessionState state, string directory) : IEmulatorSession
     {
-        public SessionIdentity Identity => state.Identity;
+        private SessionState _state = state;
+
+        public SessionIdentity Identity => _state.Identity;
 
         public ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            return ValueTask.FromResult(AdapterResult<SessionState>.Success(state));
+            return ValueTask.FromResult(AdapterResult<SessionState>.Success(_state));
         }
 
         public async IAsyncEnumerable<SessionEvent> ReadEventsAsync(EventCursor? after,
             [EnumeratorCancellation] CancellationToken cancellationToken)
         {
-            await Task.Delay(TimeSpan.Zero, cancellationToken).ConfigureAwait(false);
-            yield break;
+            if (!File.Exists(Path.Combine(directory, "watch-adapter")))
+                yield break;
+            var lost = Path.Combine(directory, "adapter-control-lost");
+            while (!File.Exists(lost))
+                await Task.Delay(25, cancellationToken).ConfigureAwait(false);
+            _state = _state with
+            {
+                Lifecycle = SessionLifecycle.Disconnected,
+                Execution = ExecutionStatus.Unknown,
+                StateRevision = 2,
+                Cursor = new(Identity, 2),
+            };
+            if (after is null || after.Sequence < _state.Cursor.Sequence)
+                yield return new SessionStateChanged(_state);
         }
 
         public bool TryGetPort<TPort>(CapabilityId capability, [NotNullWhen(true)] out TPort? port)
@@ -75,7 +89,7 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
             if (request.Session != Identity)
                 return AdapterResult<SessionCloseResult>.Failure(new(AdapterErrorCodes.Incompatible, "The close request targets another session."));
             await File.WriteAllTextAsync(Path.Combine(directory, "adapter-closed"), request.ActorId, cancellationToken).ConfigureAwait(false);
-            return AdapterResult<SessionCloseResult>.Success(new(request.OperationId, state.ClosePolicy));
+            return AdapterResult<SessionCloseResult>.Success(new(request.OperationId, _state.ClosePolicy));
         }
 
         public ValueTask DisposeAsync() => ValueTask.CompletedTask;

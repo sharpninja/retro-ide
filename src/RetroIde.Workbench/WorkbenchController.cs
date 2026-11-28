@@ -51,6 +51,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         Initialize();
         _layout.Changed += RefreshViews;
         _interaction.Changed += RefreshViews;
+        _localization.Changed += OnDebugLocaleChanged;
     }
 
     /// <inheritdoc />
@@ -259,6 +260,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
 
         _layout.Changed -= RefreshViews;
         _interaction.Changed -= RefreshViews;
+        _localization.Changed -= OnDebugLocaleChanged;
         foreach (var registration in _views.Values.ToArray())
             Unregister(registration.View);
         base.Dispose(disposing);
