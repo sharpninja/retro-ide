@@ -75,10 +75,25 @@ internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IDispo
 
         private string PackagedPath(string path)
         {
-            var relative = Path.GetRelativePath(root, path).Replace('\\', '/');
+            var relative = Path.GetRelativePath(ComparisonPath(root), ComparisonPath(path)).Replace('\\', '/');
             if (relative is ".." || relative.StartsWith("../", StringComparison.Ordinal) || Path.IsPathRooted(relative))
                 throw new InvalidDataException("The adapter dependency is outside the installed bundle.");
             return path;
+        }
+
+        private static string ComparisonPath(string path)
+        {
+            if (!OperatingSystem.IsWindows())
+                return path;
+
+            // The Windows dependency resolver can return the extended form of an ordinary path.
+            var normalized = path.Replace('\\', '/');
+            if (normalized.StartsWith("//?/UNC/", StringComparison.OrdinalIgnoreCase))
+                return "//" + normalized[8..];
+            if (normalized.StartsWith("//?/", StringComparison.Ordinal) && normalized.Length >= 7 &&
+                char.IsAsciiLetter(normalized[4]) && normalized[5] == ':' && normalized[6] == '/')
+                return normalized[4..];
+            return normalized;
         }
     }
 }
