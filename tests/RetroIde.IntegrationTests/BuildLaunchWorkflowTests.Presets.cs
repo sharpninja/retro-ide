@@ -60,7 +60,7 @@ public sealed partial class BuildLaunchWorkflowTests
             select["expectedRevision"] = selected.GetProperty("data").GetProperty("activeRevision").GetString();
             var switched = await http.CallAsync("emulator_use_launch_preset", select);
             Assert.Equal("ok", switched.GetProperty("code").GetString(), StringComparer.Ordinal);
-            Assert.Equal("vice", (await ProjectLaunchPreset.ReadAsync(project.FullName, token))?.Id, StringComparer.Ordinal);
+            Assert.Equal("vice", ProjectLaunchCatalog.CaptureActive(project.FullName)?.Preset.Id, StringComparer.Ordinal);
             await VerifyWorkbenchPresetAsync(workbench, project, token);
         }
         finally { scratch.Delete(recursive: true); }
@@ -108,8 +108,7 @@ public sealed partial class BuildLaunchWorkflowTests
             while (workbench.EmulatorsView.IsBusy)
                 await Task.Delay(25, token).ConfigureAwait(true);
             Assert.Equal("uae", workbench.EmulatorsView.ActiveLaunchPreset?.Id, StringComparer.Ordinal);
-            var saved = await ProjectLaunchPreset.ReadAsync(project.FullName, token).ConfigureAwait(true);
-            Assert.Equal("uae", saved?.Id, StringComparer.Ordinal);
+            Assert.Equal("uae", ProjectLaunchCatalog.CaptureActive(project.FullName)?.Preset.Id, StringComparer.Ordinal);
         }
         finally { window.Close(); }
     }

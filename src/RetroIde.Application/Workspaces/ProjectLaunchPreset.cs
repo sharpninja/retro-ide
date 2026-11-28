@@ -8,12 +8,6 @@ namespace RetroIde.Application.Workspaces;
 internal sealed partial record ProjectLaunchPreset(string Id, string Label, string MachineId, string AdapterId, string BucketId,
     string BundleId, EmulatorSessionPlan Plan)
 {
-    internal static async Task<ProjectLaunchPreset?> ReadAsync(string directory, CancellationToken token)
-    {
-        using var document = await ProjectConfiguration.ReadAsync(directory, ".retroide/launch.json", token).ConfigureAwait(false);
-        return document is null ? null : Parse(document.RootElement);
-    }
-
     internal static ProjectLaunchPreset? Parse(JsonElement root)
     {
         if (root.ValueKind != JsonValueKind.Object || !root.TryGetProperty("version", out var version) ||

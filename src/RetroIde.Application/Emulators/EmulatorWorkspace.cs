@@ -105,6 +105,9 @@ internal sealed class EmulatorWorkspace
 
     internal SelectionState ReadSelection(Project project) => ProjectSelection(project.Id, Selection(project).Read());
 
+    internal Task<FileStream> LockProjectAsync(Project project, CancellationToken token) =>
+        BundleFileLock.OpenProjectAsync(_root, project.Path, token);
+
     internal Task<ProjectLaunchCatalog.Snapshot> SelectPresetAsync(Project project, string id, string? expectedRevision, CancellationToken token) =>
         ProjectLaunchCatalog.SelectAsync(project.Path, _root, id, expectedRevision, token);
 

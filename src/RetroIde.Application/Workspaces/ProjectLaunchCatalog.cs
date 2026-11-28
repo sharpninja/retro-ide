@@ -13,6 +13,21 @@ internal static class ProjectLaunchCatalog
 
     internal sealed record Choice(string Id, string Label, string MachineId, string AdapterId, string BucketId, string BundleId);
     internal sealed record Snapshot(Choice[] Presets, Choice? ActivePreset, string? ActiveRevision);
+    internal sealed record Active(ProjectLaunchPreset Preset, string Revision);
+
+    internal static Active? CaptureActive(string project)
+    {
+        try
+        {
+            return ReadActive(Path.Combine(project, ".retroide")) is { Preset: { } preset, Revision: var revision }
+                ? new Active(preset, revision) : null;
+        }
+        catch (Exception error) when (error is IOException or UnauthorizedAccessException or InvalidDataException)
+        {
+            // A missing, malformed or unavailable preset cannot authorize a launch.
+            return null;
+        }
+    }
 
     internal static Snapshot Read(string project, CancellationToken token)
     {

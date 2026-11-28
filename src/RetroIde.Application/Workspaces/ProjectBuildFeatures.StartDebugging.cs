@@ -42,8 +42,8 @@ internal sealed partial class ProjectBuildFeatures
             return MissingProject();
 
         var address = view.Address;
-        var preset = await ProjectLaunchPreset.ReadAsync(project.Path, token).ConfigureAwait(false);
-        if (preset is null)
+        var active = await Task.Run(() => ProjectLaunchCatalog.CaptureActive(project.Path), token).ConfigureAwait(false);
+        if (active is not { Preset: var preset })
             return new("project_launch_configuration", "Add a supported .retroide/launch.json for the emulator session.");
         if (!requiresBuild && preset.Plan.Connection is not EmulatorConnection.Attach)
             return new("project_reattach_configuration", "Select an attach launch configuration for the existing emulator instance.");
@@ -61,7 +61,7 @@ internal sealed partial class ProjectBuildFeatures
             !string.Equals(adapter, preset.AdapterId, StringComparison.Ordinal))
             return new("project_launch_binding", "Install and select the emulator bundle declared by the captured preset.");
 
-        var captured = new CapturedLaunch(project, address, build, preset, pin, workspace);
+        var captured = new CapturedLaunch(project, address, build, active, pin, workspace);
         return new FeatureOutcome("ok", "Emulator session request prepared.")
         {
             Commit = current => FindProject(current, input.RootId) == project && current is IRegistration projection
@@ -101,13 +101,17 @@ internal sealed partial class ProjectBuildFeatures
         Guid operationId, ProjectBuild.Result? built, CancellationToken token)
     {
         Task<AdapterResult<PinnedEmulatorSession>>? opening = null;
-        var admitted = actor.Authorize(operationId, mutation: true, () =>
+        OperationResult admitted;
+        using (await captured.Workspace.LockProjectAsync(captured.Project, token).ConfigureAwait(true))
         {
-            if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
-                return rejection;
-            opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Preset.Plan, token);
-            return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
-        });
+            admitted = actor.Authorize(operationId, mutation: true, () =>
+            {
+                if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
+                    return rejection;
+                opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Target.Preset.Plan, token);
+                return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
+            });
+        }
         if (opening is null)
             return LaunchFailure(admitted.Code, admitted.Summary, built);
 
@@ -125,14 +129,12 @@ internal sealed partial class ProjectBuildFeatures
         var duplicate = false;
         try
         {
+            using var selection = await captured.Workspace.LockProjectAsync(captured.Project, token).ConfigureAwait(true);
             var finished = actor.Authorize(operationId, mutation: true, () =>
             {
                 if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
                     return rejection;
-                if (!captured.Workspace.IsSelectedPin(captured.Project, captured.Binding))
-                    return OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict,
-                        "The selected emulator bundle changed while opening the debugger session.");
-                adopted = projection.TryAdoptSession(captured.Project.Id, captured.Preset, session);
+                adopted = projection.TryAdoptSession(captured.Project.Id, captured.Target.Preset, session);
                 duplicate = !adopted;
                 return adopted ? new OperationResult(operationId, "ok", built is null ? "Emulator session reattached." : "Debugger session opened.")
                     : OperationResult.Failure(operationId, "emulator_session_exists", "This emulator session is already attached.");
@@ -159,13 +161,17 @@ internal sealed partial class ProjectBuildFeatures
     {
         if (token.IsCancellationRequested)
             return OperationResult.Failure(operationId, "cancelled", "The debug launch was cancelled.");
-        return projection.IsCurrentProject(captured.Project, captured.Address) ? null
-            : OperationResult.Failure(operationId, "stale_revision", "The captured project changed during the emulator operation.");
+        if (!projection.IsCurrentProject(captured.Project, captured.Address))
+            return OperationResult.Failure(operationId, "stale_revision", "The captured project changed during the emulator operation.");
+        if (!string.Equals(ProjectLaunchCatalog.CaptureActive(captured.Project.Path)?.Revision, captured.Target.Revision, StringComparison.Ordinal))
+            return OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict, "The launch preset changed during the emulator operation.");
+        return captured.Workspace.IsSelectedPin(captured.Project, captured.Binding) ? null :
+            OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict, "The selected emulator bundle changed during the emulator operation.");
     }
 
     private static FeatureOutcome LaunchFailure(string code, string message, ProjectBuild.Result? build) =>
         new(code, message, JsonSerializer.SerializeToElement(new DebugResult(build, null), WireJson.Options));
 
     private sealed record CapturedLaunch(WorkspaceExplorer.Root Project, WorkbenchAddress Address, ProjectBuild? Build,
-        ProjectLaunchPreset Preset, Pin Binding, EmulatorWorkspace Workspace);
+        ProjectLaunchCatalog.Active Target, Pin Binding, EmulatorWorkspace Workspace);
 }

@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 using Avalonia.Headless.XUnit;
 using RetroIde.Application.Emulators;
 using RetroIde.Application.Workspaces;
@@ -95,9 +96,11 @@ public sealed partial class BuildLaunchWorkflowTests
         finally { scratch.Delete(recursive: true); }
     }
 
-    /// <summary>TEST-RETRO-002#verify-ac-session-controls. A pending open cannot publish after a bundle selection change.</summary>
-    [AvaloniaFact]
-    public async Task Changing_the_selected_pin_during_adapter_open_releases_the_stale_session()
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls. A pending open cannot publish after its bundle or preset changes.</summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Changing_the_target_during_adapter_open_releases_the_stale_session(bool changePreset)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var token = deadline.Token;
@@ -123,7 +126,15 @@ public sealed partial class BuildLaunchWorkflowTests
             while (!File.Exists(Path.Combine(project.FullName, "adapter-started")))
                 await Task.Delay(25, token);
 
-            await SelectFixturePinAsync(http, rootId, second);
+            if (changePreset)
+            {
+                var path = Path.Combine(project.FullName, ".retroide", "launch.json");
+                var document = JsonNode.Parse(await File.ReadAllTextAsync(path, token))!.AsObject();
+                document["machine"]!["id"] = "different-machine";
+                await File.WriteAllTextAsync(path, document.ToJsonString(), token);
+            }
+            else
+                await SelectFixturePinAsync(http, rootId, second);
             await File.WriteAllTextAsync(Path.Combine(project.FullName, "resume-adapter"), "continue", token);
             var completed = await WaitForOperationAsync(http, new(StringComparer.Ordinal) { ["operationId"] = operationId }, token);
             Assert.Equal("revision_conflict", completed.GetProperty("data").GetProperty("code").GetString(), StringComparer.Ordinal);
