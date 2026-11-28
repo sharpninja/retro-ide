@@ -11,7 +11,7 @@ using RetroIde.Workbench;
 
 namespace RetroIde.NativeTests;
 
-internal static class ProductionAttachmentTests
+internal static partial class ProductionAttachmentTests
 {
     private static readonly string Dotnet = Environment.GetEnvironmentVariable("DOTNET_HOST_PATH") ?? "dotnet";
 
@@ -195,7 +195,7 @@ internal static class ProductionAttachmentTests
     {
         private readonly Task<string> _stderr;
 
-        public Desktop(string folder, bool remoteControl)
+        public Desktop(string folder, bool remoteControl, bool captureCommands = false)
         {
             Folder = Directory.CreateDirectory(folder).FullName;
             var start = new ProcessStartInfo(Dotnet)
@@ -204,6 +204,7 @@ internal static class ProductionAttachmentTests
                 UseShellExecute = false,
                 RedirectStandardError = true,
                 RedirectStandardInput = remoteControl,
+                RedirectStandardOutput = captureCommands,
             };
             start.ArgumentList.Add(remoteControl ? typeof(RemoteControlDesktop).Assembly.Location : typeof(WorkbenchApp).Assembly.Location);
             start.ArgumentList.Add(remoteControl ? "--remote-control-desktop" : "--mcp-mutate");
@@ -245,6 +246,18 @@ internal static class ProductionAttachmentTests
                 await Process.StandardInput.WriteLineAsync("close".AsMemory(), token).ConfigureAwait(false);
             else
                 input.CloseWindow(await WaitForWindowAsync(input, token).ConfigureAwait(false));
+        }
+
+        internal async Task RunUiCommandAsync(string command, CancellationToken token)
+        {
+            await Process.StandardInput.WriteLineAsync(command.AsMemory(), token).ConfigureAwait(false);
+            var expected = $"retro-ide-native:{command}:ok";
+            while (await Process.StandardOutput.ReadLineAsync(token).ConfigureAwait(false) is { } line)
+            {
+                if (string.Equals(line, expected, StringComparison.Ordinal))
+                    return;
+            }
+            throw new InvalidOperationException($"The desktop did not finish {command}: {await _stderr.ConfigureAwait(false)}");
         }
 
         private async Task<nint> WaitForWindowAsync(NativeInput input, CancellationToken token)

@@ -25,7 +25,7 @@ internal static class LiveUaeWorkbenchTests
             {
                 var project = scratch.CreateSubdirectory("project");
                 var data = scratch.CreateSubdirectory("data");
-                var preset = await PrepareAsync(receipt, project, data, token).ConfigureAwait(true);
+                var (preset, _) = await PrepareAsync(receipt, project, data, token).ConfigureAwait(true);
                 var store = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
                 var launch = await OpenNativeSessionAsync(store, data, project, reattach: false, token).ConfigureAwait(true);
                 await PrepareAttachAsync(preset, project, launch, token).ConfigureAwait(true);
@@ -45,7 +45,8 @@ internal static class LiveUaeWorkbenchTests
         finally { finished.Cancel(); }
     }
 
-    private static async Task<JsonObject> PrepareAsync(string receipt, DirectoryInfo project, DirectoryInfo data, CancellationToken token)
+    internal static async Task<(JsonObject Preset, EmulatorBundleStore.Pin Pin)> PrepareAsync(
+        string receipt, DirectoryInfo project, DirectoryInfo data, CancellationToken token)
     {
         var runtime = RuntimeInformation.RuntimeIdentifier;
         var bundle = new EmulatorBundleStore(Path.Combine(data.FullName, "emulators"));
@@ -68,7 +69,7 @@ internal static class LiveUaeWorkbenchTests
         }), token).ConfigureAwait(false);
         var preset = await File.ReadAllTextAsync(Path.Combine(receipt, "uae.json"), token).ConfigureAwait(false);
         await File.WriteAllTextAsync(Path.Combine(settings, "launch.json"), preset, token).ConfigureAwait(false);
-        return JsonNode.Parse(preset)!.AsObject();
+        return (JsonNode.Parse(preset)!.AsObject(), pin);
     }
 
     private static async Task<Guid> OpenNativeSessionAsync(WorkspaceExplorerStore store, DirectoryInfo data, DirectoryInfo project,
@@ -115,7 +116,7 @@ internal static class LiveUaeWorkbenchTests
         finally { window.Close(); }
     }
 
-    private static Task PrepareAttachAsync(JsonObject preset, DirectoryInfo project, Guid instance, CancellationToken token)
+    internal static Task PrepareAttachAsync(JsonObject preset, DirectoryInfo project, Guid instance, CancellationToken token)
     {
         var connection = preset["connection"]!.AsObject();
         connection["mode"] = "attach";
