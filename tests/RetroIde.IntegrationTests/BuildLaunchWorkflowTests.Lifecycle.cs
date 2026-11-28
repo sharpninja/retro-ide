@@ -1,7 +1,9 @@
+using System.Text.Json;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Headless.XUnit;
 using Avalonia.VisualTree;
+using ModelContextProtocol;
 using RetroIde.Application.Workspaces;
 using RetroIde.Emulation;
 using RetroIde.Workbench;
@@ -12,7 +14,7 @@ namespace RetroIde.IntegrationTests;
 
 public sealed partial class BuildLaunchWorkflowTests
 {
-    /// <summary>TEST-RETRO-002#verify-ac-session-controls. The Emulation tab and both MCP transports observe real adapter lifecycle events.</summary>
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-015#ac-test-mcp-scope. Observe adapter events and keep session lists within a live grant.</summary>
     [AvaloniaTheory]
     [InlineData(false)]
     [InlineData(true)]
@@ -69,10 +71,49 @@ public sealed partial class BuildLaunchWorkflowTests
                 Assert.Equal(2UL, state.GetProperty("stateRevision").GetUInt64());
                 Assert.Equal(fromHttp.GetProperty("data").GetRawText(), fromStdio.GetProperty("data").GetRawText(), StringComparer.Ordinal);
                 Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-closed")));
+                if (!fault)
+                    await VerifySessionListScopeAsync(workbench, http, input, scratch.FullName, token).ConfigureAwait(true);
             }
             finally { window.Close(); }
         }
         finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task VerifySessionListScopeAsync(WorkbenchSession workbench, Connection owner,
+        Dictionary<string, object?> request, string scratch, CancellationToken token)
+    {
+        const string tool = "project_list_emulator_sessions";
+        await using var outsider = new WorkbenchSession(Guid.NewGuid());
+        await using var foreign = await Connection.ConnectAsync(outsider, token).ConfigureAwait(true);
+        await using var foreignStdio = await foreign.ConnectStdioAsync(Path.Combine(scratch, "foreign-attach.json"), shareGrant: true)
+            .ConfigureAwait(true);
+        AssertRejected(await foreign.CallAsync(tool, request).ConfigureAwait(true), "project_not_open");
+        AssertRejected(await foreign.CallAsync(tool, request, foreignStdio).ConfigureAwait(true), "project_not_open");
+
+        await using var observer = await Connection.ConnectAsync(workbench, token, canMutate: false).ConfigureAwait(true);
+        await using var observerStdio = await observer.ConnectStdioAsync(Path.Combine(scratch, "observer-attach.json"), shareGrant: true)
+            .ConfigureAwait(true);
+        Assert.Single((await observer.CallAsync(tool, request).ConfigureAwait(true)).GetProperty("data").EnumerateArray());
+        Assert.Single((await observer.CallAsync(tool, request, observerStdio).ConfigureAwait(true)).GetProperty("data").EnumerateArray());
+        observer.Revoke();
+        var denial = await Record.ExceptionAsync(() => observer.CallAsync(tool, request)).ConfigureAwait(true);
+        Assert.True(denial is McpException or HttpRequestException, $"The revoked grant could still read the session list: {denial}");
+        var deniedBridge = await observerStdio.CallToolAsync(tool, request, cancellationToken: token).ConfigureAwait(true);
+        Assert.True(deniedBridge.IsError);
+        Assert.Null(deniedBridge.StructuredContent);
+        Assert.Single((await owner.CallAsync(tool, request).ConfigureAwait(true)).GetProperty("data").EnumerateArray());
+
+        await using var ownerStdio = await owner.ConnectStdioAsync(Path.Combine(scratch, "closing-attach.json"), shareGrant: true)
+            .ConfigureAwait(true);
+        workbench.Controller.Unregister(workbench.View);
+        AssertRejected(await owner.CallAsync(tool, request).ConfigureAwait(true), "view_closed");
+        AssertRejected(await owner.CallAsync(tool, request, ownerStdio).ConfigureAwait(true), "view_closed");
+    }
+
+    private static void AssertRejected(JsonElement reply, string code)
+    {
+        Assert.Equal(code, reply.GetProperty("code").GetString(), StringComparer.Ordinal);
+        Assert.False(reply.TryGetProperty("data", out var data) && data.ValueKind != JsonValueKind.Null);
     }
 
     private static async Task WaitForSessionTextAsync(Window window, string expected, CancellationToken token)
