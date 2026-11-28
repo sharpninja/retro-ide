@@ -15,6 +15,7 @@
       "id": "uae"
     },
     "mode": "adapter-owned",
+    "endpointSetting": "uaeControlHostEndpoint",
     "machineProfile": "UAE40-v1"
   }
 }

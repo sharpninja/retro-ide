@@ -22,7 +22,8 @@ internal static class NativeDockingTests
             var brandingOnly = args is ["--remote-control-branding"];
             var languageOnly = args is ["--remote-control-language-editor"];
             var buildOnly = args is ["--remote-control-build"];
-            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly)
+            var liveUae = args is ["--live-uae"];
+            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae)
                 throw new ArgumentException("Use --remote-control to run without desktop keyboard or mouse input.");
 
             var remoteControl = args.Length != 0;
@@ -32,10 +33,11 @@ internal static class NativeDockingTests
             var result = brandingOnly ? RemoteControlBrandingTests.RunAsync(finished) :
                 languageOnly ? RunLanguageEditorAsync(finished) :
                 buildOnly ? RemoteControlBuildTests.RunAsync(finished) :
+                liveUae ? LiveUaeWorkbenchTests.RunAsync(finished) :
                 remoteControl ? RemoteControlDockingTests.RunAsync(finished) : RunAsync(finished);
             Dispatcher.UIThread.MainLoop(finished.Token);
             result.GetAwaiter().GetResult();
-            if (!brandingOnly && !languageOnly && !buildOnly)
+            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae)
                 Task.Run(() => ProductionAttachmentTests.RunAsync(useNativeShortcut: !remoteControl)).GetAwaiter().GetResult();
             return 0;
         }
