@@ -39,6 +39,7 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.LiveViceStaleOpenTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync'
     'M:RetroIde.NativeTests.LiveTargetPickerTests.RunAsync'
+    'M:RetroIde.NativeTests.LiveTargetPickerTests.RunTargetSwitchAsync'
 )
 $loaded = @{}
 function Get-ProjectXml([string]$ProjectPath) {

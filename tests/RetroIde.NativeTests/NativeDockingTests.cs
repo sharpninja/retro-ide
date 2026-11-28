@@ -63,9 +63,10 @@ internal static class NativeDockingTests
             var liveUaeRecovery = args is ["--live-uae-rollback-receipt"];
             var liveViceStale = args is ["--live-vice-stale-open"];
             var liveViceBuildRetry = args is ["--live-vice-build-retry"] or ["--live-vice-sharp-build-retry"];
+            var liveTargetSwitch = args is ["--live-target-switch"];
             var livePicker = liveViceBuildRetry || args is ["--live-vice-picker"] or ["--live-vice-sharp-picker"];
             if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale &&
-                !liveUaeProfile && !liveUaeRecovery && !liveViceStale && !livePicker)
+                !liveUaeProfile && !liveUaeRecovery && !liveViceStale && !livePicker && !liveTargetSwitch)
                 throw new ArgumentException("Use --remote-control to run without desktop keyboard or mouse input.");
 
             var remoteControl = args.Length != 0;
@@ -79,11 +80,12 @@ internal static class NativeDockingTests
                 liveUaeProfile ? LiveUaeProfileRetryTests.RunAsync(finished) :
                 liveUaeStale || liveUaeRecovery ? LiveUaeStaleOpenTests.RunAsync(finished, verifyRecovery: liveUaeRecovery) :
                 liveViceStale ? LiveViceStaleOpenTests.RunAsync(finished) :
+                liveTargetSwitch ? LiveTargetPickerTests.RunTargetSwitchAsync(finished) :
                 livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"] or ["--live-vice-sharp-build-retry"], finished, liveViceBuildRetry) :
                 remoteControl ? RemoteControlDockingTests.RunAsync(finished) : RunAsync(finished);
             Dispatcher.UIThread.MainLoop(finished.Token);
             result.GetAwaiter().GetResult();
-            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeProfile && !liveUaeStale && !liveUaeRecovery && !liveViceStale && !livePicker)
+            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeProfile && !liveUaeStale && !liveUaeRecovery && !liveViceStale && !livePicker && !liveTargetSwitch)
                 Task.Run(() => ProductionAttachmentTests.RunAsync(useNativeShortcut: !remoteControl)).GetAwaiter().GetResult();
             return 0;
         }

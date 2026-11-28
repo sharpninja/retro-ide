@@ -11,7 +11,7 @@ using static RetroIde.NativeTests.RemoteControlWorkflowTests;
 
 namespace RetroIde.NativeTests;
 
-internal static class LiveTargetPickerTests
+internal static partial class LiveTargetPickerTests
 {
     /// <summary>TEST-RETRO-002#verify-ac-target-presets; TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-002#verify-ac-build-launch.</summary>
     internal static async Task RunAsync(bool viceSharp, CancellationTokenSource finished, bool retryBuild = false)
@@ -83,30 +83,8 @@ internal static class LiveTargetPickerTests
         window.Show();
         try
         {
-            Require(workbench.Layout.Focus("explorer"), "The native Project Explorer was unavailable.");
-            workbench.ExplorerView.PickDirectoryAsync = _ => Task.FromResult<string?>(project);
-            await ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
-            await WaitAsync(() => workbench.Explorer.Roots.Count == 1, "register the native picker project", token).ConfigureAwait(true);
-            Require(workbench.Layout.Focus("emulators"), "The native Emulators pane was unavailable.");
-            await ClickPaneActionAsync(window, "emulator.buckets.list.toolbar", token).ConfigureAwait(true);
-            var selection = workbench.EmulatorsView;
-            await WaitAsync(() => !selection.IsBusy, "load the native emulator catalog", token).ConfigureAwait(true);
-            Require(selection.Installations.Any(item => item.Pin == pin), "The native catalog did not list the installed bundle.");
-            Require(selection.LaunchPresets.Any(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal)),
-                $"The shipped native preset was unavailable: {selection.LastResult?.Code} {selection.LastResult?.Summary}.");
-            var installation = selection.Installations.Single(item => item.Pin == pin);
-            await PickAsync(window, "emulator.installed.items", installation, token).ConfigureAwait(true);
-            await ClickPaneActionAsync(window, "emulator.project.select.toolbar", token).ConfigureAwait(true);
-            await WaitAsync(() => !selection.IsBusy && selection.ActivePin == pin, "pin the selected emulator bundle", token).ConfigureAwait(true);
-
-            var chosen = selection.LaunchPresets.Single(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal));
-            await PickAsync(window, "emulator.project.presets.items", chosen, token).ConfigureAwait(true);
-            await ClickPaneActionAsync(window, "emulator.project.preset.use.toolbar", token).ConfigureAwait(true);
-            await WaitAsync(() => !selection.IsBusy && selection.ActiveLaunchPreset?.Id == target.Id, "activate the selected launch preset", token)
-                .ConfigureAwait(true);
-            var active = ProjectLaunchCatalog.CaptureActive(project);
-            Require(active?.Preset.Id == target.Id && active.Preset.AdapterId == target.Adapter,
-                "The native preset picker persisted a different emulator target.");
+            await OpenPickerProjectAsync(window, workbench, project, token).ConfigureAwait(true);
+            await SelectTargetAsync(window, workbench, project, pin, target, token).ConfigureAwait(true);
             if (retryBuild)
             {
                 await WaitAsync(() => workbench.View.StartDebuggingCommand.CanExecute(null), "enable the selected launch target", token)
@@ -126,8 +104,41 @@ internal static class LiveTargetPickerTests
         finally { window.Close(); }
     }
 
+    private static async Task OpenPickerProjectAsync(WorkbenchWindow window, WorkbenchSession workbench, string project, CancellationToken token)
+    {
+        Require(workbench.Layout.Focus("explorer"), "The native Project Explorer was unavailable.");
+        workbench.ExplorerView.PickDirectoryAsync = _ => Task.FromResult<string?>(project);
+        await ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
+        await WaitAsync(() => workbench.Explorer.Roots.Count == 1, "register the native picker project", token).ConfigureAwait(true);
+    }
+
+    private static async Task SelectTargetAsync(WorkbenchWindow window, WorkbenchSession workbench, string project,
+        EmulatorBundleStore.Pin pin, TargetReceipt target, CancellationToken token)
+    {
+        Require(workbench.Layout.Focus("emulators"), "The native Emulators pane was unavailable.");
+        await ClickPaneActionAsync(window, "emulator.buckets.list.toolbar", token).ConfigureAwait(true);
+        var selection = workbench.EmulatorsView;
+        await WaitAsync(() => !selection.IsBusy, "load the native emulator catalog", token).ConfigureAwait(true);
+        Require(selection.Installations.Any(item => item.Pin == pin), "The native catalog did not list the installed bundle.");
+        Require(selection.LaunchPresets.Any(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal)),
+            $"The shipped native preset was unavailable: {selection.LastResult?.Code} {selection.LastResult?.Summary}.");
+        var installation = selection.Installations.Single(item => item.Pin == pin);
+        await PickAsync(window, "emulator.installed.items", installation, token).ConfigureAwait(true);
+        await ClickPaneActionAsync(window, "emulator.project.select.toolbar", token).ConfigureAwait(true);
+        await WaitAsync(() => !selection.IsBusy && selection.ActivePin == pin, "pin the selected emulator bundle", token).ConfigureAwait(true);
+
+        var chosen = selection.LaunchPresets.Single(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal));
+        await PickAsync(window, "emulator.project.presets.items", chosen, token).ConfigureAwait(true);
+        await ClickPaneActionAsync(window, "emulator.project.preset.use.toolbar", token).ConfigureAwait(true);
+        await WaitAsync(() => !selection.IsBusy && selection.ActiveLaunchPreset?.Id == target.Id, "activate the selected launch preset", token)
+            .ConfigureAwait(true);
+        var active = ProjectLaunchCatalog.CaptureActive(project);
+        Require(active?.Preset.Id == target.Id && active.Preset.AdapterId == target.Adapter,
+            "The native preset picker persisted a different emulator target.");
+    }
+
     private static async Task<SessionState> OpenSelectedAsync(WorkbenchWindow window, WorkbenchSession workbench,
-        string project, TargetReceipt target, bool build, CancellationToken token)
+        string project, TargetReceipt target, bool build, CancellationToken token, ExecutionStatus? expectedExecution = null)
     {
         var command = build ? workbench.View.StartDebuggingCommand : workbench.View.ReattachEmulatorCommand;
         var button = build ? "project.debug.start.toolbar" : "project.debug.reattach.toolbar";
@@ -139,14 +150,16 @@ internal static class LiveTargetPickerTests
             $"The selected target did not open the Emulation tab: {result?.Code} {result?.Summary}");
         var state = result!.Data!.Value.GetProperty("session").Deserialize<SessionState>(WireJson.Options)!;
         Require(state.Identity.AdapterId == target.Adapter && state.Identity.BundleId == target.Id &&
-            state.Identity.InstanceId != Guid.Empty && (target.Expected is null || state.Identity.InstanceId == target.Expected) &&
-            state.Execution == (target.Attaches ? ExecutionStatus.Running : ExecutionStatus.Paused),
-            "The picker opened a different backend or reported unexpected guest execution.");
+            state.Identity.InstanceId != Guid.Empty && (target.Expected is null || state.Identity.InstanceId == target.Expected),
+            "The picker opened a different backend or guest.");
+        var expected = expectedExecution ?? (target.Attaches ? ExecutionStatus.Running : ExecutionStatus.Paused);
+        Require(state.Execution == expected, $"The {target.Id} preset reported {state.Execution}; expected {expected}.");
         Require(File.Exists(Path.Combine(project, "build-complete")) == build,
             "The picker build and attach routes did not follow the selected preset.");
-        Require(state.Capabilities.Items.Any(capability => capability.Id == IMemoryPort.Capability) &&
-            state.Capabilities.Items.Any(capability => capability.Id == IRegisterPort.Capability),
-            "The selected native binding lost its negotiated raw inspection ports.");
+        var supportsRaw = target.Attaches || expected == ExecutionStatus.Paused;
+        Require(state.Capabilities.Items.Any(capability => capability.Id == IMemoryPort.Capability) == supportsRaw &&
+            state.Capabilities.Items.Any(capability => capability.Id == IRegisterPort.Capability) == supportsRaw,
+            "The raw inspection ports did not match the selected backend's execution state.");
         await FindAsync(window, (TextBlock text) => text.Text?.Contains($"{state.Identity.InstanceId:D} · Connected", StringComparison.Ordinal) == true,
             token).ConfigureAwait(true);
         return state;
