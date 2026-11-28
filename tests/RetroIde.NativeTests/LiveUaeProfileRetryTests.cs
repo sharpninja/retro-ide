@@ -66,6 +66,11 @@ internal static class LiveUaeProfileRetryTests
             Require(workbench.Layout.Focus("explorer"), "Project Explorer could not be focused.");
             workbench.ExplorerView.PickDirectoryAsync = _ => Task.FromResult<string?>(project.FullName);
             await ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
+            var opened = workbench.ExplorerView.OpenProjectCommand.ExecutionTask
+                ?? throw new InvalidOperationException("The native open-project command did not dispatch.");
+            await opened.WaitAsync(token).ConfigureAwait(true);
+            Require(workbench.ExplorerView.LastResult is { Code: "ok" },
+                $"Opening the profile project failed: {workbench.ExplorerView.LastResult?.Summary}");
             var source = await OpenProfileAsync(window, workbench, token).ConfigureAwait(true);
             var rejected = await StartAsync(window, workbench, token).ConfigureAwait(true);
             var instances = Path.Combine(fixture, "host-state", "instances");
@@ -131,8 +136,8 @@ internal static class LiveUaeProfileRetryTests
 
     internal static async Task<DocumentViewModel> OpenProfileAsync(WorkbenchWindow window, WorkbenchSession workbench, CancellationToken token)
     {
-        Require(workbench.Layout.Focus("explorer"), "Project Explorer could not be focused to browse the UAE40 profile.");
         await WaitAsync(() => workbench.ExplorerView.TreeRoots.Count == 1, "register the profile project", token).ConfigureAwait(true);
+        Require(workbench.Layout.Focus("explorer"), "Project Explorer could not be focused to browse the UAE40 profile.");
         var root = workbench.ExplorerView.TreeRoots.Single();
         var row = await FindAsync(window, (TreeViewItem item) => ReferenceEquals(item.DataContext, root), token).ConfigureAwait(true);
         await WaitAsync(() => row.IsLoaded, "load the native Explorer root row", token).ConfigureAwait(true);
