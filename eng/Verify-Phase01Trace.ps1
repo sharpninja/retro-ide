@@ -27,6 +27,7 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.RemoteControlWorkflowTests.RunAsync'
     'M:RetroIde.NativeTests.RemoteControlBuildTests.VerifyAsync'
     'M:RetroIde.NativeTests.LiveUaeWorkbenchTests.RunAsync'
+    'M:RetroIde.NativeTests.LiveUaeCleanupTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceConformanceTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync'
 )

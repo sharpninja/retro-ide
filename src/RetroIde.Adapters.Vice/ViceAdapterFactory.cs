@@ -58,7 +58,7 @@ public sealed class ViceAdapterFactory : IEmulatorAdapterFactory
             if (launch is not null && close == SessionClosePolicy.Detach)
                 await ViceWorker.StoreAsync(directory, process, port, request, cancellationToken).ConfigureAwait(false);
             cancellationToken.ThrowIfCancellationRequested();
-            var session = new ViceSession(identity, close, process, monitor, inspection, lease);
+            var session = new ViceSession(identity, close, process, monitor, inspection, lease, createdWorker: launch is not null);
             retained = true;
             return AdapterResult<IEmulatorSession>.Success(session);
         }

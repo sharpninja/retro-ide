@@ -45,18 +45,32 @@ internal sealed class PinnedEmulatorSession : IAsyncDisposable
         }
     }
 
-    internal async ValueTask CloseAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
+    internal async ValueTask CloseAndReleaseAsync(Guid operationId, string actor, CancellationToken token) =>
+        _ = await EndAsync(operationId, actor, abortLaunch: false, token).ConfigureAwait(false);
+
+    internal async ValueTask<bool> AbortLaunchAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
+    {
+        var ended = await EndAsync(operationId, actor, abortLaunch: true, token).ConfigureAwait(false);
+        return ended is { AppliedPolicy: SessionClosePolicy.StopOwnedHost } && ended.OperationId == operationId;
+    }
+
+    private async ValueTask<SessionCloseResult?> EndAsync(Guid operationId, string actor, bool abortLaunch, CancellationToken token)
     {
         try
         {
-            var closed = await Connection.CloseAsync(new SessionCloseRequest(Connection.Identity, operationId, actor), token)
-                .ConfigureAwait(false);
-            if (!closed.Succeeded)
-                _logger.LogWarning("Emulator session close returned {Code}.", closed.Error.Code);
+            var request = new SessionCloseRequest(Connection.Identity, operationId, actor);
+            var closed = abortLaunch && Connection is IProvisionalEmulatorLaunch provisional
+                ? await provisional.AbortLaunchAsync(request, token).ConfigureAwait(false)
+                : await Connection.CloseAsync(request, token).ConfigureAwait(false);
+            if (closed.Succeeded)
+                return closed.Value;
+            _logger.LogWarning("Emulator session close returned {Code}.", closed.Error.Code);
+            return null;
         }
         catch (Exception error) when (RuntimeFailures.CanRecover(error))
         {
             RuntimeFailures.Report(_logger, error, "close emulator session");
+            return null;
         }
         finally { await DisposeAsync().ConfigureAwait(false); }
     }

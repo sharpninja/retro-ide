@@ -39,6 +39,10 @@ internal static class LiveViceConformanceTests
                 await using var reopened = Required(await workspace.OpenCapturedAsync(project, pin, attach, token).ConfigureAwait(false));
                 if (reopened.InitialState.Identity != identity || reopened.InitialState.StateRevision <= original.InitialState.StateRevision)
                     throw new InvalidOperationException("VICE did not return the original instance with a newer connection state.");
+                var attached = (IProvisionalEmulatorLaunch)reopened.Connection;
+                var denied = await attached.AbortLaunchAsync(new(identity, Guid.NewGuid(), "vice-probe"), token).ConfigureAwait(false);
+                if (denied.Succeeded || denied.Error.Code != AdapterErrorCodes.Incompatible || native.HasExited)
+                    throw new InvalidOperationException("A reattached VICE connection was able to terminate a pre-existing worker.");
                 await InspectRawAsync(reopened, ExecutionStatus.Paused, token).ConfigureAwait(false);
                 await VerifyIsolationAsync(workspace, project, pin, provider, reopened, native, token).ConfigureAwait(false);
             }
@@ -49,9 +53,31 @@ internal static class LiveViceConformanceTests
                 await native.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
             }
 
+            await VerifyUnadoptedExitAsync(workspace, project, pin, provider, stateRoot, token).ConfigureAwait(false);
             Console.WriteLine($"VICE instance {identity.InstanceId:D} passed reattach, bounded raw reads, registers, stale revision and worker isolation.");
         }
         finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task VerifyUnadoptedExitAsync(EmulatorWorkspace workspace, WorkspaceExplorer.Root project, EmulatorBundleStore.Pin pin,
+        JsonElement provider, DirectoryInfo stateRoot, CancellationToken token)
+    {
+        var launch = new EmulatorSessionPlan("vice", new EmulatorConnection.Launch("emulator", [], SessionClosePolicy.Detach), provider);
+        await using var session = Required(await workspace.OpenCapturedAsync(project, pin, launch, token).ConfigureAwait(false));
+        var identity = session.InitialState.Identity;
+        using var native = await ObserveWorkerAsync(stateRoot, identity.InstanceId, token).ConfigureAwait(false);
+        try
+        {
+            if (!await session.AbortLaunchAndReleaseAsync(Guid.NewGuid(), "vice-probe", token).ConfigureAwait(false) || !native.HasExited)
+                throw new InvalidOperationException("The rejected VICE launch did not confirm that its native process exited.");
+            Console.WriteLine($"VICE worker {identity.InstanceId:D} exited after aborting an unadopted launch.");
+        }
+        finally
+        {
+            if (!native.HasExited)
+                native.Kill(entireProcessTree: true);
+            await native.WaitForExitAsync(CancellationToken.None).ConfigureAwait(false);
+        }
     }
 
     private static async Task<Process> ObserveWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token)

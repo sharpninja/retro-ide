@@ -10,7 +10,7 @@ internal sealed partial class ProjectBuildFeatures
     internal const string StartDebuggingId = "project.debug.start";
     internal const string ReattachId = "project.debug.reattach";
 
-    internal sealed record DebugResult(ProjectBuild.Result? Build, SessionState? Session);
+    internal sealed record DebugResult(ProjectBuild.Result? Build, SessionState? Session, SessionIdentity? OutstandingLaunch = null);
     internal sealed record DebugSessionState(SessionState State, bool Selected, string? ObservationErrorCode);
 
     internal Feature<ProjectInput> DebugSessions { get; } = new("project.debug.sessions", "project_list_emulator_sessions",
@@ -127,10 +127,12 @@ internal sealed partial class ProjectBuildFeatures
     {
         var adopted = false;
         var duplicate = false;
+        var launchStopped = true;
+        OperationResult finished;
         try
         {
             using var selection = await captured.Workspace.LockProjectAsync(captured.Project, token).ConfigureAwait(true);
-            var finished = actor.Authorize(operationId, mutation: true, () =>
+            finished = actor.Authorize(operationId, mutation: true, () =>
             {
                 if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
                     return rejection;
@@ -139,8 +141,11 @@ internal sealed partial class ProjectBuildFeatures
                 return adopted ? new OperationResult(operationId, "ok", built is null ? "Emulator session reattached." : "Debugger session opened.")
                     : OperationResult.Failure(operationId, "emulator_session_exists", "This emulator session is already attached.");
             });
-            return adopted ? FeatureOutcome.Success(finished.Summary, new DebugResult(built, session.InitialState))
-                : LaunchFailure(finished.Code, finished.Summary, built);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            finished = actor.Authorize(operationId, mutation: true, () =>
+                OperationResult.Failure(operationId, AdapterErrorCodes.Cancelled, "The debug launch was cancelled."));
         }
         finally
         {
@@ -150,11 +155,29 @@ internal sealed partial class ProjectBuildFeatures
                     await session.DisposeAsync().ConfigureAwait(true);
                 else
                 {
-                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-                    await session.CloseAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
+                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+                    if (captured.Target.Preset.Plan.Connection is EmulatorConnection.Launch)
+                        launchStopped = await session.AbortLaunchAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
+                    else
+                        await session.CloseAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
                 }
             }
         }
+
+        if (adopted)
+            return FeatureOutcome.Success(finished.Summary, new DebugResult(built, session.InitialState));
+        if (!launchStopped)
+        {
+            if (finished.Code is "unauthorized" or "forbidden")
+            {
+                captured.Workspace.ReportFailure(new InvalidOperationException(
+                    $"The worker exit could not be confirmed for instance {session.InitialState.Identity.InstanceId:D}."));
+                return LaunchFailure(finished.Code, finished.Summary, built);
+            }
+            return LaunchFailure(AdapterErrorCodes.UnknownOutcome,
+                "The emulator launch was rejected and its worker exit could not be confirmed.", built, session.InitialState.Identity);
+        }
+        return LaunchFailure(finished.Code, finished.Summary, built);
     }
 
     private static OperationResult? CheckLaunch(CapturedLaunch captured, IRegistration projection, Guid operationId, CancellationToken token)
@@ -169,8 +192,8 @@ internal sealed partial class ProjectBuildFeatures
             OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict, "The selected emulator bundle changed during the emulator operation.");
     }
 
-    private static FeatureOutcome LaunchFailure(string code, string message, ProjectBuild.Result? build) =>
-        new(code, message, JsonSerializer.SerializeToElement(new DebugResult(build, null), WireJson.Options));
+    private static FeatureOutcome LaunchFailure(string code, string message, ProjectBuild.Result? build, SessionIdentity? outstandingLaunch = null) =>
+        new(code, message, JsonSerializer.SerializeToElement(new DebugResult(build, null, outstandingLaunch), WireJson.Options));
 
     private sealed record CapturedLaunch(WorkspaceExplorer.Root Project, WorkbenchAddress Address, ProjectBuild? Build,
         ProjectLaunchCatalog.Active Target, Pin Binding, EmulatorWorkspace Workspace);

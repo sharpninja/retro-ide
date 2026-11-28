@@ -27,6 +27,11 @@ internal static class NativeDockingTests
                 LiveViceSharpConformanceTests.RunAsync().GetAwaiter().GetResult();
                 return 0;
             }
+            if (args is ["--live-uae-abort"])
+            {
+                LiveUaeCleanupTests.RunAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--remote-control-desktop"])
                 return RemoteControlDesktop.Run();
             var brandingOnly = args is ["--remote-control-branding"];

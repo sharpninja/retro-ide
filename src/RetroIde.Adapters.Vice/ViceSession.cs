@@ -6,13 +6,14 @@ using RetroIde.Emulation;
 
 namespace RetroIde.Adapters.Vice;
 
-internal sealed partial class ViceSession : IEmulatorSession, IMemoryPort, IRegisterPort
+internal sealed partial class ViceSession : IEmulatorSession, IProvisionalEmulatorLaunch, IMemoryPort, IRegisterPort
 {
     private readonly Process _process;
     private readonly FileStream _lease;
     private readonly ViceMonitor _monitor;
     private readonly ViceInspection _inspection;
     private readonly SessionClosePolicy _policy;
+    private readonly bool _createdWorker;
     private readonly Lock _gate = new();
     private readonly Queue<SessionState> _history = new();
     private TaskCompletionSource _changed = NewSignal();
@@ -20,10 +21,11 @@ internal sealed partial class ViceSession : IEmulatorSession, IMemoryPort, IRegi
     private int _closed;
 
     internal ViceSession(SessionIdentity identity, SessionClosePolicy policy, Process process, ViceMonitor monitor,
-        ViceInspection inspection, FileStream lease)
+        ViceInspection inspection, FileStream lease, bool createdWorker)
     {
         Identity = identity;
         _policy = policy;
+        _createdWorker = createdWorker;
         _process = process;
         _monitor = monitor;
         _inspection = inspection;
@@ -98,6 +100,22 @@ internal sealed partial class ViceSession : IEmulatorSession, IMemoryPort, IRegi
         {
             await DisposeAsync().ConfigureAwait(false);
             return AdapterResult<SessionCloseResult>.Success(new(request.OperationId, _policy));
+        }
+        catch (Exception error) when (ViceAdapterFactory.CanMap(error))
+        {
+            return AdapterResult<SessionCloseResult>.Failure(ViceAdapterFactory.Map(error, cancellationToken));
+        }
+    }
+
+    public async ValueTask<AdapterResult<SessionCloseResult>> AbortLaunchAsync(SessionCloseRequest request, CancellationToken cancellationToken)
+    {
+        if (request.Session != Identity || !_createdWorker)
+            return AdapterResult<SessionCloseResult>.Failure(new(AdapterErrorCodes.Incompatible, "This connection did not create the requested VICE worker."));
+        cancellationToken.ThrowIfCancellationRequested();
+        try
+        {
+            await ViceWorker.StopAsync(_process).ConfigureAwait(false);
+            return AdapterResult<SessionCloseResult>.Success(new(request.OperationId, SessionClosePolicy.StopOwnedHost));
         }
         catch (Exception error) when (ViceAdapterFactory.CanMap(error))
         {

@@ -98,9 +98,10 @@ public sealed partial class BuildLaunchWorkflowTests
 
     /// <summary>TEST-RETRO-002#verify-ac-session-controls. A pending open cannot publish after its bundle or preset changes.</summary>
     [AvaloniaTheory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task Changing_the_target_during_adapter_open_releases_the_stale_session(bool changePreset)
+    [InlineData(false, false)]
+    [InlineData(true, false)]
+    [InlineData(true, true)]
+    public async Task Changing_the_target_during_adapter_open_releases_the_stale_session(bool changePreset, bool detachOnly)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var token = deadline.Token;
@@ -112,6 +113,8 @@ public sealed partial class BuildLaunchWorkflowTests
             var (_, first) = await InstallLaunchFixtureAsync(data.FullName, token);
             var (_, second) = await InstallLaunchFixtureAsync(data.FullName, token, version: "1.1.0", revision: 'b');
             await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'built')", token);
+            if (detachOnly)
+                await ChangeLaunchFieldAsync(project, "connection", "mode", "adapter-owned", token);
             await File.WriteAllTextAsync(Path.Combine(project.FullName, "hold-adapter"), "hold", token);
 
             var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
@@ -128,20 +131,29 @@ public sealed partial class BuildLaunchWorkflowTests
 
             if (changePreset)
             {
-                var path = Path.Combine(project.FullName, ".retroide", "launch.json");
-                var document = JsonNode.Parse(await File.ReadAllTextAsync(path, token))!.AsObject();
-                document["machine"]!["id"] = "different-machine";
-                await File.WriteAllTextAsync(path, document.ToJsonString(), token);
+                await ChangeLaunchFieldAsync(project, "machine", "id", "different-machine", token);
             }
             else
                 await SelectFixturePinAsync(http, rootId, second);
             await File.WriteAllTextAsync(Path.Combine(project.FullName, "resume-adapter"), "continue", token);
             var completed = await WaitForOperationAsync(http, new(StringComparer.Ordinal) { ["operationId"] = operationId }, token);
-            Assert.Equal("revision_conflict", completed.GetProperty("data").GetProperty("code").GetString(), StringComparer.Ordinal);
+            var result = completed.GetProperty("data");
+            Assert.Equal(detachOnly ? AdapterErrorCodes.UnknownOutcome : AdapterErrorCodes.RevisionConflict,
+                result.GetProperty("code").GetString(), StringComparer.Ordinal);
+            if (detachOnly)
+                Assert.NotEqual(Guid.Empty, result.GetProperty("data").GetProperty("outstandingLaunch").GetProperty("instanceId").GetGuid());
             Assert.Equal(original, workbench.Layout.SelectedDocumentId, StringComparer.Ordinal);
             Assert.True(File.Exists(Path.Combine(project.FullName, "adapter-closed")));
         }
         finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task ChangeLaunchFieldAsync(DirectoryInfo project, string section, string name, string value, CancellationToken token)
+    {
+        var path = Path.Combine(project.FullName, ".retroide", "launch.json");
+        var document = JsonNode.Parse(await File.ReadAllTextAsync(path, token).ConfigureAwait(false))!.AsObject();
+        document[section]![name] = value;
+        await File.WriteAllTextAsync(path, document.ToJsonString(), token).ConfigureAwait(false);
     }
 
     /// <summary>TEST-RETRO-002#verify-ac-session-controls. A cancelled debug build must never open the binding.</summary>
