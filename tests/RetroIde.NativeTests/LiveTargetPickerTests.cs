@@ -154,17 +154,24 @@ internal static class LiveTargetPickerTests
     private static bool HasId(Control control, string id) =>
         string.Equals(AutomationProperties.GetAutomationId(control), id, StringComparison.Ordinal);
 
-    private static async Task StopFixtureWorkersAsync(DirectoryInfo root)
+    internal static async Task StopFixtureWorkersAsync(DirectoryInfo root)
     {
         using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
         foreach (var directory in root.EnumerateDirectories())
         {
             if (!Guid.TryParseExact(directory.Name, "N", out var id) || !File.Exists(Path.Combine(directory.FullName, "worker.json")))
                 continue;
-            using var process = await LiveViceConformanceTests.ObserveWorkerAsync(root, id, timeout.Token).ConfigureAwait(true);
-            if (!process.HasExited)
-                process.Kill(entireProcessTree: true);
-            await process.WaitForExitAsync(timeout.Token).ConfigureAwait(true);
+            try
+            {
+                using var process = await LiveViceConformanceTests.ObserveWorkerAsync(root, id, timeout.Token).ConfigureAwait(true);
+                if (!process.HasExited)
+                    process.Kill(entireProcessTree: true);
+                await process.WaitForExitAsync(timeout.Token).ConfigureAwait(true);
+            }
+            catch (ArgumentException error) when (error.ParamName == "processId")
+            {
+                // The exact fixture process has already exited.
+            }
         }
     }
 

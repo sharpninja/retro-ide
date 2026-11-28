@@ -28,10 +28,12 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.RemoteControlBuildTests.VerifyAsync'
     'M:RetroIde.NativeTests.LiveUaeWorkbenchTests.RunAsync'
     'M:RetroIde.NativeTests.ProductionAttachmentTests.RunLiveUaeRestartAsync'
+    'M:RetroIde.NativeTests.ProductionAttachmentTests.RunLiveUaeLifecycleAsync'
     'M:RetroIde.NativeTests.LiveUaeCleanupTests.RunAsync'
     'M:RetroIde.NativeTests.LiveUaeEventRecoveryTests.RunAsync'
     'M:RetroIde.NativeTests.LiveUaeStaleOpenTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceConformanceTests.RunAsync'
+    'M:RetroIde.NativeTests.LiveViceStaleOpenTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync'
     'M:RetroIde.NativeTests.LiveTargetPickerTests.RunAsync'
 )

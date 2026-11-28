@@ -42,6 +42,11 @@ internal static class NativeDockingTests
                 ProductionAttachmentTests.RunLiveUaeRestartAsync().GetAwaiter().GetResult();
                 return 0;
             }
+            if (args is ["--live-uae-lifecycle"])
+            {
+                ProductionAttachmentTests.RunLiveUaeLifecycleAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--remote-control-desktop"])
                 return RemoteControlDesktop.Run();
             var brandingOnly = args is ["--remote-control-branding"];
@@ -49,8 +54,10 @@ internal static class NativeDockingTests
             var buildOnly = args is ["--remote-control-build"];
             var liveUae = args is ["--live-uae"];
             var liveUaeStale = args is ["--live-uae-stale-open"];
+            var liveViceStale = args is ["--live-vice-stale-open"];
             var livePicker = args is ["--live-vice-picker"] or ["--live-vice-sharp-picker"];
-            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale && !livePicker)
+            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale &&
+                !liveViceStale && !livePicker)
                 throw new ArgumentException("Use --remote-control to run without desktop keyboard or mouse input.");
 
             var remoteControl = args.Length != 0;
@@ -62,11 +69,12 @@ internal static class NativeDockingTests
                 buildOnly ? RemoteControlBuildTests.RunAsync(finished) :
                 liveUae ? LiveUaeWorkbenchTests.RunAsync(finished) :
                 liveUaeStale ? LiveUaeStaleOpenTests.RunAsync(finished) :
+                liveViceStale ? LiveViceStaleOpenTests.RunAsync(finished) :
                 livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"], finished) :
                 remoteControl ? RemoteControlDockingTests.RunAsync(finished) : RunAsync(finished);
             Dispatcher.UIThread.MainLoop(finished.Token);
             result.GetAwaiter().GetResult();
-            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale && !livePicker)
+            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale && !liveViceStale && !livePicker)
                 Task.Run(() => ProductionAttachmentTests.RunAsync(useNativeShortcut: !remoteControl)).GetAwaiter().GetResult();
             return 0;
         }

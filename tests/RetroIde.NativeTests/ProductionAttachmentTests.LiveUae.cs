@@ -49,13 +49,7 @@ internal static partial class ProductionAttachmentTests
         var descriptor = AttachmentDescriptor.Read(path);
         using var http = descriptor.CreateHttpClient();
         await using var client = await ConnectAsync(descriptor, http, token).ConfigureAwait(false);
-        var initial = await ReadContextAsync(client, token).ConfigureAwait(false);
-        var opened = await client.CallToolAsync("workspace_open_root", new Dictionary<string, object?>(StringComparer.Ordinal)
-        {
-            ["context"] = JsonSerializer.SerializeToElement(initial, WireJson.Options), ["path"] = project, ["kind"] = "project",
-        }, cancellationToken: token).ConfigureAwait(false);
-        Require(Code(opened) == "ok", $"Could not open the test project: {opened.StructuredContent}.");
-        var rootId = opened.StructuredContent!.Value.GetProperty("data").GetProperty("id").GetGuid();
+        var rootId = await OpenNativeProjectAsync(client, project, token).ConfigureAwait(false);
         await desktop.RunUiCommandAsync("start-debugging", token).ConfigureAwait(false);
         var session = await ReadSelectedSessionAsync(client, rootId, token).ConfigureAwait(false);
 
@@ -68,6 +62,17 @@ internal static partial class ProductionAttachmentTests
         Require(!File.Exists(path), "The closed desktop retained its attachment descriptor.");
         await RequireUnavailableAsync(client, focused, "HTTP", token).ConfigureAwait(false);
         return new(desktop.Process.Id, focused, rootId, session);
+    }
+
+    private static async Task<Guid> OpenNativeProjectAsync(McpClient client, string project, CancellationToken token)
+    {
+        var initial = await ReadContextAsync(client, token).ConfigureAwait(false);
+        var opened = await client.CallToolAsync("workspace_open_root", new Dictionary<string, object?>(StringComparer.Ordinal)
+        {
+            ["context"] = JsonSerializer.SerializeToElement(initial, WireJson.Options), ["path"] = project, ["kind"] = "project",
+        }, cancellationToken: token).ConfigureAwait(false);
+        Require(Code(opened) == "ok", $"Could not open the test project: {opened.StructuredContent}.");
+        return opened.StructuredContent!.Value.GetProperty("data").GetProperty("id").GetGuid();
     }
 
     private static async Task VerifyIndependentAccessAsync(string data, string project, EmulatorBundleStore.Pin pin,

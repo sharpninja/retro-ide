@@ -66,6 +66,22 @@ internal static class RemoteControlDesktop
 
     private static async Task ExecuteAsync(Window window, string command)
     {
+        if (command.Split(' ') is ["observe-session", var id, var status] && Guid.TryParseExact(id, "D", out var instance))
+        {
+            var label = status switch
+            {
+                "connected" => "Connected",
+                "feed" => "Event feed unavailable",
+                "faulted" => "Worker faulted",
+                "disconnected" => "Disconnected",
+                _ => throw new InvalidOperationException("Unknown session observation in the native fixture."),
+            };
+            using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+            await RemoteControlWorkflowTests.FindAsync(window, (TextBlock text) =>
+                text.Text?.Contains($"{instance:D} · {label}", StringComparison.Ordinal) == true, deadline.Token).ConfigureAwait(true);
+            return;
+        }
+
         switch (command)
         {
             case "focus":

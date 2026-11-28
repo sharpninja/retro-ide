@@ -65,7 +65,16 @@ internal static class LiveUaeEventRecoveryTests
     private static async Task VerifyIsolatedWorkerFaultAsync(string fixture, SessionState first,
         IAsyncEnumerator<AdapterResult<SessionEvent>> control, CancellationToken token)
     {
-        var path = Path.Combine(fixture, "host-state", "instances", $"instance-{first.Identity.InstanceId:N}", "UAE40-v1.fs-uae");
+        await StopFixtureWorkerAsync(fixture, first.Identity.InstanceId, token).ConfigureAwait(false);
+        var fault = await UntilAsync(control, item => item.Value is SessionStateChanged { State.Lifecycle: SessionLifecycle.Faulted }, token)
+            .ConfigureAwait(false);
+        if (fault.Value!.Cursor.Session != first.Identity || fault.Value.StateRevision <= first.StateRevision)
+            throw new InvalidOperationException("The worker fault lost its authoritative identity or revision.");
+    }
+
+    internal static async Task StopFixtureWorkerAsync(string fixture, Guid instance, CancellationToken token)
+    {
+        var path = Path.Combine(fixture, "host-state", "instances", $"instance-{instance:N}", "UAE40-v1.fs-uae");
         foreach (var candidate in Process.GetProcessesByName("fs-uae"))
         {
             using (candidate)
@@ -77,10 +86,6 @@ internal static class LiveUaeEventRecoveryTests
                     continue;
                 candidate.Kill();
                 await candidate.WaitForExitAsync(token).ConfigureAwait(false);
-                var fault = await UntilAsync(control, item => item.Value is SessionStateChanged { State.Lifecycle: SessionLifecycle.Faulted }, token)
-                    .ConfigureAwait(false);
-                if (fault.Value!.Cursor.Session != first.Identity || fault.Value.StateRevision <= first.StateRevision)
-                    throw new InvalidOperationException("The worker fault lost its authoritative identity or revision.");
                 return;
             }
         }
@@ -101,7 +106,7 @@ internal static class LiveUaeEventRecoveryTests
         throw new InvalidOperationException("The UAE event stream ended before the expected observation.");
     }
 
-    private static async Task ChangeRouteAsync(string fixture, Guid instance, string mode, CancellationToken token)
+    internal static async Task ChangeRouteAsync(string fixture, Guid instance, string mode, CancellationToken token)
     {
         var path = Path.Combine(fixture, "event-fault.txt");
         var pending = path + ".tmp";
