@@ -10,7 +10,8 @@ internal sealed record ProjectBuild(string Executable, IReadOnlyList<string> Arg
     private const int MaximumConfigurationBytes = 64 * 1024;
     private const int MaximumOutputCharacters = 64 * 1024;
 
-    internal sealed record Result(Guid RootId, int ExitCode, string Output, string ErrorOutput);
+    internal sealed record Result(Guid RootId, int ExitCode, string Output, string ErrorOutput,
+        ProjectBuildDiagnostic[] Diagnostics);
 
     internal static async Task<ProjectBuild?> ReadAsync(string directory, CancellationToken token)
     {
@@ -70,7 +71,8 @@ internal sealed record ProjectBuild(string Executable, IReadOnlyList<string> Arg
         {
             await process.WaitForExitAsync(token).ConfigureAwait(false);
             var streams = await Task.WhenAll(output, error).ConfigureAwait(false);
-            return new Result(project.Id, process.ExitCode, streams[0], streams[1]);
+            var diagnostics = ProjectBuildDiagnostic.Read(project.Path, streams[0], streams[1]);
+            return new Result(project.Id, process.ExitCode, streams[0], streams[1], diagnostics);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
