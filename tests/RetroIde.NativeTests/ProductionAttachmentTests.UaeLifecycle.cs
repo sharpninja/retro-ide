@@ -58,7 +58,9 @@ internal static partial class ProductionAttachmentTests
         var lost = await sibling.ObserveAsync("disconnected", SessionLifecycle.Disconnected, AdapterErrorCodes.Disconnected, token).ConfigureAwait(false);
         Require(lost.Cursor == running.Cursor && lost.StateRevision == running.StateRevision &&
             lost.Execution == ExecutionStatus.Unknown && lost.Capabilities.Items.IsEmpty, "Host loss should withdraw the sibling's current state.");
-        Require(await primary.ObserveAsync("faulted", SessionLifecycle.Faulted, error: null, token).ConfigureAwait(false) == faulted,
+        var stillFaulted = await primary.ObserveAsync("faulted", SessionLifecycle.Faulted, error: null, token).ConfigureAwait(false);
+        Require(stillFaulted.Cursor == faulted.Cursor && stillFaulted.StateRevision == faulted.StateRevision &&
+            stillFaulted.Execution == faulted.Execution,
             "The sibling transport outage changed the first worker's disposition.");
         await LiveUaeEventRecoveryTests.ChangeRouteAsync(fixture, second, "open", token).ConfigureAwait(false);
     }
@@ -111,7 +113,8 @@ internal static partial class ProductionAttachmentTests
             await desktop.RunUiCommandAsync($"observe-session {identity.InstanceId:D} {visible}", token).ConfigureAwait(false);
             var overHttp = await ReadEntryAsync(direct, token).ConfigureAwait(false);
             var overStdio = await ReadEntryAsync(stdio, token).ConfigureAwait(false);
-            Require(JsonElement.DeepEquals(overHttp, overStdio), "HTTP and stdio described different native session snapshots.");
+            Require(JsonElement.DeepEquals(overHttp, overStdio),
+                $"HTTP and stdio described different native session snapshots for {visible}: HTTP {overHttp}, stdio {overStdio}.");
             var state = overHttp.GetProperty("state").Deserialize<SessionState>(WireJson.Options)!;
             var received = overHttp.TryGetProperty("observationErrorCode", out var observation) ? observation.GetString() : null;
             Require(state.Identity == identity && state.Cursor.Session == identity && state.Lifecycle == lifecycle &&

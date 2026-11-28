@@ -80,11 +80,18 @@ internal static class LiveViceConformanceTests
         }
     }
 
-    internal static async Task<Process> ObserveWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token)
+    internal static async Task<Process> ObserveWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token) =>
+        await FindWorkerAsync(root, id, token).ConfigureAwait(false) ??
+        throw new InvalidOperationException("The VICE worker has exited.");
+
+    internal static async Task<Process?> FindWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token)
     {
         using var record = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root.FullName, id.ToString("N"), "worker.json"), token)
             .ConfigureAwait(false));
-        var native = Process.GetProcessById(record.RootElement.GetProperty("ProcessId").GetInt32());
+        var pid = record.RootElement.GetProperty("ProcessId").GetInt32();
+        Process native;
+        try { native = Process.GetProcessById(pid); }
+        catch (ArgumentException) { return null; }
         if (native.StartTime.ToUniversalTime() == record.RootElement.GetProperty("StartedUtc").GetDateTime())
             return native;
         native.Dispose();

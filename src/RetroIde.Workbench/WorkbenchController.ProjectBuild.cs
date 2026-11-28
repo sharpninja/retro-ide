@@ -60,7 +60,7 @@ public sealed partial class WorkbenchController
             _layout.PresentEmulationSession(null);
             return;
         }
-        var state = session.Session.Control.State;
+        var state = session.PresentedState;
         var status = state.Lifecycle != SessionLifecycle.Connected ? WorkbenchText.EmulationLifecycle(state.Lifecycle) : session.ObservationErrorCode switch
         {
             AdapterErrorCodes.EventStreamUnavailable => WorkbenchText.EmulationEventStreamUnavailable,
@@ -93,11 +93,14 @@ public sealed partial class WorkbenchController
         }
     }
 
-    private void QueueDebugObservation(SessionIdentity identity, DebugSession watched, string? errorCode, bool stateReported = false) =>
+    private void QueueDebugObservation(SessionIdentity identity, DebugSession watched, string? errorCode, bool stateReported = false)
+    {
+        var state = watched.Session.Control.State;
         Dispatcher.UIThread.Post(() =>
         {
             if (_disposed || !_debugSessions.TryGetValue(identity, out var current) || !ReferenceEquals(watched, current))
                 return;
+            current.PresentedState = state;
             var stillDegraded = stateReported && current.Connected &&
                 string.Equals(current.ObservationErrorCode, AdapterErrorCodes.EventStreamUnavailable, StringComparison.Ordinal);
             if (!stillDegraded)
@@ -106,6 +109,7 @@ public sealed partial class WorkbenchController
                 RestoreDebugPresentation(identity);
             PublishProjectCommands();
         }, DispatcherPriority.Background);
+    }
 
     private sealed class DebugSession(Guid owner, Guid projectId, PinnedEmulatorSession session, ProjectLaunchCatalog.Active target)
     {
@@ -115,8 +119,9 @@ public sealed partial class WorkbenchController
         internal string Label => target.Preset.Label;
         internal string MachineId => target.Preset.MachineId;
         internal string TargetRevision => target.Revision;
+        internal SessionState PresentedState { get; set; } = session.InitialState;
         internal string? ObservationErrorCode { get; set; }
-        internal bool Connected => Session.Control.State.Lifecycle == SessionLifecycle.Connected &&
+        internal bool Connected => PresentedState.Lifecycle == SessionLifecycle.Connected &&
             !string.Equals(ObservationErrorCode, AdapterErrorCodes.Disconnected, StringComparison.Ordinal);
     }
 
@@ -211,7 +216,7 @@ public sealed partial class WorkbenchController
 
         public ProjectBuildFeatures.DebugSessionState[] ReadDebugSessions(Guid projectId) =>
             Controller._debugSessions.Where(pair => pair.Value.Owner == View.ViewKey && pair.Value.ProjectId == projectId)
-                .Select(pair => new ProjectBuildFeatures.DebugSessionState(pair.Value.Session.Control.State,
+                .Select(pair => new ProjectBuildFeatures.DebugSessionState(pair.Value.PresentedState,
                     pair.Key == Controller._displayedDebugSession, pair.Value.ObservationErrorCode)).ToArray();
 
         public bool TryAdoptSession(Guid projectId, ProjectLaunchCatalog.Active target, PinnedEmulatorSession session)

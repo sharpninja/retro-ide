@@ -161,17 +161,12 @@ internal static class LiveTargetPickerTests
         {
             if (!Guid.TryParseExact(directory.Name, "N", out var id) || !File.Exists(Path.Combine(directory.FullName, "worker.json")))
                 continue;
-            try
-            {
-                using var process = await LiveViceConformanceTests.ObserveWorkerAsync(root, id, timeout.Token).ConfigureAwait(true);
-                if (!process.HasExited)
-                    process.Kill(entireProcessTree: true);
-                await process.WaitForExitAsync(timeout.Token).ConfigureAwait(true);
-            }
-            catch (ArgumentException error) when (error.ParamName == "processId")
-            {
-                // The exact fixture process has already exited.
-            }
+            using var process = await LiveViceConformanceTests.FindWorkerAsync(root, id, timeout.Token).ConfigureAwait(true);
+            if (process is null)
+                continue;
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+            await process.WaitForExitAsync(timeout.Token).ConfigureAwait(true);
         }
     }
 
