@@ -104,7 +104,8 @@ public sealed partial class WorkbenchController
             var stillDegraded = stateReported && current.Connected &&
                 string.Equals(current.ObservationErrorCode, AdapterErrorCodes.EventStreamUnavailable, StringComparison.Ordinal);
             if (!stillDegraded)
-                current.ObservationErrorCode = errorCode;
+                current.ObservationErrorCode = state.Lifecycle != SessionLifecycle.Connected &&
+                    string.Equals(errorCode, AdapterErrorCodes.EventStreamUnavailable, StringComparison.Ordinal) ? null : errorCode;
             if (_displayedDebugSession == identity)
                 RestoreDebugPresentation(identity);
             PublishProjectCommands();
