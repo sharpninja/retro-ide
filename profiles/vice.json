@@ -14,14 +14,14 @@
       "bucket": "official",
       "id": "vice"
     },
-    "mode": "launch",
+    "mode": "adapter-owned",
     "arguments": [
       "-binarymonitor",
       "-binarymonitoraddress",
       "ip4://127.0.0.1:{monitorPort}"
     ],
     "settings": {
-      "monitorPort": 6502
+      "monitorPort": 0
     }
   }
 }

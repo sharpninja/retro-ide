@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../RetroIde.Emulation/RetroIde.Emulation.csproj" Private="false" />
+  </ItemGroup>
+</Project>

@@ -17,6 +17,11 @@ internal static class NativeDockingTests
     {
         try
         {
+            if (args is ["--live-vice"])
+            {
+                LiveViceConformanceTests.RunAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--remote-control-desktop"])
                 return RemoteControlDesktop.Run();
             var brandingOnly = args is ["--remote-control-branding"];
