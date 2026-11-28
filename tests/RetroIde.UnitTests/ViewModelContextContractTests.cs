@@ -76,7 +76,7 @@ public sealed class ViewModelContextContractTests
             "language_hover", "language_implementation", "language_list_problems", "language_list_server_edits", "language_list_servers", "language_open_location",
             "language_preview_code_action", "language_preview_completion", "language_references", "language_remove_server", "language_rename",
             "language_restart_server", "language_signature_help", "language_stop_server", "language_type_definition",
-            "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
+            "project_build", "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
             "workbench_operation_cancel", "workbench_operation_result", "workbench_operation_status",
             "workbench_set_display_language",
             "workspace_list_children", "workspace_list_roots", "workspace_open_file", "workspace_open_root",
@@ -88,6 +88,23 @@ public sealed class ViewModelContextContractTests
         var read = registry.Describe(registry.GetContext);
         Assert.Equal(contract.Schema.GetRawText(), focus.InputSchema.GetProperty("properties").GetProperty("context").GetRawText());
         Assert.Equal(contract.Schema.GetRawText(), read.OutputSchema.GetProperty("properties").GetProperty("context").GetRawText());
+    }
+
+    /// <summary>TEST-RETRO-002#verify-ac-profile-contract. Only a registered root and the live context identify the configured build.</summary>
+    [Fact]
+    public void Project_build_takes_a_root_and_context_instead_of_executable_arguments()
+    {
+        var context = new ViewContextContract(typeof(WorkbenchViewModel));
+        var registry = new FeatureRegistry(context);
+        var feature = Assert.Single(registry.Features, candidate =>
+            string.Equals(candidate.ToolName, "project_build", StringComparison.Ordinal));
+        Assert.True(feature.IsMutation);
+        var schema = registry.Describe(feature).InputSchema;
+        var properties = schema.GetProperty("properties");
+        Assert.Equal(new[] { "background", "context", "rootId" }, Fields(properties));
+        Assert.Equal(context.Schema.GetRawText(), properties.GetProperty("context").GetRawText(), StringComparer.Ordinal);
+        Assert.Equal(new[] { "context", "rootId" }, schema.GetProperty("required").EnumerateArray()
+            .Select(item => item.GetString()).Order(StringComparer.Ordinal), StringComparer.Ordinal);
     }
 
     private static string[] Fields(JsonElement element) => element.EnumerateObject().Select(x => x.Name).Order(StringComparer.Ordinal).ToArray();

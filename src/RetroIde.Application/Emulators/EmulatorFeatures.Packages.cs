@@ -59,7 +59,7 @@ internal sealed partial class EmulatorFeatures
 
     private static Project? ResolveProject(IWorkbenchRegistration view, Guid id) =>
         view is IExplorerRegistration { HasExplorer: true } explorer
-            ? explorer.Explorer.Roots.SingleOrDefault(root => root.Id == id && root.Kind == WorkspaceExplorer.RootKind.Project)
+            ? explorer.Explorer.FindProject(id)
             : null;
 
     private static FeatureOutcome MissingProject() => new("emulator_project_missing", "Open the selected root as a project in this workbench.");

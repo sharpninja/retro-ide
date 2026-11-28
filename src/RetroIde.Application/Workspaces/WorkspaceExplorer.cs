@@ -50,6 +50,12 @@ internal sealed class WorkspaceExplorer
         get { lock (_gate) return _roots.Values.ToArray(); }
     }
 
+    internal Root? FindProject(Guid id)
+    {
+        lock (_gate)
+            return _roots.TryGetValue(id, out var root) && root.Kind == RootKind.Project ? root : null;
+    }
+
     public Root AddRoot(string directory, RootKind kind)
     {
         if (!Enum.IsDefined(kind))

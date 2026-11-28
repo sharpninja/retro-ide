@@ -1,0 +1,49 @@
+using System.Text.Json;
+
+namespace RetroIde.Application.Workspaces;
+
+internal sealed class ProjectBuildFeatures
+{
+    internal const string BuildId = "project.build";
+
+    internal sealed record ProjectInput(Guid RootId);
+
+    internal Feature<ProjectInput> Build { get; } = new(BuildId, "project_build",
+        "Build the registered project using its local build configuration.", PrepareAsync,
+        typeof(ProjectBuild.Result), mutation: true, background: true);
+
+    private static async Task<FeatureOutcome> PrepareAsync(ProjectInput input, IWorkbenchRegistration view, CancellationToken token)
+    {
+        if (FindProject(view, input.RootId) is not { } project)
+            return MissingProject();
+
+        var definition = await ProjectBuild.ReadAsync(project.Path, token).ConfigureAwait(false);
+        if (definition is null)
+            return new("project_build_configuration", "Add a supported .retroide/build.json to build the project.");
+
+        return new FeatureOutcome("ok", "Project build prepared.")
+        {
+            Commit = current => FindProject(current, input.RootId) == project
+                ? new FeatureOutcome("ok", "Project build authorized.")
+                {
+                    ExecuteAuthorizedAsync = cancellationToken => BuildAsync(project, definition, cancellationToken),
+                }
+                : MissingProject(),
+        };
+    }
+
+    private static async Task<FeatureOutcome> BuildAsync(WorkspaceExplorer.Root project, ProjectBuild definition, CancellationToken token)
+    {
+        var result = await definition.ExecuteAsync(project, token).ConfigureAwait(false);
+        return result.ExitCode == 0
+            ? FeatureOutcome.Success("Project build succeeded.", result)
+            : new FeatureOutcome("project_build_failed", "The configured build exited with an error.",
+                JsonSerializer.SerializeToElement(result, WireJson.Options));
+    }
+
+    private static WorkspaceExplorer.Root? FindProject(IWorkbenchRegistration view, Guid id) =>
+        view is IExplorerRegistration { HasExplorer: true } explorer ? explorer.Explorer.FindProject(id) : null;
+
+    private static FeatureOutcome MissingProject() =>
+        new("project_not_open", "Open the selected root as a project in this workbench.");
+}

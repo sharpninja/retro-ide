@@ -275,6 +275,7 @@ public sealed class FeatureRegistry
         Terminals = new Terminals.TerminalFeatures();
         Language = new LanguageServerFeatures();
         Emulators = new EmulatorFeatures();
+        Projects = new ProjectBuildFeatures();
         var operations = new WorkbenchOperationFeatures();
         Features = ImmutableArray.Create<FeatureRegistration>(GetContext, FocusTool, operations.Status, operations.Result, operations.Cancel,
             Explorer.OpenRoot, Explorer.ReadRoots,
@@ -302,7 +303,8 @@ public sealed class FeatureRegistry
             Git.ExportPatch, Git.ReviewPatch, Git.ApplyPatch,
             Emulators.List, Emulators.Configure, Emulators.Refresh, Emulators.Remove,
             Emulators.Inventory, Emulators.Install, Emulators.Update, Emulators.RemoveBundle,
-            Emulators.Selection, Emulators.Select, Emulators.Rollback);
+            Emulators.Selection, Emulators.Select, Emulators.Rollback,
+            Projects.Build);
     }
 
     internal ExplorerFeatures Explorer { get; }
@@ -313,6 +315,7 @@ public sealed class FeatureRegistry
     internal Terminals.TerminalFeatures Terminals { get; }
     internal LanguageServerFeatures Language { get; }
     internal EmulatorFeatures Emulators { get; }
+    internal ProjectBuildFeatures Projects { get; }
     internal ViewContextContract? DocumentContextContract { get; }
 
     /// <summary>Gets the public workbench context contract shared by its tools.</summary>
