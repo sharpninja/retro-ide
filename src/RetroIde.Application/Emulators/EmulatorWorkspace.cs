@@ -104,6 +104,8 @@ internal sealed class EmulatorWorkspace
 
     internal SelectionState ReadSelection(Project project) => ProjectSelection(project.Id, Selection(project).Read());
 
+    internal bool IsSelectedPin(Project project, Pin pin) => Selection(project).Read()?.Active == pin;
+
     internal Task<AdapterResult<PinnedEmulatorSession>> OpenSelectedAsync(Project project, EmulatorSessionPlan plan,
         Func<string, IEmulatorAdapterFactory> activateBinding, CancellationToken token) =>
         OpenProjectBindingAsync(project, plan, activateBinding, expected: null, token);

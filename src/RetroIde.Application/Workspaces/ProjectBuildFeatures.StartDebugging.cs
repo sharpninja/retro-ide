@@ -104,6 +104,9 @@ internal sealed partial class ProjectBuildFeatures
             {
                 if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
                     return rejection;
+                if (!captured.Workspace.IsSelectedPin(captured.Project, captured.Binding))
+                    return OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict,
+                        "The selected emulator bundle changed while opening the debugger session.");
                 adopted = projection.TryAdoptSession(captured.Preset, session);
                 duplicate = !adopted;
                 return adopted ? new OperationResult(operationId, "ok", "Debugger session opened.")

@@ -36,6 +36,13 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
         var state = new SessionState(identity, SessionLifecycle.Connected, ExecutionStatus.Paused, 1, launch.ClosePolicy,
             new CapabilitySnapshot(1, []), new EventCursor(identity, 1));
         await File.WriteAllTextAsync(Path.Combine(directory, "adapter-started"), request.TargetProfileId, cancellationToken).ConfigureAwait(false);
+        if (File.Exists(Path.Combine(directory, "hold-adapter")))
+        {
+            var resume = Path.Combine(directory, "resume-adapter");
+            while (!File.Exists(resume))
+                await Task.Delay(25, cancellationToken).ConfigureAwait(false);
+        }
+
         return AdapterResult<IEmulatorSession>.Success(new FixtureSession(state, directory));
     }
 

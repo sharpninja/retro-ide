@@ -95,6 +95,82 @@ public sealed partial class BuildLaunchWorkflowTests
         finally { scratch.Delete(recursive: true); }
     }
 
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls. A pending open cannot publish after a bundle selection change.</summary>
+    [AvaloniaFact]
+    public async Task Changing_the_selected_pin_during_adapter_open_releases_the_stale_session()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var scratch = Directory.CreateTempSubdirectory("retro-ide-debug-opening-");
+        try
+        {
+            var project = scratch.CreateSubdirectory("project");
+            var data = scratch.CreateSubdirectory("data");
+            var (_, first) = await InstallLaunchFixtureAsync(data.FullName, token);
+            var (_, second) = await InstallLaunchFixtureAsync(data.FullName, token, version: "1.1.0", revision: 'b');
+            await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'built')", token);
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "hold-adapter"), "hold", token);
+
+            var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
+            await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+            await using var http = await Connection.ConnectAsync(workbench, token);
+            var rootId = await OpenProjectAsync(http, project);
+            await SelectFixturePinAsync(http, rootId, first);
+            var original = workbench.Layout.SelectedDocumentId;
+            var started = await http.ChangeAsync("project_start_debugging", new(StringComparer.Ordinal)
+                { ["rootId"] = rootId, ["background"] = true });
+            var operationId = started.GetProperty("data").GetProperty("operationId").GetGuid();
+            while (!File.Exists(Path.Combine(project.FullName, "adapter-started")))
+                await Task.Delay(25, token);
+
+            await SelectFixturePinAsync(http, rootId, second);
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "resume-adapter"), "continue", token);
+            var completed = await WaitForOperationAsync(http, new(StringComparer.Ordinal) { ["operationId"] = operationId }, token);
+            Assert.Equal("revision_conflict", completed.GetProperty("data").GetProperty("code").GetString(), StringComparer.Ordinal);
+            Assert.Equal(original, workbench.Layout.SelectedDocumentId, StringComparer.Ordinal);
+            Assert.True(File.Exists(Path.Combine(project.FullName, "adapter-closed")));
+        }
+        finally { scratch.Delete(recursive: true); }
+    }
+
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls. A cancelled debug build must never open the binding.</summary>
+    [AvaloniaFact]
+    public async Task Cancelling_debug_build_through_stdio_leaves_the_emulator_closed()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var scratch = Directory.CreateTempSubdirectory("retro-ide-debug-cancel-");
+        try
+        {
+            var project = scratch.CreateSubdirectory("project");
+            var data = scratch.CreateSubdirectory("data");
+            var (_, pin) = await InstallLaunchFixtureAsync(data.FullName, token);
+            await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-started', 'ready'); Start-Sleep -Seconds 20; "
+                + "[IO.File]::WriteAllText('build-complete', 'unexpected')", token);
+            var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
+            await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+            await using var http = await Connection.ConnectAsync(workbench, token);
+            await using var stdio = await http.ConnectStdioAsync(Path.Combine(scratch.FullName, "attach.json"), shareGrant: true);
+            var rootId = await OpenProjectAsync(http, project);
+            await SelectFixturePinAsync(http, rootId, pin);
+            var original = workbench.Layout.SelectedDocumentId;
+            var started = await http.ChangeAsync("project_start_debugging", new(StringComparer.Ordinal)
+                { ["rootId"] = rootId, ["background"] = true });
+            var handle = new Dictionary<string, object?>(StringComparer.Ordinal)
+                { ["operationId"] = started.GetProperty("data").GetProperty("operationId").GetGuid() };
+            while (!File.Exists(Path.Combine(project.FullName, "build-started")))
+                await Task.Delay(25, token);
+
+            await http.ChangeAsync("workbench_operation_cancel", new(handle, StringComparer.Ordinal), stdio);
+            var completed = await WaitForOperationAsync(http, handle, token);
+            Assert.Equal("cancelled", completed.GetProperty("data").GetProperty("code").GetString(), StringComparer.Ordinal);
+            Assert.Equal(original, workbench.Layout.SelectedDocumentId, StringComparer.Ordinal);
+            Assert.False(File.Exists(Path.Combine(project.FullName, "build-complete")));
+            Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-started")));
+        }
+        finally { scratch.Delete(recursive: true); }
+    }
+
     private static async Task<JsonElement> InvokeDesktopDebuggingAsync(WorkbenchSession workbench, CancellationToken token)
     {
         var window = new WorkbenchWindow(workbench);
