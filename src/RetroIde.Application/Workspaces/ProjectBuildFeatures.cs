@@ -8,14 +8,28 @@ internal sealed partial class ProjectBuildFeatures
     internal const string BuildId = "project.build";
 
     internal sealed record ProjectInput(Guid RootId);
+    internal readonly record struct CommandAvailability(bool Build, ProjectLaunchCatalog.Active? Target);
 
     internal interface IRegistration
     {
         void SetBuildBusy(bool busy);
         void PublishBuild(WorkspaceExplorer.Root project, ProjectBuild.Result result);
         bool IsCurrentProject(WorkspaceExplorer.Root project, WorkbenchAddress address);
-        bool TryAdoptSession(Guid projectId, ProjectLaunchPreset preset, PinnedEmulatorSession session);
+        bool IsTargetAttached(Guid projectId, ProjectLaunchCatalog.Active target);
+        bool TryAdoptSession(Guid projectId, ProjectLaunchCatalog.Active target, PinnedEmulatorSession session);
         DebugSessionState[] ReadDebugSessions(Guid projectId);
+    }
+
+    internal static async Task<CommandAvailability> ReadAvailabilityAsync(WorkspaceExplorer.Root project, EmulatorWorkspace? workspace,
+        CancellationToken token)
+    {
+        var build = await ProjectBuild.ReadAsync(project.Path, token).ConfigureAwait(false) is not null;
+        if (workspace is null || ProjectLaunchCatalog.CaptureActive(project.Path) is not { } active ||
+            workspace.ReadPresetPin(project, active.Preset) is not { } pin)
+            return new(build, null);
+
+        var failure = await workspace.VerifyPresetAsync(pin, active.Preset, token).ConfigureAwait(false);
+        return new(build, failure is null ? active : null);
     }
 
     internal Feature<ProjectInput> Build { get; } = new(BuildId, "project_build",

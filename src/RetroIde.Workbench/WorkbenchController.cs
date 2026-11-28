@@ -81,7 +81,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         view.CommandRequested += OnCommandRequested;
         view.SetFocusRoute(_registry.FocusTool.Id, CanFocus);
         view.SetLanguageRoute(_registry.Localization.SetLanguage.Id);
-        view.SetBuildProject(EligibleBuildProject());
+        RefreshBuildProject();
         view.Update(_layout.ActiveToolId, _layout.Revision);
     }
 
@@ -125,6 +125,8 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         view.SetFocusRoute(null, null);
         view.SetLanguageRoute(null);
         view.SetBuildProject(null);
+        if (_views.Count == 0 && !_disposed)
+            RefreshBuildProject();
     }
 
     internal void RegisterExplorer(ExplorerViewModel view, WorkbenchViewModel workbench, DocumentController documents)
@@ -152,6 +154,9 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
                 {
                     RuntimeFailures.Report(_logger, error, "Explorer watch projection", LogLevel.Warning);
                 }
+                if (_projectCommandRoot is { } active && changes.Any(change => change.Directory.RootId == active.Id &&
+                    (change.ProjectConfigurationChanged || change.RootAvailable is not null)))
+                    RefreshBuildProject(invalidate: true);
             }
         }, DispatcherPriority.Background), _logger);
         PublishExplorerState();

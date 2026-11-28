@@ -346,6 +346,8 @@
     "pane.emulation.connected": "Connected",
     "pane.emulation.disconnected": "Disconnected",
     "pane.emulation.closed": "Closed",
+    "pane.emulation.worker-faulted": "Worker faulted",
+    "pane.emulation.event-stream-unavailable": "Event feed unavailable",
     "pane.emulation.status-unavailable": "Session status unavailable",
     "pane.emulation.running": "Running",
     "pane.emulation.paused": "Paused",

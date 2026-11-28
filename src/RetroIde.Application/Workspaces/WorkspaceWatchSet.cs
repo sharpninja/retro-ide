@@ -4,7 +4,8 @@ namespace RetroIde.Application.Workspaces;
 
 internal sealed class WorkspaceWatchSet(Action<IReadOnlyList<WorkspaceWatchSet.Change>> publish, ILogger logger) : IDisposable
 {
-    internal sealed record Change(WorkspaceExplorer.Address Directory, bool Subtree = false, bool? RootAvailable = null);
+    internal sealed record Change(WorkspaceExplorer.Address Directory, bool Subtree = false, bool? RootAvailable = null,
+        bool ProjectConfigurationChanged = false);
 
     private static readonly TimeSpan FlushInterval = TimeSpan.FromMilliseconds(120);
     private static readonly TimeSpan AvailabilityInterval = TimeSpan.FromSeconds(1);
@@ -155,6 +156,7 @@ internal sealed class WorkspaceWatchSet(Action<IReadOnlyList<WorkspaceWatchSet.C
     private static Change Merge(Change previous, Change next) => next with
     {
         Subtree = previous.Subtree || next.Subtree, RootAvailable = next.RootAvailable ?? previous.RootAvailable,
+        ProjectConfigurationChanged = previous.ProjectConfigurationChanged || next.ProjectConfigurationChanged,
     };
 
     private sealed class RootWatch(WorkspaceExplorer.Root root, Action<Change> enqueue, ILogger logger) : IDisposable
@@ -216,6 +218,11 @@ internal sealed class WorkspaceWatchSet(Action<IReadOnlyList<WorkspaceWatchSet.C
                     IncludeSubdirectories = true,
                     NotifyFilter = NotifyFilters.FileName | NotifyFilters.DirectoryName,
                 };
+                if (root.Kind == WorkspaceExplorer.RootKind.Project)
+                {
+                    watcher.NotifyFilter |= NotifyFilters.LastWrite;
+                    watcher.Changed += OnContentChanged;
+                }
                 watcher.Created += OnChanged;
                 watcher.Deleted += OnChanged;
                 watcher.Renamed += OnRenamed;
@@ -278,6 +285,12 @@ internal sealed class WorkspaceWatchSet(Action<IReadOnlyList<WorkspaceWatchSet.C
 
         private void OnChanged(object sender, FileSystemEventArgs args) => EnqueueParent(args.FullPath);
 
+        private void OnContentChanged(object sender, FileSystemEventArgs args)
+        {
+            if (IsProjectConfiguration(Path.GetRelativePath(root.Path, args.FullPath)))
+                EnqueueParent(args.FullPath);
+        }
+
         private void OnRenamed(object sender, RenamedEventArgs args)
         {
             EnqueueParent(args.OldFullPath);
@@ -299,7 +312,11 @@ internal sealed class WorkspaceWatchSet(Action<IReadOnlyList<WorkspaceWatchSet.C
                 relative.StartsWith(".." + Path.DirectorySeparatorChar, StringComparison.Ordinal))
                 return;
 
-            enqueue(new Change(new WorkspaceExplorer.Address(root.Id, Path.GetDirectoryName(relative) ?? "")));
+            enqueue(new Change(new WorkspaceExplorer.Address(root.Id, Path.GetDirectoryName(relative) ?? ""),
+                ProjectConfigurationChanged: root.Kind == WorkspaceExplorer.RootKind.Project && IsProjectConfiguration(relative)));
         }
+
+        private static bool IsProjectConfiguration(string path) => path.Replace('\\', '/') is
+            ".retroide" or ".retroide/build.json" or ".retroide/launch.json" or ".retroide/emulator.json";
     }
 }

@@ -9,3 +9,7 @@ payload:
       - id: verify-ac-session-controls
       - id: verify-ac-profile-contract
       - id: verify-ac-capability-negotiation
+    - id: TEST-RETRO-007
+      acceptanceCriteria:
+      - id: ac-test-command-parity
+      - id: ac-test-command-availability

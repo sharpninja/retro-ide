@@ -24,6 +24,11 @@ internal sealed partial class EmulatorSessionControl
             SessionEventGap? gap = null;
             await foreach (var item in ReadSubscriptionAsync(cursor, revision, token).ConfigureAwait(false))
             {
+                if (!item.Succeeded && string.Equals(item.Error.Code, AdapterErrorCodes.Disconnected, StringComparison.Ordinal))
+                {
+                    yield return await CheckEventTransportAsync(item, token).ConfigureAwait(false);
+                    yield break;
+                }
                 yield return item;
                 if (item.Value is SessionEventGap missed)
                 {
@@ -35,9 +40,12 @@ internal sealed partial class EmulatorSessionControl
             if (gap is null)
                 yield break;
 
+            var before = State;
             var refreshed = await ReadAsync(token).ConfigureAwait(false);
             if (!refreshed.Succeeded)
             {
+                if (!token.IsCancellationRequested && string.Equals(refreshed.Error.Code, AdapterErrorCodes.Disconnected, StringComparison.Ordinal))
+                    MarkTransportLost(before);
                 yield return AdapterResult<SessionEvent>.Failure(refreshed.Error);
                 yield break;
             }
@@ -84,6 +92,11 @@ internal sealed partial class EmulatorSessionControl
                 yield break;
             }
             var observed = item.Value;
+            if (observed is SessionEventStreamStatus && observed.Cursor == cursor)
+            {
+                yield return item;
+                continue;
+            }
             if (!ValidEvent(observed, cursor, revision))
             {
                 yield return Fail<SessionEvent>(AdapterErrorCodes.Incompatible, "The emulator returned an invalid event or cursor.");
@@ -108,9 +121,41 @@ internal sealed partial class EmulatorSessionControl
 
     private bool ValidEvent(SessionEvent observed, EventCursor after, ulong? revision) =>
         observed.Cursor.Session == _identity && observed.Cursor.Sequence > after.Sequence &&
+        observed is not SessionEventStreamStatus &&
         (revision is null || observed.StateRevision >= revision) &&
         (observed is not SessionStateChanged changed ||
             (Matches(changed.State) && changed.State.Cursor == observed.Cursor && changed.State.StateRevision == observed.StateRevision));
+
+    private async ValueTask<AdapterResult<SessionEvent>> CheckEventTransportAsync(AdapterResult<SessionEvent> interruption,
+        CancellationToken token)
+    {
+        var before = State;
+        var probe = await ReadAsync(token).ConfigureAwait(false);
+        if (probe.Succeeded)
+        {
+            var state = probe.Value;
+            return state.Lifecycle == SessionLifecycle.Connected
+                ? AdapterResult<SessionEvent>.Success(new SessionEventStreamStatus(state.Cursor, state.StateRevision, Available: false))
+                : AdapterResult<SessionEvent>.Success(new SessionStateChanged(state));
+        }
+        if (!token.IsCancellationRequested && string.Equals(probe.Error.Code, AdapterErrorCodes.Disconnected, StringComparison.Ordinal))
+            MarkTransportLost(before);
+        return string.Equals(probe.Error.Code, AdapterErrorCodes.Disconnected, StringComparison.Ordinal) ? interruption :
+            AdapterResult<SessionEvent>.Failure(probe.Error);
+    }
+
+    private void MarkTransportLost(SessionState expected)
+    {
+        if (expected.Lifecycle != SessionLifecycle.Connected)
+            return;
+        var lost = expected with
+        {
+            Lifecycle = SessionLifecycle.Disconnected,
+            Execution = ExecutionStatus.Unknown,
+            Capabilities = new CapabilitySnapshot(expected.Capabilities.Revision, []),
+        };
+        _ = Interlocked.CompareExchange(ref _state, lost, expected);
+    }
 
     private AdapterResult<IAsyncEnumerator<SessionEvent>> Subscribe(EventCursor cursor, CancellationToken token)
     {

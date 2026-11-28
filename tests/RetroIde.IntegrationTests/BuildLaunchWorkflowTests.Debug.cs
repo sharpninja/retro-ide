@@ -226,6 +226,8 @@ public sealed partial class BuildLaunchWorkflowTests
         window.Show();
         try
         {
+            while (!workbench.View.StartDebuggingCommand.CanExecute(null))
+                await Task.Delay(25, token).ConfigureAwait(true);
             await WorkbenchRemoteControl.ClickAsync(window, "project.debug.start.toolbar").ConfigureAwait(true);
             await Assert.IsAssignableFrom<Task>(workbench.View.StartDebuggingCommand.ExecutionTask).WaitAsync(token).ConfigureAwait(true);
             return JsonSerializer.SerializeToElement(workbench.View.LastResult, new JsonSerializerOptions(JsonSerializerDefaults.Web));

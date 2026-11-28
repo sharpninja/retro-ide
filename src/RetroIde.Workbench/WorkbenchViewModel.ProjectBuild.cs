@@ -7,33 +7,43 @@ namespace RetroIde.Workbench;
 
 public sealed partial class WorkbenchViewModel
 {
-    private Guid? _buildProjectId;
+    private (Guid? Project, bool Build, bool Debug, bool Reattach) _projectCommands;
 
-    internal void SetBuildProject(Guid? rootId)
+    internal void SetBuildProject(Guid? rootId, bool build = false, bool debug = false, bool reattach = false)
     {
-        if (_buildProjectId == rootId)
+        var next = (rootId, build, debug, reattach);
+        if (_projectCommands == next)
             return;
-        _buildProjectId = rootId;
+        _projectCommands = next;
         BuildProjectCommand.NotifyCanExecuteChanged();
         StartDebuggingCommand.NotifyCanExecuteChanged();
         ReattachEmulatorCommand.NotifyCanExecuteChanged();
     }
 
-    private bool CanBuildProject() => _buildProjectId is not null;
+    private bool CanBuildProject() => _projectCommands.Build;
+    private bool CanStartDebugging() => _projectCommands.Debug;
+    private bool CanReattachEmulator() => _projectCommands.Reattach;
 
     [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
     private Task BuildProjectAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.BuildId, token);
 
-    [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
+    [RelayCommand(CanExecute = nameof(CanStartDebugging), IncludeCancelCommand = true)]
     private Task StartDebuggingAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.StartDebuggingId, token);
 
-    [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
+    [RelayCommand(CanExecute = nameof(CanReattachEmulator), IncludeCancelCommand = true)]
     private Task ReattachEmulatorAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.ReattachId, token);
 
     private async Task RunProjectCommandAsync(string commandId, CancellationToken token)
     {
         Dispatcher.UIThread.VerifyAccess();
-        if (_buildProjectId is not { } project)
+        var allowed = commandId switch
+        {
+            ProjectBuildFeatures.BuildId => CanBuildProject(),
+            ProjectBuildFeatures.StartDebuggingId => CanStartDebugging(),
+            ProjectBuildFeatures.ReattachId => CanReattachEmulator(),
+            _ => false,
+        };
+        if (!allowed || _projectCommands.Project is not { } project)
             return;
         var request = new ViewCommandRequested(Guid.NewGuid(), commandId, Address, ViewKey,
             new ProjectBuildFeatures.ProjectInput(project), token);

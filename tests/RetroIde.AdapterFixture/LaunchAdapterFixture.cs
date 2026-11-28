@@ -61,20 +61,34 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
         public async IAsyncEnumerable<SessionEvent> ReadEventsAsync(EventCursor? after,
             [EnumeratorCancellation] CancellationToken cancellationToken)
         {
-            if (!File.Exists(Path.Combine(directory, "watch-adapter")))
+            var watcher = Path.Combine(directory, "watch-adapter");
+            if (!File.Exists(watcher))
                 yield break;
-            var lost = Path.Combine(directory, "adapter-control-lost");
-            while (!File.Exists(lost))
-                await Task.Delay(25, cancellationToken).ConfigureAwait(false);
+            var fault = string.Equals(await File.ReadAllTextAsync(watcher, cancellationToken).ConfigureAwait(false), "fault", StringComparison.Ordinal);
+            if (fault)
+            {
+                await WaitForSignalAsync("adapter-events-unavailable", cancellationToken).ConfigureAwait(false);
+                yield return new SessionEventStreamStatus(_state.Cursor, _state.StateRevision, Available: false);
+                await WaitForSignalAsync("adapter-events-recovered", cancellationToken).ConfigureAwait(false);
+                yield return new SessionEventStreamStatus(_state.Cursor, _state.StateRevision, Available: true);
+            }
+            await WaitForSignalAsync("adapter-control-lost", cancellationToken).ConfigureAwait(false);
             _state = _state with
             {
-                Lifecycle = SessionLifecycle.Disconnected,
-                Execution = ExecutionStatus.Unknown,
+                Lifecycle = fault ? SessionLifecycle.Faulted : SessionLifecycle.Disconnected,
+                Execution = fault ? ExecutionStatus.Stopped : ExecutionStatus.Unknown,
                 StateRevision = 2,
                 Cursor = new(Identity, 2),
             };
             if (after is null || after.Sequence < _state.Cursor.Sequence)
                 yield return new SessionStateChanged(_state);
+        }
+
+        private async Task WaitForSignalAsync(string name, CancellationToken token)
+        {
+            var path = Path.Combine(directory, name);
+            while (!File.Exists(path))
+                await Task.Delay(25, token).ConfigureAwait(false);
         }
 
         public bool TryGetPort<TPort>(CapabilityId capability, [NotNullWhen(true)] out TPort? port)

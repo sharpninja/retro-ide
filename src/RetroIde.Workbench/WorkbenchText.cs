@@ -33,6 +33,8 @@ internal static class WorkbenchText
     internal const string EmulationConnected = "pane.emulation.connected";
     internal const string EmulationDisconnected = "pane.emulation.disconnected";
     internal const string EmulationClosed = "pane.emulation.closed";
+    internal const string EmulationWorkerFaulted = "pane.emulation.worker-faulted";
+    internal const string EmulationEventStreamUnavailable = "pane.emulation.event-stream-unavailable";
     internal const string EmulationStatusUnavailable = "pane.emulation.status-unavailable";
     internal const string EmulationRunning = "pane.emulation.running";
     internal const string EmulationPaused = "pane.emulation.paused";
@@ -43,6 +45,7 @@ internal static class WorkbenchText
         SessionLifecycle.Connected => EmulationConnected,
         SessionLifecycle.Disconnected => EmulationDisconnected,
         SessionLifecycle.Closed => EmulationClosed,
+        SessionLifecycle.Faulted => EmulationWorkerFaulted,
         _ => EmulationStatusUnavailable,
     };
 
@@ -215,7 +218,8 @@ internal static class WorkbenchText
             LanguageProfiles, LanguageRoot, LanguageProfileId, LanguageExecutable, LanguageAssociations, LanguageArguments,
             LanguageInitialization, LanguageSettings, LanguageAdvanced, LanguageConfiguration, LanguageInvalidFields,
             LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, LanguageProblemLimit,
-            EmulationConnected, EmulationDisconnected, EmulationClosed, EmulationStatusUnavailable, EmulationRunning, EmulationPaused, EmulationStopped,
+            EmulationConnected, EmulationDisconnected, EmulationClosed, EmulationWorkerFaulted, EmulationEventStreamUnavailable,
+            EmulationStatusUnavailable, EmulationRunning, EmulationPaused, EmulationStopped,
             LanguageServerEditReviews, LanguageServerEditPreview, LanguageServerEditIndicator,
             LanguageState("starting"), LanguageState("running"), LanguageState("stopped"), LanguageState("faulted"), LanguageState(""),
             LanguageSeverity(1), LanguageSeverity(2), LanguageSeverity(3), LanguageSeverity(4), LanguageSeverity(null), LanguageNewSymbol, LanguageTools, LanguageNoResults, SearchQuery, SearchReplacement, SearchMatchCase, FocusSelector, NoEmulator,

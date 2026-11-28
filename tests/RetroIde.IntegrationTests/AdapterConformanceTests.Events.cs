@@ -5,6 +5,51 @@ namespace RetroIde.IntegrationTests;
 
 public sealed partial class AdapterConformanceTests
 {
+    /// <summary>TEST-RETRO-002#verify-ac-capability-negotiation. An event-only outage preserves the cursor and subsequent state changes.</summary>
+    [Fact]
+    public async Task Event_transport_status_does_not_consume_the_current_cursor()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var adapter = new ControlAdapter();
+        var control = adapter.StartControl();
+        var initial = adapter.Current;
+        var degraded = new SessionEventStreamStatus(initial.Cursor, initial.StateRevision, Available: false);
+        var recovered = degraded with { Available = true };
+        var after = adapter.MakeState(2, 2, SessionLifecycle.Connected);
+        adapter.Events[1] = [degraded, recovered, new SessionStateChanged(after)];
+
+        var events = await control.WatchAsync(null, token).ToArrayAsync(token);
+        Assert.Collection(events,
+            item => Assert.Equal(degraded, Assert.IsType<SessionEventStreamStatus>(item.Value)),
+            item => Assert.Equal(recovered, Assert.IsType<SessionEventStreamStatus>(item.Value)),
+            item => Assert.Equal(after, Assert.IsType<SessionStateChanged>(item.Value).State));
+        Assert.Equal([1UL], adapter.Subscribed);
+        Assert.Equal(after, control.State);
+    }
+
+    /// <summary>TEST-RETRO-002#verify-ac-capability-negotiation. Complete transport loss withdraws capabilities without inventing a backend revision.</summary>
+    [Fact]
+    public async Task Event_transport_loss_marks_only_that_connection_disconnected()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var adapter = new ControlAdapter
+        {
+            OnSubscribe = () => throw new HttpRequestException("Fixture transport disconnected."),
+            OnReadState = _ => ValueTask.FromResult(AdapterResult<SessionState>.Failure(new(AdapterErrorCodes.Disconnected, "Fixture host unavailable."))),
+        };
+        var control = adapter.StartControl();
+        var sibling = new ControlAdapter().StartControl();
+        var initial = control.State;
+
+        var error = Assert.Single(await control.WatchAsync(null, token).ToArrayAsync(token));
+        Assert.Equal(AdapterErrorCodes.Disconnected, error.Error?.Code, StringComparer.Ordinal);
+        Assert.Equal(SessionLifecycle.Disconnected, control.State.Lifecycle);
+        Assert.Equal(initial.Cursor, control.State.Cursor);
+        Assert.Equal(initial.StateRevision, control.State.StateRevision);
+        Assert.Empty(control.State.Capabilities.Items);
+        Assert.Equal(SessionLifecycle.Connected, sibling.State.Lifecycle);
+    }
+
     /// <summary>Checks both explicit expiration and a sequence jump, followed by state reload and cursor resumption.</summary>
     /// <remarks>TEST-RETRO-010#ac-test-control-semantics.</remarks>
     [Theory]

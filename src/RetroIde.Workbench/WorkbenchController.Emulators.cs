@@ -12,7 +12,10 @@ public sealed partial class WorkbenchController
     private void NotifyEmulatorPackagesChanged(Registration origin)
     {
         Dispatcher.UIThread.VerifyAccess();
-        if (!_disposed && ReferenceEquals(Resolve(origin.View.ViewKey), origin) && _emulatorsView is { } view &&
+        if (_disposed || !ReferenceEquals(Resolve(origin.View.ViewKey), origin))
+            return;
+        RefreshBuildProject(invalidate: true);
+        if (_emulatorsView is { } view &&
             view.ParentViewKey == origin.View.ViewKey && ReferenceEquals(GetView<IView>(view.ViewKey), view))
             view.RefreshPackages();
     }

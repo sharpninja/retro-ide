@@ -83,6 +83,8 @@ internal sealed partial class EmulatorSessionControl
 
     private AdapterError? CheckPortState(SessionState state, SessionOperation scope, bool requireRevision = false)
     {
+        if (state.Lifecycle == SessionLifecycle.Faulted)
+            return new(AdapterErrorCodes.InvalidState, "The emulator worker faulted.", scope.OperationId);
         if (_sessionLifetime.IsCancellationRequested || state.Lifecycle != SessionLifecycle.Connected)
             return new(AdapterErrorCodes.Disconnected, "The emulator session is disconnected.", scope.OperationId);
         if (requireRevision && scope.ExpectedRevision is null)

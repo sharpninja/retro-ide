@@ -113,6 +113,35 @@ internal sealed class EmulatorWorkspace
 
     internal bool IsSelectedPin(Project project, Pin pin) => Selection(project).Read()?.Active == pin;
 
+    internal Pin? ReadPresetPin(Project project, ProjectLaunchPreset preset)
+    {
+        var selected = Selection(project).Read()?.Active;
+        return selected is { } pin && string.Equals(pin.Bucket, preset.BucketId, StringComparison.Ordinal) &&
+            string.Equals(pin.Bundle, preset.BundleId, StringComparison.Ordinal) ? pin : null;
+    }
+
+    internal async Task<AdapterError?> VerifyPresetAsync(Pin pin, ProjectLaunchPreset preset, CancellationToken token)
+    {
+        var binding = ResolveBinding(() => _store.Acquire(pin, RuntimeInformation.RuntimeIdentifier, AdapterApi));
+        if (!binding.Succeeded)
+            return binding.Error;
+        if (!string.Equals(binding.Value.Installation.Manifest.AdapterId, preset.AdapterId, StringComparison.Ordinal))
+        {
+            binding.Value.Dispose();
+            return new(AdapterErrorCodes.Incompatible, "The pinned bundle does not implement the preset's adapter.");
+        }
+        try
+        {
+            return await EmulatorSessionCoordinator.VerifyTargetAsync(binding.Value, preset.Plan, token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { throw; }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            ReportFailure(error);
+            return new(AdapterErrorCodes.Incompatible, "The pinned emulator binding could not be inspected.");
+        }
+    }
+
     internal Task<AdapterResult<PinnedEmulatorSession>> OpenSelectedAsync(Project project, EmulatorSessionPlan plan,
         Func<string, IEmulatorAdapterFactory> activateBinding, CancellationToken token) =>
         OpenProjectBindingAsync(project, plan, activateBinding, expected: null, token);

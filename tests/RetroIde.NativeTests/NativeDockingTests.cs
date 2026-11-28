@@ -32,6 +32,11 @@ internal static class NativeDockingTests
                 LiveUaeCleanupTests.RunAsync().GetAwaiter().GetResult();
                 return 0;
             }
+            if (args is ["--live-uae-events"])
+            {
+                LiveUaeEventRecoveryTests.RunAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--remote-control-desktop"])
                 return RemoteControlDesktop.Run();
             var brandingOnly = args is ["--remote-control-branding"];

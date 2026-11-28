@@ -13,8 +13,10 @@ namespace RetroIde.IntegrationTests;
 public sealed partial class BuildLaunchWorkflowTests
 {
     /// <summary>TEST-RETRO-002#verify-ac-session-controls. The Emulation tab and both MCP transports observe real adapter lifecycle events.</summary>
-    [AvaloniaFact]
-    public async Task Adapter_control_loss_updates_the_emulation_tab_and_both_transports()
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Emulator_lifecycle_and_event_feed_status_reach_the_tab_and_both_transports(bool fault)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var token = deadline.Token;
@@ -25,7 +27,7 @@ public sealed partial class BuildLaunchWorkflowTests
             var data = scratch.CreateSubdirectory("data");
             var (_, pin) = await InstallLaunchFixtureAsync(data.FullName, token).ConfigureAwait(true);
             await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'built')", token).ConfigureAwait(true);
-            await File.WriteAllTextAsync(Path.Combine(project.FullName, "watch-adapter"), "subscribe", token).ConfigureAwait(true);
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "watch-adapter"), fault ? "fault" : "subscribe", token).ConfigureAwait(true);
             var workspace = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
             await using var workbench = new WorkbenchSession(workspace, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
             await using var http = await Connection.ConnectAsync(workbench, token).ConfigureAwait(true);
@@ -43,16 +45,27 @@ public sealed partial class BuildLaunchWorkflowTests
                 var session = launched.GetProperty("data").GetProperty("session").GetProperty("identity").GetProperty("instanceId").GetGuid();
                 Assert.Equal("emulation", workbench.Layout.SelectedDocumentId, StringComparer.Ordinal);
                 await WaitForSessionTextAsync(window, $"{session:D} · Connected", token).ConfigureAwait(true);
-                await File.WriteAllTextAsync(Path.Combine(project.FullName, "adapter-control-lost"), "disconnected", token).ConfigureAwait(true);
-                await WaitForSessionTextAsync(window, $"{session:D} · Disconnected", token).ConfigureAwait(true);
-
                 Dictionary<string, object?> input = new(StringComparer.Ordinal) { ["rootId"] = projectId };
+                if (fault)
+                {
+                    await File.WriteAllTextAsync(Path.Combine(project.FullName, "adapter-events-unavailable"), "outage", token).ConfigureAwait(true);
+                    await WaitForSessionTextAsync(window, $"{session:D} · Event feed unavailable", token).ConfigureAwait(true);
+                    var degraded = await http.CallAsync("project_list_emulator_sessions", input, stdio).ConfigureAwait(true);
+                    var sessionEntry = Assert.Single(degraded.GetProperty("data").EnumerateArray());
+                    Assert.Equal(AdapterErrorCodes.EventStreamUnavailable, sessionEntry.GetProperty("observationErrorCode").GetString(), StringComparer.Ordinal);
+                    Assert.Equal((int)SessionLifecycle.Connected, sessionEntry.GetProperty("state").GetProperty("lifecycle").GetInt32());
+                    await File.WriteAllTextAsync(Path.Combine(project.FullName, "adapter-events-recovered"), "reconnected", token).ConfigureAwait(true);
+                    await WaitForSessionTextAsync(window, $"{session:D} · Connected", token).ConfigureAwait(true);
+                }
+                await File.WriteAllTextAsync(Path.Combine(project.FullName, "adapter-control-lost"), "disconnected", token).ConfigureAwait(true);
+                await WaitForSessionTextAsync(window, $"{session:D} · {(fault ? "Worker faulted" : "Disconnected")}", token).ConfigureAwait(true);
+
                 var fromHttp = await http.CallAsync("project_list_emulator_sessions", input).ConfigureAwait(true);
                 var fromStdio = await http.CallAsync("project_list_emulator_sessions", input, stdio).ConfigureAwait(true);
                 var entry = Assert.Single(fromHttp.GetProperty("data").EnumerateArray());
                 var state = entry.GetProperty("state");
                 Assert.Equal(session, state.GetProperty("identity").GetProperty("instanceId").GetGuid());
-                Assert.Equal((int)SessionLifecycle.Disconnected, state.GetProperty("lifecycle").GetInt32());
+                Assert.Equal((int)(fault ? SessionLifecycle.Faulted : SessionLifecycle.Disconnected), state.GetProperty("lifecycle").GetInt32());
                 Assert.Equal(2UL, state.GetProperty("stateRevision").GetUInt64());
                 Assert.Equal(fromHttp.GetProperty("data").GetRawText(), fromStdio.GetProperty("data").GetRawText(), StringComparer.Ordinal);
                 Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-closed")));

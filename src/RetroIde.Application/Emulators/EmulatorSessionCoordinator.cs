@@ -7,6 +7,21 @@ namespace RetroIde.Application.Emulators;
 
 internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFactory>? activateBinding, ILogger logger)
 {
+    internal static async Task<AdapterError?> VerifyTargetAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan,
+        CancellationToken token)
+    {
+        using (binding)
+        {
+            var installed = binding.Installation;
+            if (ResolveTarget(installed, plan.Connection) is null)
+                return new(AdapterErrorCodes.InvalidArgument, "The project target does not match the installed emulator bundle.");
+
+            using var adapter = InstalledEmulatorAdapter.Load(installed);
+            var negotiated = await NegotiateAsync(adapter, installed, plan.Connection.Mode, token).ConfigureAwait(false);
+            return negotiated.Succeeded ? null : negotiated.Error;
+        }
+    }
+
     internal async Task<OpenResult> OpenAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan, CancellationToken token)
     {
         EmulatorBundleStore.BundleLease? lease = binding;
@@ -24,12 +39,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
             var factory = activateBinding is null
                 ? bindingScope = InstalledEmulatorAdapter.Load(installed)
                 : activateBinding(installed.EntryPoint("binding"));
-            var described = await factory.DescribeAsync(token).ConfigureAwait(false);
-            if (!described.Succeeded)
-                return OpenResult.Failure(described.Error);
-
-            var negotiated = AdapterContract.Negotiate(installed.Manifest.AdapterId, installed.Manifest.AdapterApi,
-                [AdapterContract.CurrentVersion], described.Value, plan.Connection.Mode);
+            var negotiated = await NegotiateAsync(factory, installed, plan.Connection.Mode, token).ConfigureAwait(false);
             if (!negotiated.Succeeded)
                 return OpenResult.Failure(negotiated.Error);
 
@@ -74,6 +84,16 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 finally { PinnedEmulatorSession.ReleaseBinding(bindingScope, logger); }
             }
         }
+    }
+
+    private static async Task<AdapterResult<Version>> NegotiateAsync(IEmulatorAdapterFactory factory, InstalledBundle installed,
+        SessionMode mode, CancellationToken token)
+    {
+        var described = await factory.DescribeAsync(token).ConfigureAwait(false);
+        return described.Succeeded
+            ? AdapterContract.Negotiate(installed.Manifest.AdapterId, installed.Manifest.AdapterApi,
+                [AdapterContract.CurrentVersion], described.Value, mode)
+            : AdapterResult<Version>.Failure(described.Error);
     }
 
     private static SessionTarget? ResolveTarget(InstalledBundle installed, EmulatorConnection connection) => connection switch

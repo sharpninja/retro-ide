@@ -54,22 +54,26 @@ internal sealed partial class ProjectBuildFeatures
         if (requiresBuild && build is null)
             return new("project_build_configuration", "Add a supported .retroide/build.json to build the project.");
 
-        var selected = workspace.ReadSelection(project);
-        if (selected.Selection?.Active is not { } pin || selected.Binding is not { Status: "ready", AdapterId: var adapter } ||
-            !string.Equals(pin.Bucket, preset.BucketId, StringComparison.Ordinal) ||
-            !string.Equals(pin.Bundle, preset.BundleId, StringComparison.Ordinal) ||
+        if (workspace.ReadPresetPin(project, preset) is not { } pin || workspace.ReadSelection(project).Binding is not { Status: "ready", AdapterId: var adapter } ||
             !string.Equals(adapter, preset.AdapterId, StringComparison.Ordinal))
             return new("project_launch_binding", "Install and select the emulator bundle declared by the captured preset.");
+        if (await workspace.VerifyPresetAsync(pin, preset, token).ConfigureAwait(false) is { } incompatible)
+            return new(incompatible.Code, incompatible.Message);
 
         var captured = new CapturedLaunch(project, address, build, active, pin, workspace);
         return new FeatureOutcome("ok", "Emulator session request prepared.")
         {
-            Commit = current => FindProject(current, input.RootId) == project && current is IRegistration projection
-                ? new FeatureOutcome("ok", "Emulator session request authorized.")
+            Commit = current =>
+            {
+                if (FindProject(current, input.RootId) != project || current is not IRegistration projection)
+                    return MissingProject();
+                if (projection.IsTargetAttached(project.Id, active))
+                    return new("emulator_session_exists", "This emulator target already has a live connection.");
+                return new("ok", "Emulator session request authorized.")
                 {
                     ExecuteAuthorizedAsync = cancellationToken => BuildAndDebugAsync(captured, projection, actor, operationId, cancellationToken),
-                }
-                : MissingProject(),
+                };
+            },
         };
     }
 
@@ -136,7 +140,7 @@ internal sealed partial class ProjectBuildFeatures
             {
                 if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
                     return rejection;
-                adopted = projection.TryAdoptSession(captured.Project.Id, captured.Target.Preset, session);
+                adopted = projection.TryAdoptSession(captured.Project.Id, captured.Target, session);
                 duplicate = !adopted;
                 return adopted ? new OperationResult(operationId, "ok", built is null ? "Emulator session reattached." : "Debugger session opened.")
                     : OperationResult.Failure(operationId, "emulator_session_exists", "This emulator session is already attached.");
@@ -188,6 +192,8 @@ internal sealed partial class ProjectBuildFeatures
             return OperationResult.Failure(operationId, "stale_revision", "The captured project changed during the emulator operation.");
         if (!string.Equals(ProjectLaunchCatalog.CaptureActive(captured.Project.Path)?.Revision, captured.Target.Revision, StringComparison.Ordinal))
             return OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict, "The launch preset changed during the emulator operation.");
+        if (projection.IsTargetAttached(captured.Project.Id, captured.Target))
+            return OperationResult.Failure(operationId, "emulator_session_exists", "This emulator target already has a live connection.");
         return captured.Workspace.IsSelectedPin(captured.Project, captured.Binding) ? null :
             OperationResult.Failure(operationId, AdapterErrorCodes.RevisionConflict, "The selected emulator bundle changed during the emulator operation.");
     }

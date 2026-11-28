@@ -157,9 +157,11 @@ public sealed partial class BuildLaunchWorkflowTests
         finally { project.Delete(recursive: true); }
     }
 
-    /// <summary>TEST-RETRO-002#verify-ac-build-launch. RemoteControl exercises the Build Project desktop command and the Problems view.</summary>
-    [AvaloniaFact]
-    public async Task Build_toolbar_dispatches_a_registered_command_and_exposes_the_failure_in_problems()
+    /// <summary>TEST-RETRO-002#verify-ac-build-launch; TEST-RETRO-007#ac-test-command-parity. Both Project surfaces dispatch once and publish the same diagnostic.</summary>
+    [AvaloniaTheory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task Build_surfaces_dispatch_a_registered_command_and_expose_the_failure_in_problems(bool useMenu)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var token = deadline.Token;
@@ -177,19 +179,32 @@ public sealed partial class BuildLaunchWorkflowTests
             try
             {
                 await OpenProjectAsync(http, project);
+                while (!workbench.View.BuildProjectCommand.CanExecute(null))
+                    await Task.Delay(25, token);
                 var activeDocument = workbench.Layout.SelectedDocumentId;
                 var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
+                var dispatches = 0;
                 workbench.View.CommandRequested += (_, request) =>
                 {
                     if (string.Equals(request.CommandId, "project.build", StringComparison.Ordinal))
+                    {
+                        dispatches++;
                         requested.TrySetResult(request);
+                    }
                 };
 
-                var invocation = WorkbenchRemoteControl.ClickAsync(window, "project.build.toolbar");
+                var surface = FindProjectCommands(window);
+                if (useMenu)
+                    OpenBuildMenu(window, surface.Build);
+                var invocation = WorkbenchRemoteControl.ClickAsync(window, useMenu ? "project.build.menu" : "project.build.toolbar");
                 var command = await requested.Task.WaitAsync(token);
                 while (!File.Exists(Path.Combine(project.FullName, "build-started")))
                     await Task.Delay(25, token);
                 var overlay = ReadBuildWaitSurface(window, workbench);
+                Assert.False(surface.BuildButton.IsEffectivelyEnabled);
+                if (!useMenu)
+                    OpenBuildMenu(window, surface.Build);
+                Assert.False(surface.Build.IsEffectivelyEnabled);
 
                 await File.WriteAllTextAsync(Path.Combine(project.FullName, "resume-build"), "continue", token);
                 await invocation.WaitAsync(token);
@@ -197,6 +212,8 @@ public sealed partial class BuildLaunchWorkflowTests
                 Assert.False(overlay.IsVisible);
                 Assert.NotEqual("Wait", overlay.Cursor?.ToString(), StringComparer.Ordinal);
                 Assert.Equal("project_build_failed", command.Result?.Code, StringComparer.Ordinal);
+                Assert.Equal(1, dispatches);
+                Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-started")));
                 Assert.Equal(command.RequestId, workbench.View.LastResult?.OperationId);
                 Assert.Equal(activeDocument, workbench.Layout.SelectedDocumentId);
                 var problem = Assert.Single(workbench.ProblemsView.Items);

@@ -34,6 +34,7 @@ public sealed partial class AdapterConformanceTests
         internal MutationDisposition Disposition { get; set; }
         internal Func<MutationRequest<ExecutionCommand>, CancellationToken, ValueTask<AdapterResult<MutationReceipt>>>? OnExecute { get; set; }
         internal Func<CancellationToken, ValueTask<AdapterResult<SessionState>>>? OnReadState { get; set; }
+        internal Func<IAsyncEnumerable<SessionEvent>>? OnSubscribe { get; set; }
 
         internal EmulatorSessionControl StartControl() => new(this, Current, NullLogger.Instance);
 
@@ -55,6 +56,8 @@ public sealed partial class AdapterConformanceTests
         {
             var sequence = after?.Sequence ?? 0;
             Subscribed.Add(sequence);
+            if (OnSubscribe is { } subscribe)
+                return subscribe();
             return Events.TryGetValue(sequence, out var events) ? events.ToAsyncEnumerable() : AsyncEnumerable.Empty<SessionEvent>();
         }
 

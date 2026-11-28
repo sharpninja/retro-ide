@@ -20,6 +20,8 @@ public static class AdapterErrorCodes
     public const string RevisionConflict = "revision_conflict";
     /// <summary>The connection is unavailable or was interrupted.</summary>
     public const string Disconnected = "disconnected";
+    /// <summary>The event transport is unavailable while the control host still answers state queries.</summary>
+    public const string EventStreamUnavailable = "event_stream_unavailable";
     /// <summary>The operation exceeded its time limit.</summary>
     public const string Timeout = "timeout";
     /// <summary>The operation was cancelled before applying its effects.</summary>

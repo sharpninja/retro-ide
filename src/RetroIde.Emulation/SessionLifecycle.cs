@@ -12,4 +12,7 @@ public enum SessionLifecycle
 
     /// <summary>This IDE connection has been released.</summary>
     Closed,
+
+    /// <summary>The control host reported that this emulator worker faulted.</summary>
+    Faulted,
 }

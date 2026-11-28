@@ -79,16 +79,17 @@ internal static class LiveUaeWorkbenchTests
         window.Show();
         try
         {
-            if (!workbench.View.StartDebuggingCommand.CanExecute(null))
+            if (!workbench.Explorer.Roots.Any(root => root.Kind == WorkspaceExplorer.RootKind.Project))
             {
                 if (!workbench.Layout.Focus("explorer"))
                     throw new InvalidOperationException("Unable to focus Project Explorer.");
                 workbench.ExplorerView.PickDirectoryAsync = _ => Task.FromResult<string?>(project.FullName);
                 await RemoteControlWorkflowTests.ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
-                while (!workbench.View.StartDebuggingCommand.CanExecute(null))
-                    await Task.Delay(25, token).ConfigureAwait(true);
             }
 
+            var operation = reattach ? workbench.View.ReattachEmulatorCommand : workbench.View.StartDebuggingCommand;
+            while (!operation.CanExecute(null))
+                await Task.Delay(25, token).ConfigureAwait(true);
             var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
             var command = reattach ? "project.debug.reattach" : "project.debug.start";
             workbench.View.CommandRequested += (_, request) =>
