@@ -12,6 +12,10 @@ namespace RetroIde.NativeTests;
 internal static class LiveUaeProfileRetryTests
 {
     private const string ProfileFile = "uae40.dev.json";
+    private const string BootMarker = "UAE40-PHASE1-BOOT";
+    private const string InterruptedMarker = "UAE40-INTERRUPTED-BOOT";
+    private const string WaitingForMarker = "Waiting for the configured guest boot marker";
+    private const string ExitedBeforeMarker = "before the configured guest boot marker";
 
     /// <summary>TEST-RETRO-002#verify-ac-profile-contract; TEST-RETRO-002#verify-ac-build-launch.</summary>
     internal static async Task RunAsync(CancellationTokenSource finished)
@@ -71,11 +75,14 @@ internal static class LiveUaeProfileRetryTests
                 rejected.Summary.Contains("devices[5]", StringComparison.Ordinal) &&
                 ReferenceEquals(workbench.Layout.CurrentSource, source),
                 $"The invalid profile did not report its mandatory device in the originating editor: {rejected.Code} {rejected.Summary}");
+            await FindAsync(window, (TextBlock text) => string.Equals(text.Text, rejected.Summary, StringComparison.Ordinal), token)
+                .ConfigureAwait(true);
             Console.WriteLine("RemoteControl rejected the missing UAE40 audio device before the host created an instance.");
 
             await ReplaceAsync(window, source, "missing-audio", "audio", token).ConfigureAwait(true);
             Require((await File.ReadAllTextAsync(profile, token).ConfigureAwait(true)).Contains("\"audio\"", StringComparison.Ordinal),
                 "The editor did not save the restored UAE40 device.");
+            var diagnostics = await InterruptBootAsync(window, workbench, source, fixture, instances, token).ConfigureAwait(true);
             var started = await StartAsync(window, workbench, token).ConfigureAwait(true);
             Require(started.Code == "ok" && workbench.Layout.SelectedDocumentId == "emulation",
                 $"The corrected native profile did not reach Emulation: {started.Code} {started.Summary}");
@@ -83,6 +90,7 @@ internal static class LiveUaeProfileRetryTests
             var instance = state.GetProperty("identity").GetProperty("instanceId").GetGuid();
             Require(state.GetProperty("execution").GetInt32() == (int)ExecutionStatus.Running,
                 "The corrected native profile did not boot a running guest.");
+            Require(File.Exists(diagnostics), "The retry discarded the earlier boot's diagnostics.");
             Console.WriteLine($"RemoteControl corrected the saved UAE40 profile and booted instance {instance:D} in the same workbench.");
         }
         finally
@@ -90,6 +98,35 @@ internal static class LiveUaeProfileRetryTests
             window.Close();
             await closed.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
         }
+    }
+
+    private static async Task<string> InterruptBootAsync(WorkbenchWindow window, WorkbenchSession workbench,
+        DocumentViewModel source, string fixture, string instances, CancellationToken token)
+    {
+        await ReplaceAsync(window, source, BootMarker, InterruptedMarker, token).ConfigureAwait(true);
+        var launching = StartAsync(window, workbench, token);
+        await WaitAsync(() => Directory.Exists(instances) && Directory.EnumerateDirectories(instances).Any(),
+            "allocate the UAE boot fault fixture", token).ConfigureAwait(true);
+        var directory = Directory.EnumerateDirectories(instances).Single();
+        var instance = Guid.ParseExact(Path.GetFileName(directory).AsSpan("instance-".Length), "N");
+        var diagnostics = Path.Combine(directory, "diagnostics", "worker.stderr.log");
+        using var waitForBoot = CancellationTokenSource.CreateLinkedTokenSource(token);
+        waitForBoot.CancelAfter(TimeSpan.FromSeconds(12));
+        await WaitAsync(() => File.Exists(diagnostics) && File.ReadAllText(diagnostics).Contains(WaitingForMarker, StringComparison.Ordinal),
+            "observe the native CPU waiting for the boot marker", waitForBoot.Token).ConfigureAwait(true);
+        await LiveUaeEventRecoveryTests.StopFixtureWorkerAsync(fixture, instance, token).ConfigureAwait(true);
+        var failed = await launching.ConfigureAwait(true);
+        Require(failed.Code == AdapterErrorCodes.Failed &&
+            failed.Summary.Contains("worker diagnostics", StringComparison.Ordinal) &&
+            ReferenceEquals(workbench.Layout.CurrentSource, source),
+            $"The interrupted boot was not reported in the originating editor: {failed.Code} {failed.Summary}");
+        await FindAsync(window, (TextBlock text) => string.Equals(text.Text, failed.Summary, StringComparison.Ordinal), token)
+            .ConfigureAwait(true);
+        Require((await File.ReadAllTextAsync(diagnostics, token).ConfigureAwait(true)).Contains(ExitedBeforeMarker, StringComparison.Ordinal),
+            "Native diagnostics did not record the worker exit before the boot marker.");
+        Console.WriteLine($"RemoteControl reported the interrupted UAE boot of {instance:D} and retained the instance diagnostics.");
+        await ReplaceAsync(window, source, InterruptedMarker, BootMarker, token).ConfigureAwait(true);
+        return diagnostics;
     }
 
     private static async Task<DocumentViewModel> OpenProfileAsync(WorkbenchWindow window, WorkbenchSession workbench, CancellationToken token)
