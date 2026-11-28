@@ -1,0 +1,84 @@
+syntax = "proto3";
+
+package vice_sharp.v1;
+option csharp_namespace = "RetroIde.Adapters.ViceSharp.Protocol";
+
+// Wire subset of ViceSharp at 63711e69e1f090f27093a8eae38d0d8d8dad5281.
+// The provider owns the service names, fields and tags used here.
+service EmulatorHost {
+  rpc GetStatus(SessionRequest) returns (GetEmulatorStatusResponse);
+}
+
+service MonitorService {
+  rpc ReadRegisters(SessionRequest) returns (MonitorRegistersResponse);
+  rpc ReadMemory(MonitorReadMemoryRequest) returns (MonitorMemoryResponse);
+}
+
+message RpcStatus {
+  RpcStatusCode code = 1;
+}
+
+enum RpcStatusCode {
+  RPC_STATUS_CODE_OK = 0;
+  RPC_STATUS_CODE_INVALID_ARGUMENT = 1;
+  RPC_STATUS_CODE_NOT_FOUND = 2;
+  RPC_STATUS_CODE_FAILED_PRECONDITION = 3;
+  RPC_STATUS_CODE_UNAVAILABLE = 4;
+  RPC_STATUS_CODE_INTERNAL = 5;
+  RPC_STATUS_CODE_NOT_IMPLEMENTED = 6;
+}
+
+enum EmulatorRunState {
+  EMULATOR_RUN_STATE_STOPPED = 0;
+  EMULATOR_RUN_STATE_RUNNING = 1;
+  EMULATOR_RUN_STATE_PAUSED = 2;
+}
+
+message MachineStateDto {
+  uint32 a = 1;
+  uint32 x = 2;
+  uint32 y = 3;
+  uint32 s = 4;
+  uint32 p = 5;
+  uint32 pc = 6;
+  int64 cycle = 7;
+}
+
+message EmulatorStatusDto {
+  string session_id = 1;
+  string architecture = 2;
+  EmulatorRunState run_state = 3;
+  int64 cycle = 4;
+  string power_state = 6;
+  int64 nominal_clock_hz = 10;
+  double effective_clock_percent = 12;
+  string model_id = 14;
+}
+
+message SessionRequest {
+  string session_id = 1;
+}
+
+message GetEmulatorStatusResponse {
+  RpcStatus status = 1;
+  EmulatorStatusDto emulator_status = 2;
+}
+
+message MonitorReadMemoryRequest {
+  string session_id = 1;
+  uint32 address = 2;
+  uint32 length = 3;
+}
+
+message MonitorMemoryResponse {
+  RpcStatus status = 1;
+  uint32 address = 2;
+  bytes data = 3;
+  EmulatorStatusDto emulator_status = 4;
+}
+
+message MonitorRegistersResponse {
+  RpcStatus status = 1;
+  MachineStateDto registers = 2;
+  EmulatorStatusDto emulator_status = 3;
+}

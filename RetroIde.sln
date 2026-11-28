@@ -29,6 +29,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Emulation", "src\R
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.Vice", "src\RetroIde.Adapters.Vice\RetroIde.Adapters.Vice.csproj", "{EC36CB49-727E-429E-8589-3595B5E752BF}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RetroIde.Adapters.ViceSharp", "src\RetroIde.Adapters.ViceSharp\RetroIde.Adapters.ViceSharp.csproj", "{41BF50F0-74D2-49DA-913B-05C9C9103DBA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -171,6 +173,18 @@ Global
 		{EC36CB49-727E-429E-8589-3595B5E752BF}.Release|x64.Build.0 = Release|Any CPU
 		{EC36CB49-727E-429E-8589-3595B5E752BF}.Release|x86.ActiveCfg = Release|Any CPU
 		{EC36CB49-727E-429E-8589-3595B5E752BF}.Release|x86.Build.0 = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|x64.Build.0 = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Debug|x86.Build.0 = Debug|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|x64.ActiveCfg = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|x64.Build.0 = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|x86.ActiveCfg = Release|Any CPU
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -187,5 +201,6 @@ Global
 		{5D373D89-0BE4-4A74-B04B-9B638ABA542B} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 		{A040F59D-25F9-46F1-B5FC-0E099214D04A} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 		{EC36CB49-727E-429E-8589-3595B5E752BF} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
+		{41BF50F0-74D2-49DA-913B-05C9C9103DBA} = {827E0CD3-B72D-47B6-A68D-7590B98EB39B}
 	EndGlobalSection
 EndGlobal
