@@ -97,6 +97,51 @@ public sealed partial class EmulatorBundleIntegrationTests
         Assert.Equal(EmulatorBundleStore.Removal.Removed, root.Store.Remove(FirstPin, RuntimeInformation.RuntimeIdentifier, token));
     }
 
+    /// <summary>A worker remains provisional until the workbench verifies its first state.</summary>
+    /// <remarks>TEST-RETRO-010#ac-test-control-semantics.</remarks>
+    [Theory]
+    [InlineData(SessionMode.Launch, false, true, AdapterErrorCodes.Disconnected)]
+    [InlineData(SessionMode.Launch, true, true, AdapterErrorCodes.Cancelled)]
+    [InlineData(SessionMode.Launch, false, false, AdapterErrorCodes.UnknownOutcome)]
+    [InlineData(SessionMode.Attach, false, true, AdapterErrorCodes.Disconnected)]
+    public async Task Rejected_initial_state_aborts_only_the_worker_created_by_the_request(
+        SessionMode mode, bool cancel, bool confirmsAbort, string expected)
+    {
+        using var root = new BundleStoreFixture();
+        using var operation = CancellationTokenSource.CreateLinkedTokenSource(root.CancellationToken);
+        var (workspace, project, installation) = await PrepareSelectedBindingAsync(root).ConfigureAwait(true);
+        var factory = new BindingFixture(installation.Manifest.AdapterId, SessionClosePolicy.Detach)
+        {
+            InitialReadFailure = () =>
+            {
+                if (cancel)
+                {
+                    operation.Cancel();
+                    operation.Token.ThrowIfCancellationRequested();
+                }
+                return new(AdapterErrorCodes.Disconnected, "The initial worker state could not be read.");
+            },
+            ConfirmsAbort = confirmsAbort,
+        };
+        EmulatorConnection target = mode == SessionMode.Launch
+            ? new EmulatorConnection.Launch("emulator", [], SessionClosePolicy.Detach)
+            : new EmulatorConnection.Attach("fixture.endpoint");
+        var result = await workspace.OpenSelectedAsync(project, new("fixture-profile", target), _ => factory, operation.Token)
+            .ConfigureAwait(true);
+
+        Assert.False(result.Succeeded);
+        var session = Assert.IsType<ConnectionFixture>(factory.Session);
+        Assert.Equal(mode == SessionMode.Launch ? session.Identity : null, session.AbortRequest?.Session);
+        Assert.Null(session.CloseRequest);
+        Assert.True(session.Disposed);
+        Assert.Equal(expected, result.Error?.Code, StringComparer.Ordinal);
+        Assert.Equal(confirmsAbort ? null : session.Identity, result.Error?.OutstandingLaunch);
+        if (!confirmsAbort)
+            Assert.Equal(session.AbortRequest?.OperationId, result.Error?.OperationId);
+        Assert.Equal(EmulatorBundleStore.Removal.Removed,
+            root.Store.Remove(FirstPin, RuntimeInformation.RuntimeIdentifier, root.CancellationToken));
+    }
+
     /// <summary>Verifies incompatible package bindings are rejected before starting a host.</summary>
     /// <remarks>TEST-RETRO-010#ac-test-session-contract.</remarks>
     [Fact]
@@ -184,6 +229,8 @@ public sealed partial class EmulatorBundleIntegrationTests
     {
         internal SessionRequest? Request { get; private set; }
         internal ConnectionFixture? Session { get; private set; }
+        internal Func<AdapterError>? InitialReadFailure { get; init; }
+        internal bool ConfirmsAbort { get; init; } = true;
 
         public ValueTask<AdapterResult<AdapterDescriptor>> DescribeAsync(CancellationToken cancellationToken) =>
             ValueTask.FromResult(AdapterResult<AdapterDescriptor>.Success(new(adapterId, [AdapterApi], [SessionMode.Attach, SessionMode.Launch],
@@ -192,19 +239,30 @@ public sealed partial class EmulatorBundleIntegrationTests
         public ValueTask<AdapterResult<IEmulatorSession>> OpenAsync(SessionRequest request, CancellationToken cancellationToken)
         {
             Request = request;
-            Session = new ConnectionFixture(new SessionIdentity(adapterId, request.BundleId, request.BundleVersion, Guid.NewGuid()), policy);
+            Session = new ConnectionFixture(new SessionIdentity(adapterId, request.BundleId, request.BundleVersion, Guid.NewGuid()), policy)
+            {
+                InitialReadFailure = InitialReadFailure,
+                ConfirmsAbort = ConfirmsAbort,
+            };
             return ValueTask.FromResult(AdapterResult<IEmulatorSession>.Success(Session));
         }
     }
 
-    private sealed class ConnectionFixture(SessionIdentity identity, SessionClosePolicy policy) : IEmulatorSession, IMachineDescriptorPort
+    private sealed class ConnectionFixture(SessionIdentity identity, SessionClosePolicy policy) :
+        IEmulatorSession, IMachineDescriptorPort, IProvisionalEmulatorLaunch
     {
         public SessionIdentity Identity { get; } = identity;
         internal bool Disposed { get; private set; }
+        internal SessionCloseRequest? AbortRequest { get; private set; }
+        internal SessionCloseRequest? CloseRequest { get; private set; }
+        internal Func<AdapterError>? InitialReadFailure { get; init; }
+        internal bool ConfirmsAbort { get; init; }
 
         public ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken) =>
-            ValueTask.FromResult(AdapterResult<SessionState>.Success(new(Identity, SessionLifecycle.Connected, ExecutionStatus.Paused,
-                1, policy, new CapabilitySnapshot(1, [MachineDebugAdapterFixture.DescriptorCapability]), new EventCursor(Identity, 1))));
+            ValueTask.FromResult(InitialReadFailure is { } fail
+                ? AdapterResult<SessionState>.Failure(fail())
+                : AdapterResult<SessionState>.Success(new(Identity, SessionLifecycle.Connected, ExecutionStatus.Paused,
+                    1, policy, new CapabilitySnapshot(1, [MachineDebugAdapterFixture.DescriptorCapability]), new EventCursor(Identity, 1))));
 
         public ValueTask<AdapterResult<MachineDescriptor>> DescribeAsync(SessionOperation scope, CancellationToken cancellationToken)
         {
@@ -223,8 +281,20 @@ public sealed partial class EmulatorBundleIntegrationTests
             return port is not null;
         }
 
-        public ValueTask<AdapterResult<SessionCloseResult>> CloseAsync(SessionCloseRequest request, CancellationToken cancellationToken) =>
-            ValueTask.FromResult(AdapterResult<SessionCloseResult>.Success(new(request.OperationId, policy)));
+        public ValueTask<AdapterResult<SessionCloseResult>> CloseAsync(SessionCloseRequest request, CancellationToken cancellationToken)
+        {
+            CloseRequest = request;
+            return ValueTask.FromResult(AdapterResult<SessionCloseResult>.Success(new(request.OperationId, policy)));
+        }
+
+        public ValueTask<AdapterResult<SessionCloseResult>> AbortLaunchAsync(SessionCloseRequest request, CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            AbortRequest = request;
+            return ValueTask.FromResult(ConfirmsAbort
+                ? AdapterResult<SessionCloseResult>.Success(new(request.OperationId, SessionClosePolicy.StopOwnedHost))
+                : AdapterResult<SessionCloseResult>.Failure(new(AdapterErrorCodes.Disconnected, "Worker exit was not confirmed.")));
+        }
 
         public ValueTask DisposeAsync()
         {

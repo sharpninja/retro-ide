@@ -112,7 +112,8 @@ internal sealed partial class ProjectBuildFeatures
             {
                 if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
                     return rejection;
-                opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Target.Preset.Plan, token);
+                opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Target.Preset.Plan, token,
+                    operationId, actor.Actor);
                 return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
             });
         }
@@ -121,9 +122,23 @@ internal sealed partial class ProjectBuildFeatures
 
         var result = await opening.ConfigureAwait(true);
         if (!result.Succeeded)
-            return LaunchFailure(result.Error.Code, result.Error.Message, built);
+            return ReportOpenFailure(captured.Workspace, actor, operationId, built, result.Error);
 
         return await PublishSessionAsync(captured, projection, actor, operationId, built, result.Value, token).ConfigureAwait(true);
+    }
+
+    private static FeatureOutcome ReportOpenFailure(EmulatorWorkspace workspace, ActorGrant actor, Guid operationId,
+        ProjectBuild.Result? built, AdapterError error)
+    {
+        var authorized = actor.Authorize(operationId, mutation: true, () => new(operationId, error.Code, error.Message));
+        if (authorized.Code is "unauthorized" or "forbidden")
+        {
+            if (error.OutstandingLaunch is { } outstanding)
+                workspace.ReportFailure(new InvalidOperationException(
+                    $"The worker exit could not be confirmed for instance {outstanding.InstanceId:D}."));
+            return LaunchFailure(authorized.Code, authorized.Summary, built);
+        }
+        return LaunchFailure(error.Code, error.Message, built, error.OutstandingLaunch);
     }
 
     private static async Task<FeatureOutcome> PublishSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,

@@ -144,14 +144,14 @@ internal sealed class EmulatorWorkspace
 
     internal Task<AdapterResult<PinnedEmulatorSession>> OpenSelectedAsync(Project project, EmulatorSessionPlan plan,
         Func<string, IEmulatorAdapterFactory> activateBinding, CancellationToken token) =>
-        OpenProjectBindingAsync(project, plan, activateBinding, expected: null, token);
+        OpenProjectBindingAsync(project, plan, activateBinding, expected: null, Guid.NewGuid(), "desktop", token);
 
     internal Task<AdapterResult<PinnedEmulatorSession>> OpenCapturedAsync(Project project, Pin expected,
-        EmulatorSessionPlan plan, CancellationToken token) =>
-        OpenProjectBindingAsync(project, plan, activateBinding: null, expected, token);
+        EmulatorSessionPlan plan, CancellationToken token, Guid? operationId = null, string actor = "desktop") =>
+        OpenProjectBindingAsync(project, plan, activateBinding: null, expected, operationId ?? Guid.NewGuid(), actor, token);
 
     private async Task<AdapterResult<PinnedEmulatorSession>> OpenProjectBindingAsync(Project project, EmulatorSessionPlan plan,
-        Func<string, IEmulatorAdapterFactory>? activateBinding, Pin? expected, CancellationToken token)
+        Func<string, IEmulatorAdapterFactory>? activateBinding, Pin? expected, Guid operationId, string actor, CancellationToken token)
     {
         if (token.IsCancellationRequested)
             return AdapterResult<PinnedEmulatorSession>.Failure(new(AdapterErrorCodes.Cancelled, "Opening the emulator session was cancelled."));
@@ -174,7 +174,7 @@ internal sealed class EmulatorWorkspace
         if (!binding.Succeeded)
             return AdapterResult<PinnedEmulatorSession>.Failure(binding.Error);
         var coordinator = new EmulatorSessionCoordinator(activateBinding, _logger);
-        return await coordinator.OpenAsync(binding.Value, plan, token).ConfigureAwait(false);
+        return await coordinator.OpenAsync(binding.Value, plan, operationId, actor, token).ConfigureAwait(false);
     }
 
     internal async Task<SelectionState> SelectAsync(Project project, Pin pin, bool rollback, CancellationToken token)

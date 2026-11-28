@@ -6,4 +6,7 @@ public sealed record AdapterError(string Code, string Message, Guid? OperationId
 {
     /// <summary>Gets the current map revision when a mapped inspection precondition failed.</summary>
     public ulong? CurrentMapRevision { get; init; }
+
+    /// <summary>Gets the verified identity of a newly opened worker whose exit could not be confirmed.</summary>
+    public SessionIdentity? OutstandingLaunch { get; init; }
 }

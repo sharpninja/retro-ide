@@ -22,11 +22,13 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         }
     }
 
-    internal async Task<OpenResult> OpenAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan, CancellationToken token)
+    internal async Task<OpenResult> OpenAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan,
+        Guid operationId, string actor, CancellationToken token)
     {
         EmulatorBundleStore.BundleLease? lease = binding;
         IEmulatorSession? pending = null;
         InstalledEmulatorAdapter? bindingScope = null;
+        SessionIdentity? verifiedIdentity = null;
         try
         {
             token.ThrowIfCancellationRequested();
@@ -52,9 +54,14 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 return OpenResult.Failure(opened.Error);
 
             pending = opened.Value;
-            var current = await ReadInitialStateAsync(pending, installed, target, plan.Connection.ClosePolicy, token).ConfigureAwait(false);
+            var identity = pending.Identity;
+            if (!MatchesIdentity(identity, installed, target))
+                return await RejectAsync(new(AdapterErrorCodes.Incompatible,
+                    "The binding returned a different emulator instance or package identity.")).ConfigureAwait(false);
+            verifiedIdentity = identity;
+            var current = await ReadInitialStateAsync(pending, identity, plan.Connection.ClosePolicy, token).ConfigureAwait(false);
             if (!current.Succeeded)
-                return OpenResult.Failure(current.Error);
+                return await RejectAsync(current.Error).ConfigureAwait(false);
 
             token.ThrowIfCancellationRequested();
             var session = new PinnedEmulatorSession(pending, current.Value, lease, logger, bindingScope);
@@ -65,12 +72,13 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
         {
-            return Failure(AdapterErrorCodes.Cancelled, "Opening the emulator session was cancelled.");
+            return await RejectAsync(new(AdapterErrorCodes.Cancelled, "Opening the emulator session was cancelled.")).ConfigureAwait(false);
         }
         catch (Exception error) when (RuntimeFailures.CanRecover(error))
         {
             RuntimeFailures.Report(logger, error, "resolve and open the emulator binding");
-            return Failure(AdapterErrorCodes.Failed, "The emulator binding could not be opened. Check the application log for details.");
+            return await RejectAsync(new(AdapterErrorCodes.Failed,
+                "The emulator binding could not be opened. Check the application log for details.")).ConfigureAwait(false);
         }
         finally
         {
@@ -83,6 +91,30 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 }
                 finally { PinnedEmulatorSession.ReleaseBinding(bindingScope, logger); }
             }
+        }
+
+        async Task<OpenResult> RejectAsync(AdapterError error)
+        {
+            if (pending is not { } session || plan.Connection is not EmulatorConnection.Launch)
+                return OpenResult.Failure(error);
+
+            if (verifiedIdentity is { } identity)
+            {
+                using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(12));
+                if (await PinnedEmulatorSession.TryAbortLaunchAsync(session, new(identity, operationId, actor),
+                    allowLegacyClose: false, logger, deadline.Token).ConfigureAwait(false))
+                    return OpenResult.Failure(error);
+            }
+            else
+            {
+                logger.LogWarning("The emulator launch {OperationId} did not return a verifiable worker identity.", operationId);
+            }
+
+            return OpenResult.Failure(new(AdapterErrorCodes.UnknownOutcome,
+                "The emulator session could not be verified and its worker exit could not be confirmed.", operationId)
+            {
+                OutstandingLaunch = verifiedIdentity,
+            });
         }
     }
 
@@ -115,13 +147,8 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         (target is not SessionTarget.Attach { ExpectedInstance: { } expected } || identity == expected);
 
     private static async Task<AdapterResult<SessionState>> ReadInitialStateAsync(IEmulatorSession session,
-        InstalledBundle installed, SessionTarget target, SessionClosePolicy closePolicy, CancellationToken token)
+        SessionIdentity identity, SessionClosePolicy closePolicy, CancellationToken token)
     {
-        var identity = session.Identity;
-        if (!MatchesIdentity(identity, installed, target))
-            return AdapterResult<SessionState>.Failure(new(AdapterErrorCodes.Incompatible,
-                "The binding returned a different emulator instance or package identity."));
-
         var current = await session.GetStateAsync(token).ConfigureAwait(false);
         if (!current.Succeeded)
             return current;

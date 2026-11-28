@@ -45,34 +45,54 @@ internal sealed class PinnedEmulatorSession : IAsyncDisposable
         }
     }
 
-    internal async ValueTask CloseAndReleaseAsync(Guid operationId, string actor, CancellationToken token) =>
-        _ = await EndAsync(operationId, actor, abortLaunch: false, token).ConfigureAwait(false);
-
-    internal async ValueTask<bool> AbortLaunchAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
-    {
-        var ended = await EndAsync(operationId, actor, abortLaunch: true, token).ConfigureAwait(false);
-        return ended is { AppliedPolicy: SessionClosePolicy.StopOwnedHost } && ended.OperationId == operationId;
-    }
-
-    private async ValueTask<SessionCloseResult?> EndAsync(Guid operationId, string actor, bool abortLaunch, CancellationToken token)
+    internal async ValueTask CloseAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
     {
         try
         {
             var request = new SessionCloseRequest(Connection.Identity, operationId, actor);
-            var closed = abortLaunch && Connection is IProvisionalEmulatorLaunch provisional
-                ? await provisional.AbortLaunchAsync(request, token).ConfigureAwait(false)
-                : await Connection.CloseAsync(request, token).ConfigureAwait(false);
-            if (closed.Succeeded)
-                return closed.Value;
-            _logger.LogWarning("Emulator session close returned {Code}.", closed.Error.Code);
-            return null;
+            var closed = await Connection.CloseAsync(request, token).ConfigureAwait(false);
+            if (!closed.Succeeded)
+                _logger.LogWarning("Emulator session close returned {Code}.", closed.Error.Code);
         }
         catch (Exception error) when (RuntimeFailures.CanRecover(error))
         {
             RuntimeFailures.Report(_logger, error, "close emulator session");
-            return null;
         }
         finally { await DisposeAsync().ConfigureAwait(false); }
+    }
+
+    internal async ValueTask<bool> AbortLaunchAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
+    {
+        try
+        {
+            return await TryAbortLaunchAsync(Connection, new(InitialState.Identity, operationId, actor),
+                allowLegacyClose: true, _logger, token).ConfigureAwait(false);
+        }
+        finally { await DisposeAsync().ConfigureAwait(false); }
+    }
+
+    internal static async ValueTask<bool> TryAbortLaunchAsync(IEmulatorSession connection, SessionCloseRequest request,
+        bool allowLegacyClose, ILogger logger, CancellationToken token)
+    {
+        try
+        {
+            var closed = connection is IProvisionalEmulatorLaunch provisional
+                ? await provisional.AbortLaunchAsync(request, token).ConfigureAwait(false)
+                : allowLegacyClose
+                    ? await connection.CloseAsync(request, token).ConfigureAwait(false)
+                    : null;
+            if (closed is { Succeeded: true, Value: { AppliedPolicy: SessionClosePolicy.StopOwnedHost } result } &&
+                result.OperationId == request.OperationId)
+                return true;
+            logger.LogWarning("Could not confirm rollback of emulator launch {OperationId}: {Code}.",
+                request.OperationId, closed?.Error?.Code ?? AdapterErrorCodes.UnknownOutcome);
+            return false;
+        }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            RuntimeFailures.Report(logger, error, "abort provisional emulator launch");
+            return false;
+        }
     }
 
     public ValueTask DisposeAsync() => new(_dispose.Value);
