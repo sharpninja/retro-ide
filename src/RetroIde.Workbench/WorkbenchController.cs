@@ -336,6 +336,8 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
                     DispatchToViewAsync(registration.View, registration, _registry.Projects.Build, build, request),
                 ProjectBuildFeatures.ProjectInput debug when string.Equals(request.CommandId, _registry.Projects.StartDebugging.Id, StringComparison.Ordinal) =>
                     DispatchToViewAsync(registration.View, registration, _registry.Projects.StartDebugging, debug, request),
+                ProjectBuildFeatures.ProjectInput reattach when string.Equals(request.CommandId, _registry.Projects.Reattach.Id, StringComparison.Ordinal) =>
+                    DispatchToViewAsync(registration.View, registration, _registry.Projects.Reattach, reattach, request),
                 LocalizationFeatures.SetLanguageInput language when string.Equals(request.CommandId, _registry.Localization.SetLanguage.Id, StringComparison.Ordinal) =>
                     // A local language choice targets the workbench and survives popup or Dock focus churn.
                     DispatchToViewAsync(registration.View, registration, _registry.Localization.SetLanguage, language, request,

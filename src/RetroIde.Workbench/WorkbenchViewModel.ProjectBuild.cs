@@ -16,6 +16,7 @@ public sealed partial class WorkbenchViewModel
         _buildProjectId = rootId;
         BuildProjectCommand.NotifyCanExecuteChanged();
         StartDebuggingCommand.NotifyCanExecuteChanged();
+        ReattachEmulatorCommand.NotifyCanExecuteChanged();
     }
 
     private bool CanBuildProject() => _buildProjectId is not null;
@@ -25,6 +26,9 @@ public sealed partial class WorkbenchViewModel
 
     [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
     private Task StartDebuggingAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.StartDebuggingId, token);
+
+    [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
+    private Task ReattachEmulatorAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.ReattachId, token);
 
     private async Task RunProjectCommandAsync(string commandId, CancellationToken token)
     {

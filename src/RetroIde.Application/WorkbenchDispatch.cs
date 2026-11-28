@@ -311,7 +311,7 @@ public sealed class FeatureRegistry
             Emulators.List, Emulators.Configure, Emulators.Refresh, Emulators.Remove,
             Emulators.Inventory, Emulators.Install, Emulators.Update, Emulators.RemoveBundle,
             Emulators.Selection, Emulators.Select, Emulators.Rollback,
-            Projects.Build, Projects.StartDebugging);
+            Projects.Build, Projects.StartDebugging, Projects.Reattach);
     }
 
     internal ExplorerFeatures Explorer { get; }

@@ -27,11 +27,17 @@ internal static class LiveUaeWorkbenchTests
                 var data = scratch.CreateSubdirectory("data");
                 var preset = await PrepareAsync(receipt, project, data, token).ConfigureAwait(true);
                 var store = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
-                var launch = await OpenNativeSessionAsync(store, data, project, token).ConfigureAwait(true);
+                var launch = await OpenNativeSessionAsync(store, data, project, reattach: false, token).ConfigureAwait(true);
                 await PrepareAttachAsync(preset, project, launch, token).ConfigureAwait(true);
-                var attached = await OpenNativeSessionAsync(store, data, project, token).ConfigureAwait(true);
+                var buildMarker = Path.Combine(project.FullName, "build-complete");
+                if (!File.Exists(buildMarker))
+                    throw new InvalidOperationException("The native Start Debugging route did not complete its build.");
+                File.Delete(buildMarker);
+                var attached = await OpenNativeSessionAsync(store, data, project, reattach: true, token).ConfigureAwait(true);
                 if (attached != launch)
                     throw new InvalidOperationException("The second workbench did not reattach to the original UAE instance.");
+                if (File.Exists(buildMarker))
+                    throw new InvalidOperationException("Reattaching to the live UAE guest ran the project build again.");
                 Console.WriteLine($"RemoteControl opened UAE instance {attached:D}, closed the workbench, and reattached using the installed bundle.");
             }
             finally { scratch.Delete(recursive: true); }
@@ -66,7 +72,7 @@ internal static class LiveUaeWorkbenchTests
     }
 
     private static async Task<Guid> OpenNativeSessionAsync(WorkspaceExplorerStore store, DirectoryInfo data, DirectoryInfo project,
-        CancellationToken token)
+        bool reattach, CancellationToken token)
     {
         await using var workbench = new WorkbenchSession(store, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
         var window = new WorkbenchWindow(workbench);
@@ -83,10 +89,18 @@ internal static class LiveUaeWorkbenchTests
                     await Task.Delay(25, token).ConfigureAwait(true);
             }
 
-            await WorkbenchRemoteControl.ClickAsync(window, "project.debug.start.toolbar").ConfigureAwait(true);
-            var task = workbench.View.StartDebuggingCommand.ExecutionTask
-                ?? throw new InvalidOperationException("Start Debugging did not dispatch its registered command.");
-            await task.WaitAsync(token).ConfigureAwait(true);
+            var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var command = reattach ? "project.debug.reattach" : "project.debug.start";
+            workbench.View.CommandRequested += (_, request) =>
+            {
+                if (string.Equals(request.CommandId, command, StringComparison.Ordinal))
+                    requested.TrySetResult(request);
+            };
+            await WorkbenchRemoteControl.ClickAsync(window, $"{command}.toolbar").ConfigureAwait(true);
+            var dispatched = await requested.Task.WaitAsync(token).ConfigureAwait(true);
+            var completion = dispatched.Completion
+                ?? throw new InvalidOperationException("The native command did not acquire its registered dispatcher.");
+            await completion.WaitAsync(token).ConfigureAwait(true);
             var result = workbench.View.LastResult;
             if (result is null || !string.Equals(result.Code, "ok", StringComparison.Ordinal) ||
                 !string.Equals(workbench.Layout.SelectedDocumentId, "emulation", StringComparison.Ordinal))

@@ -171,6 +171,30 @@ public sealed partial class BuildLaunchWorkflowTests
         finally { scratch.Delete(recursive: true); }
     }
 
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls. Both transports reject reattaching through a new-launch preset.</summary>
+    [AvaloniaFact]
+    public async Task Reattach_refuses_a_launch_preset_while_leaving_the_project_unbuilt()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var project = Directory.CreateTempSubdirectory("retro-ide-reattach-scope-");
+        try
+        {
+            await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'unexpected build')", token);
+            await using var workbench = new WorkbenchSession(Guid.NewGuid());
+            await using var http = await Connection.ConnectAsync(workbench, token);
+            var rootId = await OpenProjectAsync(http, project);
+            await using var stdio = await http.ConnectStdioAsync(Path.Combine(project.FullName, "attach.json"), shareGrant: true);
+            var args = await BuildArgumentsAsync(http, rootId);
+            var overHttp = await http.CallAsync("project_reattach_emulator", args);
+            var overStdio = await http.CallAsync("project_reattach_emulator", args, stdio);
+            Assert.Equal("project_reattach_configuration", overHttp.GetProperty("code").GetString(), StringComparer.Ordinal);
+            Assert.Equal("project_reattach_configuration", overStdio.GetProperty("code").GetString(), StringComparer.Ordinal);
+            Assert.False(File.Exists(Path.Combine(project.FullName, "build-complete")));
+        }
+        finally { project.Delete(recursive: true); }
+    }
+
     private static async Task<JsonElement> InvokeDesktopDebuggingAsync(WorkbenchSession workbench, CancellationToken token)
     {
         var window = new WorkbenchWindow(workbench);
