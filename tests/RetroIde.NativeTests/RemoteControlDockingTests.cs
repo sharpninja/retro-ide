@@ -21,6 +21,7 @@ internal static class RemoteControlDockingTests
         {
             await RemoteControlBrandingTests.VerifyAsync().ConfigureAwait(true);
             await RemoteControlWorkflowTests.RunAsync().ConfigureAwait(true);
+            await RemoteControlBuildTests.VerifyAsync().ConfigureAwait(true);
             await RemoteControlLanguageEditorTests.RunAsync().ConfigureAwait(true);
             await RemoteControlLanguageEditorTests.RunPanesAsync().ConfigureAwait(true);
             await RemoteControlLanguageEditorTests.RunServerEditsAsync().ConfigureAwait(true);

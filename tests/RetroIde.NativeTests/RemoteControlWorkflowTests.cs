@@ -263,7 +263,7 @@ internal static class RemoteControlWorkflowTests
         throw new InvalidOperationException("The dockable did not float into a separate native window.");
     }
 
-    private static async Task ClickAsync(Window window, string id, CancellationToken token)
+    internal static async Task ClickAsync(Window window, string id, CancellationToken token)
     {
         await FindAsync(window, (Control control) => HasId(control, id) && control.IsEffectivelyEnabled, token).ConfigureAwait(true);
         await WorkbenchRemoteControl.ClickAsync(window, id).ConfigureAwait(true);
