@@ -1,0 +1,86 @@
+using System.Text.Json;
+using Avalonia.Headless.XUnit;
+using RetroIde.Application.Workspaces;
+using RetroIde.Workbench;
+using Xunit;
+using Connection = RetroIde.IntegrationTests.GitWorkspaceStateTests.WorkspaceConnection;
+using Pin = RetroIde.Application.Emulators.EmulatorBundleStore.Pin;
+
+namespace RetroIde.IntegrationTests;
+
+public sealed partial class BuildLaunchWorkflowTests
+{
+    private const string LaunchRecoveryTool = "project_list_unconfirmed_emulator_launches";
+
+    /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-015#ac-test-mcp-scope.</summary>
+    [AvaloniaFact]
+    public async Task An_authorized_project_can_read_the_unconfirmed_worker_after_origin_retirement()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var scratch = Directory.CreateTempSubdirectory("retro-ide-rejected-debug-");
+        try
+        {
+            var project = scratch.CreateSubdirectory("project");
+            var data = scratch.CreateSubdirectory("data");
+            var (_, pin) = await InstallLaunchFixtureAsync(data.FullName, token).ConfigureAwait(true);
+            await WriteLaunchProjectAsync(project, "[IO.File]::WriteAllText('build-complete', 'built')", token).ConfigureAwait(true);
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "hold-initial-state"), "hold", token).ConfigureAwait(true);
+            var (operation, instance) = await RetireOpeningProjectAsync(scratch, project, data, pin, token).ConfigureAwait(true);
+            await VerifyReopenedRecoveryAsync(scratch, project, data, operation, instance, token).ConfigureAwait(true);
+        }
+        finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task<(Guid Operation, Guid Instance)> RetireOpeningProjectAsync(DirectoryInfo scratch,
+        DirectoryInfo project, DirectoryInfo data, Pin pin, CancellationToken token)
+    {
+        var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "origin.json"));
+        await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+        await using var origin = await Connection.ConnectAsync(workbench, token).ConfigureAwait(true);
+        var rootId = await OpenProjectAsync(origin, project).ConfigureAwait(true);
+        await SelectFixturePinAsync(origin, rootId, pin).ConfigureAwait(true);
+        var opening = await origin.ChangeAsync("project_start_debugging", new(StringComparer.Ordinal)
+            { ["rootId"] = rootId, ["background"] = true }).ConfigureAwait(true);
+        var operation = opening.GetProperty("data").GetProperty("operationId").GetGuid();
+        var entered = Path.Combine(project.FullName, "adapter-initial-state");
+        while (!File.Exists(entered))
+            await Task.Delay(25, token).ConfigureAwait(true);
+        var instance = Guid.Parse(await File.ReadAllTextAsync(entered, token).ConfigureAwait(true));
+        workbench.Controller.Unregister(workbench.View);
+        AssertRejected(await origin.CallAsync(LaunchRecoveryTool, RootArgument(rootId)).ConfigureAwait(true), "view_closed");
+        return (operation, instance);
+    }
+
+    private static async Task VerifyReopenedRecoveryAsync(DirectoryInfo scratch, DirectoryInfo project, DirectoryInfo data,
+        Guid operation, Guid instance, CancellationToken token)
+    {
+        var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "reopened.json"));
+        await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+        await using var owner = await Connection.ConnectAsync(workbench, token).ConfigureAwait(true);
+        var projectId = await OpenProjectAsync(owner, project).ConfigureAwait(true);
+        var siblingId = await OpenProjectAsync(owner, scratch.CreateSubdirectory("sibling")).ConfigureAwait(true);
+        await using var stdio = await owner.ConnectStdioAsync(Path.Combine(scratch.FullName, "reopened-attach.json"), shareGrant: true).ConfigureAwait(true);
+        JsonElement result;
+        while (true)
+        {
+            var reply = await owner.CallAsync(LaunchRecoveryTool, RootArgument(projectId)).ConfigureAwait(true);
+            Assert.Equal("ok", reply.GetProperty("code").GetString(), StringComparer.Ordinal);
+            result = reply.GetProperty("data");
+            if (result.GetArrayLength() != 0)
+                break;
+            await Task.Delay(25, token).ConfigureAwait(true);
+        }
+        var recorded = Assert.Single(result.EnumerateArray());
+        Assert.Equal(operation, recorded.GetProperty("operationId").GetGuid());
+        Assert.Equal(instance, recorded.GetProperty("session").GetProperty("instanceId").GetGuid());
+        var bridge = await owner.CallAsync(LaunchRecoveryTool, RootArgument(projectId), stdio).ConfigureAwait(true);
+        Assert.True(JsonElement.DeepEquals(result, bridge.GetProperty("data")));
+        var sibling = await owner.CallAsync(LaunchRecoveryTool, RootArgument(siblingId), stdio).ConfigureAwait(true);
+        Assert.Empty(sibling.GetProperty("data").EnumerateArray());
+        AssertRejected(await owner.CallAsync(LaunchRecoveryTool, RootArgument(Guid.NewGuid())).ConfigureAwait(true), "project_not_open");
+        Assert.False(File.Exists(Path.Combine(project.FullName, "adapter-closed")));
+    }
+
+    private static Dictionary<string, object?> RootArgument(Guid rootId) => new(StringComparer.Ordinal) { ["rootId"] = rootId };
+}

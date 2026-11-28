@@ -20,6 +20,7 @@ internal sealed class EmulatorWorkspace
     private readonly EmulatorBucketCatalog _catalog;
     private readonly EmulatorBundleStore _store;
     private readonly EmulatorBundleInstaller _installer;
+    private readonly UnconfirmedLaunchStore _unconfirmed;
 
     internal EmulatorWorkspace(string root, ILogger logger)
     {
@@ -29,6 +30,7 @@ internal sealed class EmulatorWorkspace
         _catalog = new(root);
         _store = new(root);
         _installer = new(_catalog, _store, DownloadClient);
+        _unconfirmed = new(root);
     }
 
     internal async Task<CatalogState> ReadAsync(CancellationToken token)
@@ -236,6 +238,23 @@ internal sealed class EmulatorWorkspace
     }
 
     internal void ReportFailure(Exception error) => RuntimeFailures.Report(_logger, error, "Emulator management operation", LogLevel.Warning);
+
+    internal Task<UnconfirmedLaunchStore.Receipt[]> ReadUnconfirmedLaunchesAsync(Project project, CancellationToken token) =>
+        Task.Run(() => _unconfirmed.Read(project.Path, token), token);
+
+    internal async Task RecordUnconfirmedLaunchAsync(Project project, Pin pin, string preset, Guid operation, SessionIdentity identity)
+    {
+        try
+        {
+            var receipt = new UnconfirmedLaunchStore.Receipt(operation, identity, pin, preset, DateTimeOffset.UtcNow);
+            await Task.Run(() => _unconfirmed.Write(project.Path, receipt)).ConfigureAwait(false);
+        }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            _logger.LogWarning(error, "Could not save recovery for emulator launch {OperationId}, adapter {AdapterId}, instance {InstanceId}.",
+                operation, identity.AdapterId, identity.InstanceId);
+        }
+    }
 
     private Source SourceFor(string id) => _configuration.Read().SingleOrDefault(item => string.Equals(item.Id, id, StringComparison.Ordinal))
         ?? throw new KeyNotFoundException("The emulator bucket is not configured.");

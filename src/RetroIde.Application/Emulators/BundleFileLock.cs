@@ -9,11 +9,15 @@ internal static class BundleFileLock
     {
         var locks = Path.Combine(Path.GetFullPath(stateRoot), "project-locks");
         Directory.CreateDirectory(locks);
+        return OpenExclusiveAsync(Path.Combine(locks, ProjectKey(project) + ".lock"), token);
+    }
+
+    internal static string ProjectKey(string project)
+    {
         var identity = Path.TrimEndingDirectorySeparator(Path.GetFullPath(project));
         if (OperatingSystem.IsWindows())
             identity = identity.Replace('\\', '/').ToUpperInvariant();
-        var name = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(identity))) + ".lock";
-        return OpenExclusiveAsync(Path.Combine(locks, name), token);
+        return Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(identity)));
     }
 
     internal static bool IsContended(IOException error)

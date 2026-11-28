@@ -52,10 +52,16 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory
 
         public SessionIdentity Identity => _state.Identity;
 
-        public ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken)
+        public async ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken)
         {
+            if (File.Exists(Path.Combine(directory, "hold-initial-state")))
+            {
+                await File.WriteAllTextAsync(Path.Combine(directory, "adapter-initial-state"), Identity.InstanceId.ToString("D"),
+                    cancellationToken).ConfigureAwait(false);
+                await WaitForSignalAsync("resume-initial-state", cancellationToken).ConfigureAwait(false);
+            }
             cancellationToken.ThrowIfCancellationRequested();
-            return ValueTask.FromResult(AdapterResult<SessionState>.Success(_state));
+            return AdapterResult<SessionState>.Success(_state);
         }
 
         public async IAsyncEnumerable<SessionEvent> ReadEventsAsync(EventCursor? after,

@@ -19,6 +19,10 @@ internal sealed partial class ProjectBuildFeatures
             ? FeatureOutcome.Success("Emulator sessions read.", registration.ReadDebugSessions(input.RootId))
             : MissingProject(), typeof(DebugSessionState[]));
 
+    internal Feature<ProjectInput> UnconfirmedLaunches { get; } = new("project.debug.unconfirmed-launches", "project_list_unconfirmed_emulator_launches",
+        "Read unconfirmed worker shutdown records for a registered project, including launches from closed views.",
+        ReadUnconfirmedLaunchesAsync, typeof(UnconfirmedLaunchStore.Receipt[]));
+
     internal Feature<ProjectInput> StartDebugging { get; } = new(StartDebuggingId, "project_start_debugging",
         "Build the registered project and then open its captured emulator target.", PrepareDebuggingAsync,
         typeof(DebugResult), mutation: true, background: true);
@@ -26,6 +30,23 @@ internal sealed partial class ProjectBuildFeatures
     internal Feature<ProjectInput> Reattach { get; } = new(ReattachId, "project_reattach_emulator",
         "Reconnect the registered project to its captured existing emulator instance.", PrepareReattachAsync,
         typeof(DebugResult), mutation: true, background: true);
+
+    private static async Task<FeatureOutcome> ReadUnconfirmedLaunchesAsync(ProjectInput input, IWorkbenchRegistration view, CancellationToken token)
+    {
+        if (FindProject(view, input.RootId) is not { } project)
+            return MissingProject();
+        if (view is not IEmulatorRegistration { Emulators: { } workspace })
+            return new("project_launch_unavailable", "Emulator sessions are unavailable in this workbench.");
+
+        var receipts = await workspace.ReadUnconfirmedLaunchesAsync(project, token).ConfigureAwait(false);
+        const string summary = "Unconfirmed emulator launches read.";
+        return new("ok", summary)
+        {
+            Commit = current => FindProject(current, input.RootId) == project
+                ? FeatureOutcome.Success(summary, receipts)
+                : MissingProject(),
+        };
+    }
 
     private static Task<FeatureOutcome> PrepareDebuggingAsync(ProjectInput input, IWorkbenchRegistration view, ActorGrant actor,
         Guid operationId, CancellationToken token) =>
@@ -122,24 +143,25 @@ internal sealed partial class ProjectBuildFeatures
 
         var result = await opening.ConfigureAwait(true);
         if (!result.Succeeded)
-            return ReportOpenFailure(captured.Workspace, actor, operationId, built, result.Error);
+            return await ReportOpenFailureAsync(captured, actor, operationId, built, result.Error).ConfigureAwait(true);
 
         return await PublishSessionAsync(captured, projection, actor, operationId, built, result.Value, token).ConfigureAwait(true);
     }
 
-    private static FeatureOutcome ReportOpenFailure(EmulatorWorkspace workspace, ActorGrant actor, Guid operationId,
+    private static async Task<FeatureOutcome> ReportOpenFailureAsync(CapturedLaunch captured, ActorGrant actor, Guid operationId,
         ProjectBuild.Result? built, AdapterError error)
     {
+        if (error.OutstandingLaunch is { } outstanding)
+            await RecordUnconfirmedLaunchAsync(captured, operationId, outstanding).ConfigureAwait(true);
+
         var authorized = actor.Authorize(operationId, mutation: true, () => new(operationId, error.Code, error.Message));
         if (authorized.Code is "unauthorized" or "forbidden")
-        {
-            if (error.OutstandingLaunch is { } outstanding)
-                workspace.ReportFailure(new InvalidOperationException(
-                    $"The worker exit could not be confirmed for instance {outstanding.InstanceId:D}."));
             return LaunchFailure(authorized.Code, authorized.Summary, built);
-        }
         return LaunchFailure(error.Code, error.Message, built, error.OutstandingLaunch);
     }
+
+    private static Task RecordUnconfirmedLaunchAsync(CapturedLaunch captured, Guid operationId, SessionIdentity identity) =>
+        captured.Workspace.RecordUnconfirmedLaunchAsync(captured.Project, captured.Binding, captured.Target.Preset.Id, operationId, identity);
 
     private static async Task<FeatureOutcome> PublishSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
         Guid operationId, ProjectBuild.Result? built, PinnedEmulatorSession session, CancellationToken token)
@@ -176,7 +198,11 @@ internal sealed partial class ProjectBuildFeatures
                 {
                     using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(12));
                     if (captured.Target.Preset.Plan.Connection is EmulatorConnection.Launch)
+                    {
                         launchStopped = await session.AbortLaunchAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
+                        if (!launchStopped)
+                            await RecordUnconfirmedLaunchAsync(captured, operationId, session.InitialState.Identity).ConfigureAwait(true);
+                    }
                     else
                         await session.CloseAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
                 }
@@ -188,11 +214,7 @@ internal sealed partial class ProjectBuildFeatures
         if (!launchStopped)
         {
             if (finished.Code is "unauthorized" or "forbidden")
-            {
-                captured.Workspace.ReportFailure(new InvalidOperationException(
-                    $"The worker exit could not be confirmed for instance {session.InitialState.Identity.InstanceId:D}."));
                 return LaunchFailure(finished.Code, finished.Summary, built);
-            }
             return LaunchFailure(AdapterErrorCodes.UnknownOutcome,
                 "The emulator launch was rejected and its worker exit could not be confirmed.", built, session.InitialState.Identity);
         }
