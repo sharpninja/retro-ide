@@ -1,6 +1,7 @@
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using RetroIde.Application.Emulators;
+using RetroIde.Application.Workspaces;
 using RetroIde.Emulation;
 using static RetroIde.NativeTests.LiveProviderConformance;
 
@@ -9,7 +10,7 @@ namespace RetroIde.NativeTests;
 internal static class LiveViceSharpConformanceTests
 {
     /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-002#verify-ac-capability-negotiation; TEST-RETRO-017#ac-test-machine-descriptor-contract.</summary>
-    internal static async Task RunAsync()
+    internal static async Task RunAsync(bool verifyGuestFault = false)
     {
         var fixture = Environment.GetEnvironmentVariable("RETRO_IDE_VICESHARP_TEST_ROOT")
             ?? throw new InvalidOperationException("The pinned ViceSharp bundle fixture root is required.");
@@ -44,10 +45,62 @@ internal static class LiveViceSharpConformanceTests
             var rejected = await workspace.OpenCapturedAsync(project, pin, wrong, token).ConfigureAwait(false);
             if (rejected.Succeeded || !string.Equals(rejected.Error.Code, AdapterErrorCodes.Unavailable, StringComparison.Ordinal))
                 throw new InvalidOperationException("ViceSharp did not distinguish an unrecognized backend instance.");
-            await VerifyLossAsync(fixture, reopened, token).ConfigureAwait(false);
-            Console.WriteLine($"ViceSharp instance {identity.InstanceId:D} passed gRPC reattach, bounded raw reads, registers, clock and control loss.");
+            if (verifyGuestFault)
+                await VerifyGuestFaultAsync(fixture, workspace, project, pin, another, reopened, token).ConfigureAwait(false);
+            else
+            {
+                await VerifyLossAsync(fixture, reopened, token).ConfigureAwait(false);
+                Console.WriteLine($"ViceSharp instance {identity.InstanceId:D} passed gRPC reattach, bounded raw reads, registers, clock and control loss.");
+            }
         }
         finally { scratch.Delete(recursive: true); }
+    }
+
+    private static async Task VerifyGuestFaultAsync(string fixture, EmulatorWorkspace workspace, WorkspaceExplorer.Root project,
+        EmulatorBundleStore.Pin pin, EmulatorSessionPlan plan, PinnedEmulatorSession target, CancellationToken token)
+    {
+        using var ready = JsonDocument.Parse(await File.ReadAllBytesAsync(Path.Combine(fixture, "ready.json"), token).ConfigureAwait(false));
+        var backendSibling = ready.RootElement.GetProperty("siblingId").GetString()
+            ?? throw new InvalidOperationException("The ViceSharp fixture did not name its sibling.");
+        if (!backendSibling.StartsWith("emulator-", StringComparison.Ordinal))
+            throw new InvalidOperationException("Invalid ViceSharp sibling identity.");
+        var siblingId = Guid.ParseExact(backendSibling.AsSpan("emulator-".Length), "N");
+        var before = target.InitialState;
+        var connection = (EmulatorConnection.Attach)plan.Connection;
+        var siblingPlan = plan with { Connection = connection with { ExpectedInstance = before.Identity with { InstanceId = siblingId } } };
+        await using var sibling = Required(await workspace.OpenCapturedAsync(project, pin, siblingPlan, token).ConfigureAwait(false));
+        var initialClock = await ReadClockAsync(sibling, token).ConfigureAwait(false);
+        await using var changes = target.Control.WatchAsync(before.Cursor, token).GetAsyncEnumerator(token);
+        var observing = changes.MoveNextAsync().AsTask();
+        await File.WriteAllTextAsync(Path.Combine(fixture, "fault.request"), "fault one C64 guest", token).ConfigureAwait(false);
+        var fault = await WaitForGuestFaultAsync(changes, observing, token).ConfigureAwait(false);
+        if (fault.Identity != before.Identity || fault.StateRevision <= before.StateRevision ||
+            fault.Execution != ExecutionStatus.Stopped || !fault.Capabilities.Items.IsEmpty ||
+            string.IsNullOrWhiteSpace(fault.FaultDiagnostic))
+            throw new InvalidOperationException("The affected ViceSharp guest lost its identity, fault diagnostics, or read-only state.");
+        var surviving = Required(await sibling.Control.ReadAsync(token).ConfigureAwait(false));
+        var survivingClock = await ReadClockAsync(sibling, token).ConfigureAwait(false);
+        if (surviving.Identity.InstanceId != siblingId || surviving.Lifecycle != SessionLifecycle.Connected ||
+            surviving.Execution != ExecutionStatus.Running || survivingClock.Cycles <= initialClock.Cycles)
+            throw new InvalidOperationException("The unaffected ViceSharp guest stopped advancing.");
+        await using var inspected = Required(await workspace.OpenCapturedAsync(project, pin, plan, token).ConfigureAwait(false));
+        if (inspected.InitialState.Identity != fault.Identity || inspected.InitialState.Lifecycle != SessionLifecycle.Faulted ||
+            !inspected.InitialState.Capabilities.Items.IsEmpty)
+            throw new InvalidOperationException("The faulted ViceSharp guest could not be inspected independently.");
+        Console.WriteLine($"ViceSharp isolated fault {fault.Identity.InstanceId:D}; sibling {siblingId:D} advanced from {initialClock.Cycles} to {survivingClock.Cycles} on the same host.");
+    }
+
+    private static async Task<SessionState> WaitForGuestFaultAsync(IAsyncEnumerator<AdapterResult<SessionEvent>> changes,
+        Task<bool> observation, CancellationToken token)
+    {
+        while (await observation.WaitAsync(token).ConfigureAwait(false))
+        {
+            var item = Required(changes.Current);
+            if (item is SessionStateChanged { State.Lifecycle: SessionLifecycle.Faulted } changed)
+                return changed.State;
+            observation = changes.MoveNextAsync().AsTask();
+        }
+        throw new InvalidOperationException("ViceSharp lost observation before reporting the isolated guest fault.");
     }
 
     private static async Task<ITimingPort.Observation> ReadClockAsync(PinnedEmulatorSession session, CancellationToken token)

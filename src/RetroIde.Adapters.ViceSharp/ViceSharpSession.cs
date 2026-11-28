@@ -26,8 +26,12 @@ internal sealed partial class ViceSharpSession : IEmulatorSession, IMemoryPort, 
         _memory = memory;
         _clockHz = status.NominalClockHz;
         var seed = checked((ulong)Stopwatch.GetTimestamp());
-        _state = new(identity, SessionLifecycle.Connected, Execution(status), seed, SessionClosePolicy.Detach,
-            new(seed, Capabilities()), new(identity, seed));
+        var lifecycle = Lifecycle(status);
+        _state = new(identity, lifecycle, Execution(status), seed, SessionClosePolicy.Detach,
+            new(seed, lifecycle == SessionLifecycle.Connected ? Capabilities() : []), new(identity, seed))
+        {
+            FaultDiagnostic = FaultDiagnostic(lifecycle),
+        };
     }
 
     public SessionIdentity Identity { get; }
@@ -115,7 +119,7 @@ internal sealed partial class ViceSharpSession : IEmulatorSession, IMemoryPort, 
             var capabilityChanged = (_clockHz > 0) != (status.NominalClockHz > 0);
             var clockChanged = _clockHz != status.NominalClockHz;
             _clockHz = status.NominalClockHz;
-            SetState(SessionLifecycle.Connected, Execution(status), capabilityChanged || clockChanged);
+            SetState(Lifecycle(status), Execution(status), capabilityChanged || clockChanged);
             return _state;
         }
     }
@@ -129,7 +133,7 @@ internal sealed partial class ViceSharpSession : IEmulatorSession, IMemoryPort, 
             ? new CapabilitySnapshot(revision, lifecycle == SessionLifecycle.Connected ? Capabilities() : [])
             : _state.Capabilities;
         _state = _state with { Lifecycle = lifecycle, Execution = execution, StateRevision = revision,
-            Capabilities = capabilities, Cursor = new EventCursor(Identity, revision) };
+            Capabilities = capabilities, Cursor = new EventCursor(Identity, revision), FaultDiagnostic = FaultDiagnostic(lifecycle) };
     }
 
     private AdapterError ReportError(Exception error, CancellationToken token)
@@ -139,7 +143,7 @@ internal sealed partial class ViceSharpSession : IEmulatorSession, IMemoryPort, 
         {
             lock (_gate)
             {
-                if (!_closed)
+                if (!_closed && _state.Lifecycle != SessionLifecycle.Faulted)
                     SetState(SessionLifecycle.Disconnected, ExecutionStatus.Unknown, capabilityChanged: false);
             }
         }
@@ -160,11 +164,17 @@ internal sealed partial class ViceSharpSession : IEmulatorSession, IMemoryPort, 
         return items.ToImmutable();
     }
 
+    private static SessionLifecycle Lifecycle(EmulatorStatusDto status) =>
+        status.RunState == EmulatorRunState.Faulted ? SessionLifecycle.Faulted : SessionLifecycle.Connected;
+
+    private static string? FaultDiagnostic(SessionLifecycle lifecycle) =>
+        lifecycle == SessionLifecycle.Faulted ? "ViceSharp stopped the guest after an execution fault." : null;
+
     private static ExecutionStatus Execution(EmulatorStatusDto status) => status.RunState switch
     {
         EmulatorRunState.Running => ExecutionStatus.Running,
         EmulatorRunState.Paused => ExecutionStatus.Paused,
-        EmulatorRunState.Stopped => ExecutionStatus.Stopped,
+        EmulatorRunState.Stopped or EmulatorRunState.Faulted => ExecutionStatus.Stopped,
         _ => ExecutionStatus.Unknown
     };
 }

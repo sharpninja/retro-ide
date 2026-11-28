@@ -42,8 +42,9 @@ public sealed class ViceSharpAdapterFactory : IEmulatorAdapterFactory
             if (!string.Equals(status.ModelId, "c64", StringComparison.Ordinal))
                 return Failure(AdapterErrorCodes.Unsupported, "This ViceSharp binding supports the C64 inspection layout.");
 
-            var registers = await IsAvailableAsync(() => client.ReadRegistersAsync(cancellationToken)).ConfigureAwait(false);
-            var memory = await IsAvailableAsync(() => client.ReadMemoryAsync(0, 1, cancellationToken)).ConfigureAwait(false);
+            var canInspect = status.RunState != EmulatorRunState.Faulted;
+            var registers = canInspect && await IsAvailableAsync(() => client.ReadRegistersAsync(cancellationToken)).ConfigureAwait(false);
+            var memory = canInspect && await IsAvailableAsync(() => client.ReadMemoryAsync(0, 1, cancellationToken)).ConfigureAwait(false);
             var identity = new SessionIdentity(Id, request.BundleId, request.BundleVersion, connection.Instance);
             var session = new ViceSharpSession(identity, client, status, registers, memory);
             retained = true;

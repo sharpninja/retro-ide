@@ -22,9 +22,9 @@ internal static class NativeDockingTests
                 LiveViceConformanceTests.RunAsync().GetAwaiter().GetResult();
                 return 0;
             }
-            if (args is ["--live-vice-sharp"])
+            if (args is ["--live-vice-sharp"] or ["--live-vice-sharp-isolation"])
             {
-                LiveViceSharpConformanceTests.RunAsync().GetAwaiter().GetResult();
+                LiveViceSharpConformanceTests.RunAsync(verifyGuestFault: args is ["--live-vice-sharp-isolation"]).GetAwaiter().GetResult();
                 return 0;
             }
             if (args is ["--live-uae-abort"])
