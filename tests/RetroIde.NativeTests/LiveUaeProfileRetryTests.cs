@@ -11,7 +11,7 @@ namespace RetroIde.NativeTests;
 
 internal static class LiveUaeProfileRetryTests
 {
-    private const string ProfileFile = "uae40.dev.json";
+    internal const string ProfileFile = "uae40.dev.json";
     private const string BootMarker = "UAE40-PHASE1-BOOT";
     private const string InterruptedMarker = "UAE40-INTERRUPTED-BOOT";
     private const string WaitingForMarker = "Waiting for the configured guest boot marker";
@@ -129,8 +129,9 @@ internal static class LiveUaeProfileRetryTests
         return diagnostics;
     }
 
-    private static async Task<DocumentViewModel> OpenProfileAsync(WorkbenchWindow window, WorkbenchSession workbench, CancellationToken token)
+    internal static async Task<DocumentViewModel> OpenProfileAsync(WorkbenchWindow window, WorkbenchSession workbench, CancellationToken token)
     {
+        Require(workbench.Layout.Focus("explorer"), "Project Explorer could not be focused to browse the UAE40 profile.");
         await WaitAsync(() => workbench.ExplorerView.TreeRoots.Count == 1, "register the profile project", token).ConfigureAwait(true);
         var root = workbench.ExplorerView.TreeRoots.Single();
         var row = await FindAsync(window, (TreeViewItem item) => ReferenceEquals(item.DataContext, root), token).ConfigureAwait(true);

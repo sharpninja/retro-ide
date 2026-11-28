@@ -10,6 +10,8 @@ internal static partial class LiveTargetPickerTests
     /// <summary>TEST-RETRO-002#verify-ac-target-presets; TEST-RETRO-002#verify-ac-session-controls.</summary>
     internal static async Task RunTargetSwitchAsync(CancellationTokenSource finished)
     {
+        var uaePath = Environment.GetEnvironmentVariable("RETRO_IDE_UAE_TEST_ROOT")
+            ?? throw new InvalidOperationException("The installed UAE target fixture is required.");
         var vicePath = Environment.GetEnvironmentVariable("RETRO_IDE_VICE_TEST_ROOT")
             ?? throw new InvalidOperationException("The installed VICE target fixture is required.");
         var sharpPath = Environment.GetEnvironmentVariable("RETRO_IDE_VICESHARP_TEST_ROOT")
@@ -21,13 +23,19 @@ internal static partial class LiveTargetPickerTests
         Environment.SetEnvironmentVariable("RETROIDE_VICE_STATE_ROOT", workerState.FullName);
         try
         {
+            var (_, _, uaePin) = await LiveProviderConformance.InstallAsync(uaePath, scratch,
+                "uae", "1.0.0", token, selectForProject: false).ConfigureAwait(true);
             var (_, project, vicePin) = await LiveProviderConformance.InstallAsync(vicePath, scratch,
                 "vice", "3.10.0", token, selectForProject: false).ConfigureAwait(true);
             var (_, _, sharpPin) = await LiveProviderConformance.InstallAsync(sharpPath, scratch,
                 "vice-sharp", "1.0.0", token, selectForProject: false).ConfigureAwait(true);
             var vice = await PrepareProjectAsync(vicePath, project.Path, "vice", viceSharp: false, token).ConfigureAwait(true);
             var sharp = await PrepareProjectAsync(sharpPath, project.Path, "vice-sharp", viceSharp: true, token).ConfigureAwait(true);
-            await DriveSwitchAsync(scratch, workerState, project.Path, new(vicePin, vice), new(sharpPin, sharp), token).ConfigureAwait(true);
+            var uae = new InstalledTarget(uaePin, new("uae", "uae-developer", Expected: null, Attaches: false));
+            var profile = LiveUaeProfileRetryTests.ProfileFile;
+            File.Copy(Path.Combine(uaePath, profile), Path.Combine(project.Path, profile));
+            await DriveSwitchAsync(scratch, workerState, project.Path, uae, new(vicePin, vice), new(sharpPin, sharp), token)
+                .ConfigureAwait(true);
         }
         finally
         {
@@ -41,7 +49,7 @@ internal static partial class LiveTargetPickerTests
     }
 
     private static async Task DriveSwitchAsync(DirectoryInfo data, DirectoryInfo workerState, string project,
-        InstalledTarget vice, InstalledTarget sharp, CancellationToken token)
+        InstalledTarget uae, InstalledTarget vice, InstalledTarget sharp, CancellationToken token)
     {
         var store = new WorkspaceExplorerStore(Path.Combine(data.FullName, "workspace.json"));
         await using var workbench = new WorkbenchSession(store, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
@@ -52,6 +60,7 @@ internal static partial class LiveTargetPickerTests
         try
         {
             await OpenPickerProjectAsync(window, workbench, project, token).ConfigureAwait(true);
+            var profile = await OpenUaeAsync().ConfigureAwait(true);
             var first = await ActivateAsync(vice, build: true).ConfigureAwait(true);
             using var original = await LiveViceConformanceTests.ObserveWorkerAsync(workerState, first.Identity.InstanceId, token).ConfigureAwait(true);
             File.Delete(Path.Combine(project, "build-complete"));
@@ -61,7 +70,9 @@ internal static partial class LiveTargetPickerTests
             var again = await ActivateAsync(vice, build: true).ConfigureAwait(true);
             Require(again.Identity != first.Identity && !original.HasExited,
                 "Switching back to VICE did not create an independent session alongside the original.");
-            Console.WriteLine($"RemoteControl switched VICE {first.Identity.InstanceId:D} -> ViceSharp {attached.Identity.InstanceId:D} -> VICE {again.Identity.InstanceId:D} in one workbench. Both VICE guests were Running and the original survived.");
+            Require(ReferenceEquals(profile, await OpenUaeAsync().ConfigureAwait(true)) && !original.HasExited,
+                "Returning to UAE did not retain its original profile editor and the existing VICE worker.");
+            Console.WriteLine($"RemoteControl switched UAE profile -> VICE {first.Identity.InstanceId:D} -> ViceSharp {attached.Identity.InstanceId:D} -> VICE {again.Identity.InstanceId:D} -> same UAE profile in one workbench. Both VICE guests were Running and the original survived.");
         }
         finally
         {
@@ -73,6 +84,12 @@ internal static partial class LiveTargetPickerTests
         {
             await SelectTargetAsync(window, workbench, project, target.Pin, target.Receipt, token).ConfigureAwait(true);
             return await OpenSelectedAsync(window, workbench, project, target.Receipt, build, token).ConfigureAwait(true);
+        }
+
+        async Task<DocumentViewModel> OpenUaeAsync()
+        {
+            await SelectTargetAsync(window, workbench, project, uae.Pin, uae.Receipt, token).ConfigureAwait(true);
+            return await LiveUaeProfileRetryTests.OpenProfileAsync(window, workbench, token).ConfigureAwait(true);
         }
     }
 
