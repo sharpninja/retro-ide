@@ -1,8 +1,9 @@
 using System.Text.Json;
+using RetroIde.Application.Emulators;
 
 namespace RetroIde.Application.Workspaces;
 
-internal sealed class ProjectBuildFeatures
+internal sealed partial class ProjectBuildFeatures
 {
     internal const string BuildId = "project.build";
 
@@ -12,6 +13,8 @@ internal sealed class ProjectBuildFeatures
     {
         void SetBuildBusy(bool busy);
         void PublishBuild(WorkspaceExplorer.Root project, ProjectBuild.Result result);
+        bool IsCurrentProject(WorkspaceExplorer.Root project, WorkbenchAddress address);
+        bool TryAdoptSession(ProjectLaunchPreset preset, PinnedEmulatorSession session);
     }
 
     internal Feature<ProjectInput> Build { get; } = new(BuildId, "project_build",

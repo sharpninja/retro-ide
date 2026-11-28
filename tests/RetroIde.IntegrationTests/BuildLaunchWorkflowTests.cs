@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
 using Avalonia.VisualTree;
 using ModelContextProtocol.Client;
+using RetroIde.Application.Workspaces;
 using RetroIde.Mcp;
 using RetroIde.Testing;
 using RetroIde.Workbench;
@@ -209,6 +210,37 @@ public sealed class BuildLaunchWorkflowTests
             finally { window.Close(); }
         }
         finally { project.Delete(recursive: true); }
+    }
+
+    /// <summary>TEST-RETRO-002#verify-ac-profile-contract. Start Debugging validates the captured project preset before running its build.</summary>
+    [AvaloniaTheory]
+    [InlineData(null)]
+    [InlineData("{\"version\":2,\"id\":\"unknown\"}")]
+    public async Task Start_debugging_rejects_an_unconfigured_or_incompatible_target(string? preset)
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var scratch = Directory.CreateTempSubdirectory("retro-ide-debug-config-");
+        try
+        {
+            var project = scratch.CreateSubdirectory("project");
+            await WriteBuildAsync(project, "[IO.File]::WriteAllText('started', 'unexpected')", token);
+            if (preset is not null)
+                await File.WriteAllTextAsync(Path.Combine(project.FullName, ".retroide", "launch.json"), preset, token);
+            var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
+            await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null,
+                emulatorDataFolder: scratch.CreateSubdirectory("data").FullName);
+            await using var http = await Connection.ConnectAsync(workbench, token);
+            var rootId = await OpenProjectAsync(http, project);
+            var originalDocument = workbench.Layout.SelectedDocumentId;
+            var request = await BuildArgumentsAsync(http, rootId);
+            var outcome = await http.CallAsync("project_start_debugging", request);
+
+            Assert.Equal("project_launch_configuration", outcome.GetProperty("code").GetString(), StringComparer.Ordinal);
+            Assert.Equal(originalDocument, workbench.Layout.SelectedDocumentId);
+            Assert.False(File.Exists(Path.Combine(project.FullName, "started")));
+        }
+        finally { scratch.Delete(recursive: true); }
     }
 
     private static Border ReadBuildWaitSurface(WorkbenchWindow window, WorkbenchSession workbench)

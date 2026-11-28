@@ -29,6 +29,7 @@ internal static class WorkbenchText
     internal const string LanguageServerOutput = "language.server-output";
     internal const string LanguageProblemSource = "language.problem-source";
     internal const string BuildProblemSource = "build.problem-source";
+    internal const string EmulationConnected = "pane.emulation.connected";
     internal const string LanguageProblemLimit = "language.problem-limit";
     internal const string LanguageServerEditReviews = "language.server-edits.reviews";
     internal const string LanguageServerEditPreview = "language.server-edits.preview";
@@ -190,7 +191,7 @@ internal static class WorkbenchText
         [FileMenu, ViewMenu, ProjectMenu, LanguageMenu,
             LanguageProfiles, LanguageRoot, LanguageProfileId, LanguageExecutable, LanguageAssociations, LanguageArguments,
             LanguageInitialization, LanguageSettings, LanguageAdvanced, LanguageConfiguration, LanguageInvalidFields,
-            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, LanguageProblemLimit,
+            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, EmulationConnected, LanguageProblemLimit,
             LanguageServerEditReviews, LanguageServerEditPreview, LanguageServerEditIndicator,
             LanguageState("starting"), LanguageState("running"), LanguageState("stopped"), LanguageState("faulted"), LanguageState(""),
             LanguageSeverity(1), LanguageSeverity(2), LanguageSeverity(3), LanguageSeverity(4), LanguageSeverity(null), LanguageNewSymbol, LanguageTools, LanguageNoResults, SearchQuery, SearchReplacement, SearchMatchCase, FocusSelector, NoEmulator,

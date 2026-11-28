@@ -2,6 +2,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Controls.Templates;
+using Avalonia.Data;
 using Avalonia.Controls.Presenters;
 using Avalonia.Layout;
 using Avalonia.Markup.Xaml.Styling;
@@ -79,7 +80,7 @@ public sealed class WorkbenchApp : Avalonia.Application
                 { GitBlame: { } blame } => GitBlameSurface.Create(blame),
                 { GitTerminal: { } terminal } => TerminalSurface.Create(terminal),
                 { Id: "start" } => new BrandingPanel(document.Localization, _logger),
-                _ => PaneContent(document!.Localization, document.Id, document: true),
+                _ => PaneContent(document!.Localization, document.Id, document: true, shell: document),
             })));
     }
 
@@ -99,7 +100,8 @@ public sealed class WorkbenchApp : Avalonia.Application
             _stopDesktop = () =>
             {
                 Cleanup(lifetimeCancellation.Cancel, "desktop cancellation");
-                _backgroundShutdown = Task.WhenAll(session.Documents.DrainTerminalsAsync(), session.Controller.DrainLanguageServersAsync());
+                _backgroundShutdown = Task.WhenAll(session.Documents.DrainTerminalsAsync(), session.Controller.DrainLanguageServersAsync(),
+                    session.Controller.DrainDebugSessionsAsync());
                 Cleanup(session.Dispose, "workbench session shutdown");
                 lifetimeCancellation.Dispose();
             };
@@ -220,12 +222,28 @@ public sealed class WorkbenchApp : Avalonia.Application
         _ => PaneContent(tool.Localization, tool.Id, document: false),
     };
 
-    private static Control PaneContent(WorkbenchLocalization localization, string id, bool document)
+    private static Control PaneContent(WorkbenchLocalization localization, string id, bool document, ShellDocument? shell = null)
     {
         var title = new TextBlock { FontSize = document ? 24 : 14, FontWeight = FontWeight.SemiBold };
         var message = new TextBlock { TextWrapping = TextWrapping.Wrap, Opacity = 0.75 };
         localization.Observe(title, () => title.Text = localization.Text(WorkbenchText.PaneTitle(id)));
-        localization.Observe(message, () => message.Text = localization.Text(WorkbenchText.PaneDescription(id)));
+        IDisposable? liveBinding = null;
+        localization.Observe(message, () =>
+        {
+            var fallback = localization.Text(WorkbenchText.PaneDescription(id));
+            if (shell is null)
+            {
+                message.Text = fallback;
+                return;
+            }
+            liveBinding?.Dispose();
+            liveBinding = message.Bind(TextBlock.TextProperty, new Binding(nameof(ShellDocument.LiveDescription))
+            {
+                Source = shell,
+                FallbackValue = fallback,
+                TargetNullValue = fallback,
+            });
+        });
         var panel = new StackPanel
         {
             Margin = new Thickness(document ? 28 : 12),

@@ -171,6 +171,7 @@ public sealed partial class WorkbenchWindow : Window
             RegisterShortcut(surface, session.LanguageServersView.OpenPaneCommand, KeyGesture.Parse(WorkbenchCommands.OpenLanguageServers.EffectiveGesture));
             RegisterShortcut(surface, session.ProblemsView.OpenPaneCommand, KeyGesture.Parse(WorkbenchCommands.OpenProblems.EffectiveGesture));
             RegisterShortcut(surface, session.View.BuildProjectCommand, KeyGesture.Parse(WorkbenchCommands.BuildProject.EffectiveGesture));
+            RegisterShortcut(surface, session.View.StartDebuggingCommand, KeyGesture.Parse(WorkbenchCommands.StartDebugging.EffectiveGesture));
         }
     }
 
@@ -196,6 +197,7 @@ public sealed partial class WorkbenchWindow : Window
             ItemsSource = new[]
             {
                 CommandPresentation.CreateMenuItem(WorkbenchCommands.BuildProject, session.View.BuildProjectCommand, session.Localization),
+                CommandPresentation.CreateMenuItem(WorkbenchCommands.StartDebugging, session.View.StartDebuggingCommand, session.Localization),
             },
         };
         session.Localization.Observe(menu, () => menu.Header = session.Localization.Text(WorkbenchText.ProjectMenu));
@@ -484,12 +486,14 @@ public sealed partial class WorkbenchWindow : Window
 
         var buildButton = CommandPresentation.CreateButton(WorkbenchCommands.BuildProject, session.View.BuildProjectCommand, session.Localization);
         var buildArea = session.Interaction.Wrap(WorkbenchCommands.BuildProject.Id, buildButton);
+        var debugButton = CommandPresentation.CreateButton(WorkbenchCommands.StartDebugging, session.View.StartDebuggingCommand, session.Localization);
+        var debugArea = session.Interaction.Wrap(WorkbenchCommands.BuildProject.Id, debugButton);
         var commandBar = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
             Margin = new Thickness(10, 6),
-            Children = { picker, focusButton, buildArea, LanguagePanes.CreateServerEditIndicator(session.LanguageServersView) },
+            Children = { picker, focusButton, buildArea, debugArea, LanguagePanes.CreateServerEditIndicator(session.LanguageServersView) },
         };
 
         var status = new TextBlock { Margin = new Thickness(12, 4), TextTrimming = TextTrimming.CharacterEllipsis };

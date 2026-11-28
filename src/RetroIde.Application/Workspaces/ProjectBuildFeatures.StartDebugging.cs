@@ -1,0 +1,143 @@
+using System.Text.Json;
+using RetroIde.Application.Emulators;
+using RetroIde.Emulation;
+using Pin = RetroIde.Application.Emulators.EmulatorBundleStore.Pin;
+
+namespace RetroIde.Application.Workspaces;
+
+internal sealed partial class ProjectBuildFeatures
+{
+    internal const string StartDebuggingId = "project.debug.start";
+
+    internal sealed record DebugResult(ProjectBuild.Result Build, SessionState? Session);
+
+    internal Feature<ProjectInput> StartDebugging { get; } = new(StartDebuggingId, "project_start_debugging",
+        "Build the registered project and then open its captured emulator target.", PrepareDebuggingAsync,
+        typeof(DebugResult), mutation: true, background: true);
+
+    private static async Task<FeatureOutcome> PrepareDebuggingAsync(ProjectInput input, IWorkbenchRegistration view, ActorGrant actor,
+        Guid operationId, CancellationToken token)
+    {
+        if (FindProject(view, input.RootId) is not { } project)
+            return MissingProject();
+
+        var address = view.Address;
+        var preset = await ProjectLaunchPreset.ReadAsync(project.Path, token).ConfigureAwait(false);
+        if (preset is null)
+            return new("project_launch_configuration", "Add a supported .retroide/launch.json to start debugging.");
+        if (view is not IEmulatorRegistration { Emulators: { } workspace })
+            return new("project_launch_unavailable", "Emulator sessions are unavailable in this workbench.");
+
+        var build = await ProjectBuild.ReadAsync(project.Path, token).ConfigureAwait(false);
+        if (build is null)
+            return new("project_build_configuration", "Add a supported .retroide/build.json to build the project.");
+
+        var selected = workspace.ReadSelection(project);
+        if (selected.Selection?.Active is not { } pin || selected.Binding is not { Status: "ready", AdapterId: var adapter } ||
+            !string.Equals(pin.Bucket, preset.BucketId, StringComparison.Ordinal) ||
+            !string.Equals(pin.Bundle, preset.BundleId, StringComparison.Ordinal) ||
+            !string.Equals(adapter, preset.AdapterId, StringComparison.Ordinal))
+            return new("project_launch_binding", "Install and select the emulator bundle declared by the captured preset.");
+
+        var captured = new CapturedLaunch(project, address, build, preset, pin, workspace);
+        return new FeatureOutcome("ok", "Debug launch prepared.")
+        {
+            Commit = current => FindProject(current, input.RootId) == project && current is IRegistration projection
+                ? new FeatureOutcome("ok", "Debug launch build authorized.")
+                {
+                    ExecuteAuthorizedAsync = cancellationToken => BuildAndDebugAsync(captured, projection, actor, operationId, cancellationToken),
+                }
+                : MissingProject(),
+        };
+    }
+
+    private static async Task<FeatureOutcome> BuildAndDebugAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
+        Guid operationId, CancellationToken token)
+    {
+        using var linked = CancellationTokenSource.CreateLinkedTokenSource(token, actor.RevocationToken);
+        projection.SetBuildBusy(true);
+        try
+        {
+            var built = await captured.Build.ExecuteAsync(captured.Project, linked.Token).ConfigureAwait(true);
+            projection.PublishBuild(captured.Project, built);
+            if (built.ExitCode != 0)
+                return LaunchFailure("project_build_failed", "The configured build exited with an error.", built);
+
+            return await OpenDebugSessionAsync(captured, projection, actor, operationId, built, linked.Token).ConfigureAwait(true);
+        }
+        catch (OperationCanceledException) when (actor.RevocationToken.IsCancellationRequested && !token.IsCancellationRequested)
+        {
+            return new("unauthorized", "The attachment was revoked during the debug launch.");
+        }
+        finally { projection.SetBuildBusy(false); }
+    }
+
+    private static async Task<FeatureOutcome> OpenDebugSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
+        Guid operationId, ProjectBuild.Result built, CancellationToken token)
+    {
+        Task<AdapterResult<PinnedEmulatorSession>>? opening = null;
+        var admitted = actor.Authorize(operationId, mutation: true, () =>
+        {
+            if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
+                return rejection;
+            opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Preset.Plan, token);
+            return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
+        });
+        if (opening is null)
+            return LaunchFailure(admitted.Code, admitted.Summary, built);
+
+        var result = await opening.ConfigureAwait(true);
+        if (!result.Succeeded)
+            return LaunchFailure(result.Error.Code, result.Error.Message, built);
+
+        return await PublishSessionAsync(captured, projection, actor, operationId, built, result.Value, token).ConfigureAwait(true);
+    }
+
+    private static async Task<FeatureOutcome> PublishSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
+        Guid operationId, ProjectBuild.Result built, PinnedEmulatorSession session, CancellationToken token)
+    {
+        var adopted = false;
+        var duplicate = false;
+        try
+        {
+            var finished = actor.Authorize(operationId, mutation: true, () =>
+            {
+                if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
+                    return rejection;
+                adopted = projection.TryAdoptSession(captured.Preset, session);
+                duplicate = !adopted;
+                return adopted ? new OperationResult(operationId, "ok", "Debugger session opened.")
+                    : OperationResult.Failure(operationId, "emulator_session_exists", "This emulator session is already attached.");
+            });
+            return adopted ? FeatureOutcome.Success(finished.Summary, new DebugResult(built, session.InitialState))
+                : LaunchFailure(finished.Code, finished.Summary, built);
+        }
+        finally
+        {
+            if (!adopted)
+            {
+                if (duplicate)
+                    await session.DisposeAsync().ConfigureAwait(true);
+                else
+                {
+                    using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+                    await session.CloseAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
+                }
+            }
+        }
+    }
+
+    private static OperationResult? CheckLaunch(CapturedLaunch captured, IRegistration projection, Guid operationId, CancellationToken token)
+    {
+        if (token.IsCancellationRequested)
+            return OperationResult.Failure(operationId, "cancelled", "The debug launch was cancelled.");
+        return projection.IsCurrentProject(captured.Project, captured.Address) ? null
+            : OperationResult.Failure(operationId, "stale_revision", "The captured project changed during the build.");
+    }
+
+    private static FeatureOutcome LaunchFailure(string code, string message, ProjectBuild.Result build) =>
+        new(code, message, JsonSerializer.SerializeToElement(new DebugResult(build, null), WireJson.Options));
+
+    private sealed record CapturedLaunch(WorkspaceExplorer.Root Project, WorkbenchAddress Address, ProjectBuild Build,
+        ProjectLaunchPreset Preset, Pin Binding, EmulatorWorkspace Workspace);
+}

@@ -104,8 +104,16 @@ internal sealed class EmulatorWorkspace
 
     internal SelectionState ReadSelection(Project project) => ProjectSelection(project.Id, Selection(project).Read());
 
-    internal async Task<AdapterResult<PinnedEmulatorSession>> OpenSelectedAsync(Project project, EmulatorSessionPlan plan,
-        Func<string, IEmulatorAdapterFactory> activateBinding, CancellationToken token)
+    internal Task<AdapterResult<PinnedEmulatorSession>> OpenSelectedAsync(Project project, EmulatorSessionPlan plan,
+        Func<string, IEmulatorAdapterFactory> activateBinding, CancellationToken token) =>
+        OpenProjectBindingAsync(project, plan, activateBinding, expected: null, token);
+
+    internal Task<AdapterResult<PinnedEmulatorSession>> OpenCapturedAsync(Project project, Pin expected,
+        EmulatorSessionPlan plan, CancellationToken token) =>
+        OpenProjectBindingAsync(project, plan, activateBinding: null, expected, token);
+
+    private async Task<AdapterResult<PinnedEmulatorSession>> OpenProjectBindingAsync(Project project, EmulatorSessionPlan plan,
+        Func<string, IEmulatorAdapterFactory>? activateBinding, Pin? expected, CancellationToken token)
     {
         if (token.IsCancellationRequested)
             return AdapterResult<PinnedEmulatorSession>.Failure(new(AdapterErrorCodes.Cancelled, "Opening the emulator session was cancelled."));
@@ -118,6 +126,9 @@ internal sealed class EmulatorWorkspace
                 "The project's emulator selection could not be read. Check the application log for details."));
         }
 
+        if (expected is not null && pin != expected)
+            return AdapterResult<PinnedEmulatorSession>.Failure(new(AdapterErrorCodes.RevisionConflict,
+                "The selected emulator bundle changed during the build."));
         if (pin is null)
             return AdapterResult<PinnedEmulatorSession>.Failure(new(AdapterErrorCodes.Unavailable, "Select an emulator bundle for this project."));
 

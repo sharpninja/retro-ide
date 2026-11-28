@@ -5,12 +5,13 @@ using OpenResult = RetroIde.Emulation.AdapterResult<RetroIde.Application.Emulato
 
 namespace RetroIde.Application.Emulators;
 
-internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFactory> activateBinding, ILogger logger)
+internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFactory>? activateBinding, ILogger logger)
 {
     internal async Task<OpenResult> OpenAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan, CancellationToken token)
     {
         EmulatorBundleStore.BundleLease? lease = binding;
         IEmulatorSession? pending = null;
+        InstalledEmulatorAdapter? bindingScope = null;
         try
         {
             token.ThrowIfCancellationRequested();
@@ -20,7 +21,9 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
             if (target is null)
                 return Failure(AdapterErrorCodes.InvalidArgument, "The project target does not match the installed emulator bundle.");
 
-            var factory = activateBinding(installed.EntryPoint("binding"));
+            var factory = activateBinding is null
+                ? bindingScope = InstalledEmulatorAdapter.Load(installed)
+                : activateBinding(installed.EntryPoint("binding"));
             var described = await factory.DescribeAsync(token).ConfigureAwait(false);
             if (!described.Succeeded)
                 return OpenResult.Failure(described.Error);
@@ -44,9 +47,10 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 return OpenResult.Failure(current.Error);
 
             token.ThrowIfCancellationRequested();
-            var session = new PinnedEmulatorSession(pending, current.Value, lease, logger);
+            var session = new PinnedEmulatorSession(pending, current.Value, lease, logger, bindingScope);
             pending = null;
             lease = null;
+            bindingScope = null;
             return OpenResult.Success(session);
         }
         catch (OperationCanceledException) when (token.IsCancellationRequested)
@@ -61,8 +65,14 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         finally
         {
             using (lease)
-                if (pending is not null)
-                    await PinnedEmulatorSession.ReleaseConnectionAsync(pending, logger).ConfigureAwait(false);
+            {
+                try
+                {
+                    if (pending is not null)
+                        await PinnedEmulatorSession.ReleaseConnectionAsync(pending, logger).ConfigureAwait(false);
+                }
+                finally { PinnedEmulatorSession.ReleaseBinding(bindingScope, logger); }
+            }
         }
     }
 

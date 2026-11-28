@@ -154,6 +154,8 @@ public sealed class DockLayout : IDisposable
     /// <summary>Selects a shell document within its current Dock group.</summary>
     public void SelectDocument(string id) => Factory.SetActiveDockable(_documents[id]);
 
+    internal void PresentEmulationSession(string? description) => _documents["emulation"].LiveDescription = description;
+
     internal void AddTransientDocument(ShellDocument document)
     {
         _transientDocuments.Add(document);
@@ -646,6 +648,13 @@ internal sealed class ShellDocument : Document
     internal TerminalViewModel? GitTerminal { get; init; }
     internal bool IsTransient => Source is not null || GitDiff is not null || GitHistory is not null || GitBlame is not null || GitTerminal is not null;
     internal WorkbenchLocalization Localization { get; set; } = WorkbenchLocalization.English;
+    private string? _liveDescription;
+    public string? LiveDescription
+    {
+        get => _liveDescription;
+        set => SetProperty(ref _liveDescription, value);
+    }
+
     public string Message { get; }
     public InteractionBlocks Interaction { get; }
 }

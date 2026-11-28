@@ -95,6 +95,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         UnregisterEmulators(view);
         registration.Grant.Revoke();
         registration.Operations.Dispose();
+        RetireDebugSessions(view.ViewKey);
         _retiredGitReads = CombineDrains(_retiredGitReads, registration.StopGitMonitor(closing: true));
         if (_explorerView is { } explorer && explorer.ParentViewKey == view.ViewKey)
         {
@@ -333,6 +334,8 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
                     DispatchToViewAsync(registration.View, registration, _registry.FocusTool, focus, request),
                 ProjectBuildFeatures.ProjectInput build when string.Equals(request.CommandId, _registry.Projects.Build.Id, StringComparison.Ordinal) =>
                     DispatchToViewAsync(registration.View, registration, _registry.Projects.Build, build, request),
+                ProjectBuildFeatures.ProjectInput debug when string.Equals(request.CommandId, _registry.Projects.StartDebugging.Id, StringComparison.Ordinal) =>
+                    DispatchToViewAsync(registration.View, registration, _registry.Projects.StartDebugging, debug, request),
                 LocalizationFeatures.SetLanguageInput language when string.Equals(request.CommandId, _registry.Localization.SetLanguage.Id, StringComparison.Ordinal) =>
                     // A local language choice targets the workbench and survives popup or Dock focus churn.
                     DispatchToViewAsync(registration.View, registration, _registry.Localization.SetLanguage, language, request,

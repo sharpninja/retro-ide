@@ -12,6 +12,7 @@ internal static class WorkbenchCommands
     public static readonly CommandDescriptor OpenFolder = Create("workspace.open-folder", "Ctrl+Shift+O");
     public static readonly CommandDescriptor OpenProject = Create("workspace.open-project", "Ctrl+Alt+O");
     public static readonly CommandDescriptor BuildProject = Create(ProjectBuildFeatures.BuildId, "Ctrl+Shift+B");
+    public static readonly CommandDescriptor StartDebugging = Create(ProjectBuildFeatures.StartDebuggingId, "F5");
     public static readonly CommandDescriptor Save = Create("document.save", "Ctrl+S");
     public static readonly CommandDescriptor Reveal = Create("document.reveal", "Ctrl+Alt+R");
     public static readonly CommandDescriptor Search = Create("document.search", "Ctrl+F");
@@ -137,7 +138,7 @@ internal static class WorkbenchCommands
     // A document key binding can be active inside a main or floating workbench window.
     // All commands in this catalog can share that input route, so check them together.
     private static readonly CommandDescriptor[] Commands =
-        [FocusTool, OpenFolder, OpenProject, BuildProject, Save, Reveal, Search, Next, Previous, Replace, ReplaceAll, Undo, Redo, Close, Discard,
+        [FocusTool, OpenFolder, OpenProject, BuildProject, StartDebugging, Save, Reveal, Search, Next, Previous, Replace, ReplaceAll, Undo, Redo, Close, Discard,
             OpenSourceControl, SelectRepository, RefreshGitStatus, InitializeRepository, CloneRepository, OpenGitDiff, StageGitFile, UnstageGitFile,
             RefreshGitDiff, OpenGitBlame, RefreshGitBlame, StageGitHunks, UnstageGitHunks, CreateCommit, AmendCommit, ContinueGitOperation, AbortGitOperation, SkipGitOperation,
             StartGitOperation, ResetToGitCommit, OpenGitStashes, RefreshGitStashes, InspectGitStash, CreateGitStash, ApplyGitStash,

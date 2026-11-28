@@ -76,7 +76,7 @@ public sealed class ViewModelContextContractTests
             "language_hover", "language_implementation", "language_list_problems", "language_list_server_edits", "language_list_servers", "language_open_location",
             "language_preview_code_action", "language_preview_completion", "language_references", "language_remove_server", "language_rename",
             "language_restart_server", "language_signature_help", "language_stop_server", "language_type_definition",
-            "project_build", "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
+            "project_build", "project_start_debugging", "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
             "workbench_operation_cancel", "workbench_operation_result", "workbench_operation_status",
             "workbench_set_display_language",
             "workspace_list_children", "workspace_list_roots", "workspace_open_file", "workspace_open_root",
@@ -90,14 +90,16 @@ public sealed class ViewModelContextContractTests
         Assert.Equal(contract.Schema.GetRawText(), read.OutputSchema.GetProperty("properties").GetProperty("context").GetRawText());
     }
 
-    /// <summary>TEST-RETRO-002#verify-ac-profile-contract. Only a registered root and the live context identify the configured build.</summary>
-    [Fact]
-    public void Project_build_takes_a_root_and_context_instead_of_executable_arguments()
+    /// <summary>TEST-RETRO-002#verify-ac-profile-contract. Project commands take an open root and the live workbench context.</summary>
+    [Theory]
+    [InlineData("project_build")]
+    [InlineData("project_start_debugging")]
+    public void Project_commands_capture_configuration_instead_of_receiving_process_arguments(string toolName)
     {
         var context = new ViewContextContract(typeof(WorkbenchViewModel));
         var registry = new FeatureRegistry(context);
         var feature = Assert.Single(registry.Features, candidate =>
-            string.Equals(candidate.ToolName, "project_build", StringComparison.Ordinal));
+            string.Equals(candidate.ToolName, toolName, StringComparison.Ordinal));
         Assert.True(feature.IsMutation);
         var schema = registry.Describe(feature).InputSchema;
         var properties = schema.GetProperty("properties");

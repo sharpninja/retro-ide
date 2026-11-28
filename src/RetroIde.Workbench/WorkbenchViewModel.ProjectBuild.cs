@@ -15,17 +15,23 @@ public sealed partial class WorkbenchViewModel
             return;
         _buildProjectId = rootId;
         BuildProjectCommand.NotifyCanExecuteChanged();
+        StartDebuggingCommand.NotifyCanExecuteChanged();
     }
 
     private bool CanBuildProject() => _buildProjectId is not null;
 
     [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
-    private async Task BuildProjectAsync(CancellationToken token)
+    private Task BuildProjectAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.BuildId, token);
+
+    [RelayCommand(CanExecute = nameof(CanBuildProject), IncludeCancelCommand = true)]
+    private Task StartDebuggingAsync(CancellationToken token) => RunProjectCommandAsync(ProjectBuildFeatures.StartDebuggingId, token);
+
+    private async Task RunProjectCommandAsync(string commandId, CancellationToken token)
     {
         Dispatcher.UIThread.VerifyAccess();
         if (_buildProjectId is not { } project)
             return;
-        var request = new ViewCommandRequested(Guid.NewGuid(), ProjectBuildFeatures.BuildId, Address, ViewKey,
+        var request = new ViewCommandRequested(Guid.NewGuid(), commandId, Address, ViewKey,
             new ProjectBuildFeatures.ProjectInput(project), token);
         CommandRequested?.Invoke(this, request);
         if (request.Completion is { } completion)

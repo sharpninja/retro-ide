@@ -154,7 +154,7 @@ public abstract class FeatureRegistration
 public sealed class Feature<TInput> : FeatureRegistration where TInput : class
 {
     private readonly Func<TInput, IWorkbenchRegistration, ActorGrant, FeatureOutcome>? _handler;
-    internal Func<TInput, IWorkbenchRegistration, CancellationToken, Task<FeatureOutcome>>? PrepareAsync { get; }
+    internal Func<TInput, IWorkbenchRegistration, ActorGrant, Guid, CancellationToken, Task<FeatureOutcome>>? PrepareAsync { get; }
 
     internal Feature(string id, string toolName, string description, bool mutation,
         Func<TInput, IWorkbenchRegistration, FeatureOutcome> handler, Type? dataType = null)
@@ -178,6 +178,13 @@ public sealed class Feature<TInput> : FeatureRegistration where TInput : class
 
     internal Feature(string id, string toolName, string description,
         Func<TInput, IWorkbenchRegistration, CancellationToken, Task<FeatureOutcome>> prepareAsync, Type dataType, bool mutation, bool background)
+        : this(id, toolName, description, (input, view, _, _, token) => prepareAsync(input, view, token), dataType, mutation, background)
+    {
+    }
+
+    internal Feature(string id, string toolName, string description,
+        Func<TInput, IWorkbenchRegistration, ActorGrant, Guid, CancellationToken, Task<FeatureOutcome>> prepareAsync,
+        Type dataType, bool mutation, bool background)
         : base(id, toolName, description, mutation)
     {
         PrepareAsync = prepareAsync;
@@ -304,7 +311,7 @@ public sealed class FeatureRegistry
             Emulators.List, Emulators.Configure, Emulators.Refresh, Emulators.Remove,
             Emulators.Inventory, Emulators.Install, Emulators.Update, Emulators.RemoveBundle,
             Emulators.Selection, Emulators.Select, Emulators.Rollback,
-            Projects.Build);
+            Projects.Build, Projects.StartDebugging);
     }
 
     internal ExplorerFeatures Explorer { get; }
@@ -422,7 +429,7 @@ public sealed class WorkbenchUnitOfWork(ViewContextContract contract, Func<Guid,
             var failure = Validate(captured, actor, feature.IsMutation, operationId, cancellationToken, out origin);
             if (failure is not null)
                 return failure;
-            pending = prepare(input, origin!, cancellationToken);
+            pending = prepare(input, origin!, actor, operationId, cancellationToken);
             return new OperationResult(operationId, "prepared", "");
         });
         if (pending is null)

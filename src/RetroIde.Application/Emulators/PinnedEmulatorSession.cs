@@ -8,13 +8,15 @@ internal sealed class PinnedEmulatorSession : IAsyncDisposable
     private readonly CancellationTokenSource _lifetime = new();
     private readonly ILogger _logger;
     private readonly Lazy<Task> _dispose;
+    private readonly InstalledEmulatorAdapter? _binding;
     private EmulatorBundleStore.BundleLease? _bundle;
 
     internal PinnedEmulatorSession(IEmulatorSession session, SessionState initialState,
-        EmulatorBundleStore.BundleLease bundle, ILogger logger)
+        EmulatorBundleStore.BundleLease bundle, ILogger logger, InstalledEmulatorAdapter? binding = null)
     {
         _bundle = bundle;
         _logger = logger;
+        _binding = binding;
         _dispose = new(DisposeCoreAsync);
         Connection = session;
         InitialState = initialState;
@@ -43,6 +45,22 @@ internal sealed class PinnedEmulatorSession : IAsyncDisposable
         }
     }
 
+    internal async ValueTask CloseAndReleaseAsync(Guid operationId, string actor, CancellationToken token)
+    {
+        try
+        {
+            var closed = await Connection.CloseAsync(new SessionCloseRequest(Connection.Identity, operationId, actor), token)
+                .ConfigureAwait(false);
+            if (!closed.Succeeded)
+                _logger.LogWarning("Emulator session close returned {Code}.", closed.Error.Code);
+        }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            RuntimeFailures.Report(_logger, error, "close emulator session");
+        }
+        finally { await DisposeAsync().ConfigureAwait(false); }
+    }
+
     public ValueTask DisposeAsync() => new(_dispose.Value);
 
     private async Task DisposeCoreAsync()
@@ -61,8 +79,21 @@ internal sealed class PinnedEmulatorSession : IAsyncDisposable
             finally
             {
                 try { await Control.DrainSubscriptionsAsync().ConfigureAwait(false); }
-                finally { await ReleaseConnectionAsync(Connection, _logger).ConfigureAwait(false); }
+                finally
+                {
+                    try { await ReleaseConnectionAsync(Connection, _logger).ConfigureAwait(false); }
+                    finally { ReleaseBinding(_binding, _logger); }
+                }
             }
+        }
+    }
+
+    internal static void ReleaseBinding(InstalledEmulatorAdapter? binding, ILogger logger)
+    {
+        try { binding?.Dispose(); }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error))
+        {
+            RuntimeFailures.Report(logger, error, "unload installed emulator binding");
         }
     }
 

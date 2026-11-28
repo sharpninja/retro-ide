@@ -1,13 +1,11 @@
 using System.Diagnostics;
 using System.Text;
-using System.Text.Json;
 
 namespace RetroIde.Application.Workspaces;
 
 internal sealed record ProjectBuild(string Executable, IReadOnlyList<string> Arguments)
 {
     private const string ConfigurationPath = ".retroide/build.json";
-    private const int MaximumConfigurationBytes = 64 * 1024;
     private const int MaximumOutputCharacters = 64 * 1024;
 
     internal sealed record Result(Guid RootId, int ExitCode, string Output, string ErrorOutput,
@@ -15,36 +13,14 @@ internal sealed record ProjectBuild(string Executable, IReadOnlyList<string> Arg
 
     internal static async Task<ProjectBuild?> ReadAsync(string directory, CancellationToken token)
     {
-        var path = Path.Combine(directory, ConfigurationPath);
-        if (!File.Exists(path) || WorkspaceExplorer.TraversesLink(directory, ConfigurationPath))
+        using var document = await ProjectConfiguration.ReadAsync(directory, ConfigurationPath, token).ConfigureAwait(false);
+        if (document is null || !ProjectConfiguration.IsVersionOne(document.RootElement))
             return null;
 
-        using var source = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read,
-            bufferSize: 4096, FileOptions.Asynchronous | FileOptions.SequentialScan);
-        if (source.Length > MaximumConfigurationBytes)
-            return null;
-        using var document = await JsonDocument.ParseAsync(source, cancellationToken: token).ConfigureAwait(false);
-        return ReadDefinition(document.RootElement);
-    }
-
-    private static ProjectBuild? ReadDefinition(JsonElement definition)
-    {
-        if (definition.ValueKind != JsonValueKind.Object ||
-            !definition.TryGetProperty("version", out var version) || version.ValueKind != JsonValueKind.Number ||
-            !version.TryGetInt32(out var number) || number != 1 ||
-            !definition.TryGetProperty("executable", out var executable) || executable.ValueKind != JsonValueKind.String ||
-            executable.GetString() is not { } program || string.IsNullOrWhiteSpace(program) || program.Contains('\0') ||
-            !definition.TryGetProperty("arguments", out var arguments) || arguments.ValueKind != JsonValueKind.Array)
-            return null;
-
-        var values = new List<string>();
-        foreach (var argument in arguments.EnumerateArray())
-        {
-            if (argument.ValueKind != JsonValueKind.String || argument.GetString() is not { } value || value.Contains('\0'))
-                return null;
-            values.Add(value);
-        }
-        return new ProjectBuild(program, values);
+        var definition = document.RootElement;
+        return ProjectConfiguration.ReadText(definition, "executable") is { } executable &&
+            definition.TryGetProperty("arguments", out var arguments) &&
+            ProjectConfiguration.ReadArguments(arguments) is { } values ? new ProjectBuild(executable, values) : null;
     }
 
     internal async Task<Result> ExecuteAsync(WorkspaceExplorer.Root project, CancellationToken token)
