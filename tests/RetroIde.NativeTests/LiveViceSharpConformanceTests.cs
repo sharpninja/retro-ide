@@ -117,12 +117,31 @@ internal static class LiveViceSharpConformanceTests
 
     private static async Task VerifyLossAsync(string fixture, PinnedEmulatorSession session, CancellationToken token)
     {
-        await using var events = session.Connection.ReadEventsAsync(session.InitialState.Cursor, token).GetAsyncEnumerator(token);
-        var next = events.MoveNextAsync().AsTask();
-        await File.WriteAllTextAsync(Path.Combine(fixture, "stop.request"), "stop the verification host", token).ConfigureAwait(false);
-        if (!await next.ConfigureAwait(false) || events.Current is not SessionStateChanged { State.Lifecycle: SessionLifecycle.Disconnected })
-            throw new InvalidOperationException("The ViceSharp binding missed its gRPC control loss.");
-        if (session.Connection.TryGetPort<IMemoryPort>(IMemoryPort.Capability, out _))
-            throw new InvalidOperationException("The lost ViceSharp connection retained its memory capability.");
+        var before = Required(await session.Connection.GetStateAsync(token).ConfigureAwait(false));
+        if (before.Lifecycle != SessionLifecycle.Connected || before.Execution != ExecutionStatus.Running ||
+            !session.Connection.TryGetPort<IMemoryPort>(IMemoryPort.Capability, out _))
+            throw new InvalidOperationException("The loss probe did not start from the connected running guest.");
+
+        SessionState disconnected;
+        await using (var events = session.Connection.ReadEventsAsync(before.Cursor, token).GetAsyncEnumerator(token))
+        {
+            var next = events.MoveNextAsync().AsTask();
+            await File.WriteAllTextAsync(Path.Combine(fixture, "stop.request"), "stop the verification host", token).ConfigureAwait(false);
+            if (!await next.ConfigureAwait(false) || events.Current is not SessionStateChanged { State: { } observed } ||
+                observed.Lifecycle != SessionLifecycle.Disconnected || observed.Identity != before.Identity ||
+                observed.StateRevision <= before.StateRevision || observed.Execution != ExecutionStatus.Unknown)
+                throw new InvalidOperationException("The ViceSharp binding missed its scoped gRPC control loss.");
+            disconnected = observed;
+        }
+        if (!disconnected.Capabilities.Items.IsEmpty || session.Connection.TryGetPort<IMemoryPort>(IMemoryPort.Capability, out _))
+            throw new InvalidOperationException("The lost ViceSharp connection retained a capability.");
+
+        await session.CloseAndReleaseAsync(Guid.NewGuid(), "vice-sharp-probe", token).ConfigureAwait(false);
+        var released = await session.Connection.GetStateAsync(token).ConfigureAwait(false);
+        if (!released.Succeeded || released.Value.Identity != before.Identity || released.Value.Lifecycle != SessionLifecycle.Closed ||
+            !released.Value.Capabilities.Items.IsEmpty)
+            throw new InvalidOperationException("The lost ViceSharp session did not release its connection.");
+        Console.WriteLine($"ViceSharp gRPC loss {before.Identity.InstanceId:D} {before.Lifecycle}/{before.Execution} -> " +
+            $"{disconnected.Lifecycle}/{disconnected.Execution}; capabilities withdrawn; connection released.");
     }
 }

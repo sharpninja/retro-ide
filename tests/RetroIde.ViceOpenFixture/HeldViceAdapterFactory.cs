@@ -37,12 +37,24 @@ public sealed class HeldViceAdapterFactory : IEmulatorAdapterFactory
 
             var nonce = await File.ReadAllTextAsync(control, cancellationToken).ConfigureAwait(false);
             var ready = Path.Combine(gate, "observed.txt");
-            await File.WriteAllTextAsync(ready + ".pending", $"{nonce} {Identity.InstanceId:D}", cancellationToken).ConfigureAwait(false);
+            var jiffies = state.Value.Execution == ExecutionStatus.Paused
+                ? await ReadJiffiesAsync(state.Value, cancellationToken).ConfigureAwait(false) : "-";
+            await File.WriteAllTextAsync(ready + ".pending", $"{nonce} {Identity.InstanceId:D} {jiffies}", cancellationToken).ConfigureAwait(false);
             File.Move(ready + ".pending", ready, overwrite: true);
             var release = Path.Combine(gate, "release.txt");
             while (!File.Exists(release) || !string.Equals(await File.ReadAllTextAsync(release, cancellationToken).ConfigureAwait(false), nonce, StringComparison.Ordinal))
                 await Task.Delay(15, cancellationToken).ConfigureAwait(false);
             return state;
+        }
+
+        private async Task<string> ReadJiffiesAsync(SessionState state, CancellationToken token)
+        {
+            if (!real.TryGetPort<IMemoryPort>(IMemoryPort.Capability, out var memory))
+                throw new InvalidOperationException("The paused VICE fixture could not inspect the C64 jiffy clock.");
+            var scope = new SessionOperation(state.Identity, Guid.NewGuid(), "vice-stale-open-fixture", state.StateRevision);
+            var result = await memory.ReadAsync(new(scope, new("main", 0xa0), 3), token).ConfigureAwait(false);
+            return result.Succeeded && result.Value.Data.Length == 3
+                ? Convert.ToHexString(result.Value.Data.AsSpan()) : throw new InvalidOperationException("The C64 jiffy clock was unavailable.");
         }
 
         public IAsyncEnumerable<SessionEvent> ReadEventsAsync(EventCursor? after, CancellationToken cancellationToken) =>
