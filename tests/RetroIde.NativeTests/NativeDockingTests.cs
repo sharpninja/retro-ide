@@ -52,6 +52,11 @@ internal static class NativeDockingTests
                 ProductionAttachmentTests.RunLiveUaeLifecycleAsync().GetAwaiter().GetResult();
                 return 0;
             }
+            if (args is ["--live-uae-mcp-scope"])
+            {
+                ProductionAttachmentTests.RunLiveUaeMcpScopeAsync().GetAwaiter().GetResult();
+                return 0;
+            }
             if (args is ["--remote-control-desktop"])
                 return RemoteControlDesktop.Run();
             var brandingOnly = args is ["--remote-control-branding"];
