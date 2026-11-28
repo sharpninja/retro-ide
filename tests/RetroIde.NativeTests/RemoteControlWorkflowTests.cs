@@ -94,7 +94,7 @@ internal static class RemoteControlWorkflowTests
         return await ActivateAsync(window, session, root.Children[0], token).ConfigureAwait(true);
     }
 
-    private static async Task<DocumentViewModel> ActivateAsync(WorkbenchWindow window, WorkbenchSession session, ExplorerTreeNode node,
+    internal static async Task<DocumentViewModel> ActivateAsync(WorkbenchWindow window, WorkbenchSession session, ExplorerTreeNode node,
         CancellationToken token)
     {
         Require(session.Layout.Focus("explorer"), "The native Project Explorer cannot receive focus.");
@@ -248,7 +248,7 @@ internal static class RemoteControlWorkflowTests
             """);
     }
 
-    private static Task<TextEditor> EditorAsync(Window window, DocumentViewModel document, CancellationToken token) =>
+    internal static Task<TextEditor> EditorAsync(Window window, DocumentViewModel document, CancellationToken token) =>
         FindAsync(window, (TextEditor control) => ReferenceEquals(control.Document, document.Buffer) &&
             HasId(control, "document.source-editor"), token);
 
@@ -269,7 +269,7 @@ internal static class RemoteControlWorkflowTests
         await WorkbenchRemoteControl.ClickAsync(window, id).ConfigureAwait(true);
     }
 
-    private static async Task SendAsync(Window root, IReadOnlyList<RemoteInputEvent> input)
+    internal static async Task SendAsync(Window root, IReadOnlyList<RemoteInputEvent> input)
     {
         var sender = new RemoteControlInputDispatcher(new RootProvider(root),
             Options.Create(new AvaloniaRemoteControlOptions { AllowRemoteActions = true, AllowRemoteInput = true }),
@@ -278,7 +278,7 @@ internal static class RemoteControlWorkflowTests
         Require(result.Succeeded, result.Message);
     }
 
-    private static async Task<T> FindAsync<T>(Window window, Func<T, bool> match, CancellationToken token) where T : Control
+    internal static async Task<T> FindAsync<T>(Window window, Func<T, bool> match, CancellationToken token) where T : Control
     {
         T? control = null;
         await WaitAsync(() =>
@@ -290,7 +290,7 @@ internal static class RemoteControlWorkflowTests
         return control!;
     }
 
-    private static async Task WaitAsync(Func<bool> condition, string operation, CancellationToken token)
+    internal static async Task WaitAsync(Func<bool> condition, string operation, CancellationToken token)
     {
         try
         {

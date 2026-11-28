@@ -9,7 +9,7 @@ using RetroIde.Workbench;
 
 namespace RetroIde.NativeTests;
 
-internal static class LiveUaeWorkbenchTests
+internal static partial class LiveUaeWorkbenchTests
 {
     /// <summary>TEST-RETRO-002#verify-ac-build-launch; TEST-RETRO-010#ac-test-session-contract.</summary>
     internal static async Task RunAsync(CancellationTokenSource finished)
@@ -26,6 +26,7 @@ internal static class LiveUaeWorkbenchTests
                 var project = scratch.CreateSubdirectory("project");
                 var data = scratch.CreateSubdirectory("data");
                 var (preset, _) = await PrepareAsync(receipt, project, data, token).ConfigureAwait(true);
+                await WriteBuildRetryProjectAsync(project, token).ConfigureAwait(true);
                 var store = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "workspace.json"));
                 var launch = await OpenNativeSessionAsync(store, data, project, reattach: false, token).ConfigureAwait(true);
                 await PrepareAttachAsync(preset, project, launch, token).ConfigureAwait(true);
@@ -91,6 +92,8 @@ internal static class LiveUaeWorkbenchTests
             var operation = reattach ? workbench.View.ReattachEmulatorCommand : workbench.View.StartDebuggingCommand;
             while (!operation.CanExecute(null))
                 await Task.Delay(25, token).ConfigureAwait(true);
+            if (!reattach)
+                await VerifyBuildRetryAsync(window, workbench, project, token).ConfigureAwait(true);
             var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
             var command = reattach ? "project.debug.reattach" : "project.debug.start";
             workbench.View.CommandRequested += (_, request) =>
