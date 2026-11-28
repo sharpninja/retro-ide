@@ -38,7 +38,7 @@ $nativeEntryPoints = @(
     'M:RetroIde.NativeTests.LiveUaeStaleOpenTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceConformanceTests.RunAsync'
     'M:RetroIde.NativeTests.LiveViceStaleOpenTests.RunAsync'
-    'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync(System.Boolean)'
+    'M:RetroIde.NativeTests.LiveViceSharpConformanceTests.RunAsync'
     'M:RetroIde.NativeTests.LiveTargetPickerTests.RunAsync'
     'M:RetroIde.NativeTests.LiveTargetPickerTests.RunTargetSwitchAsync'
 )
