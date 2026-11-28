@@ -80,7 +80,7 @@ internal static class LiveViceConformanceTests
         }
     }
 
-    private static async Task<Process> ObserveWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token)
+    internal static async Task<Process> ObserveWorkerAsync(DirectoryInfo root, Guid id, CancellationToken token)
     {
         using var record = JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root.FullName, id.ToString("N"), "worker.json"), token)
             .ConfigureAwait(false));

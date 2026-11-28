@@ -9,7 +9,7 @@ namespace RetroIde.NativeTests;
 internal static class LiveProviderConformance
 {
     internal static async Task<(EmulatorWorkspace Workspace, WorkspaceExplorer.Root Project, EmulatorBundleStore.Pin Pin)> InstallAsync(
-        string fixture, DirectoryInfo scratch, string bundleId, string version, CancellationToken token)
+        string fixture, DirectoryInfo scratch, string bundleId, string version, CancellationToken token, bool selectForProject = true)
     {
         var emulatorRoot = scratch.CreateSubdirectory("emulators");
         var project = new WorkspaceExplorer.Root(Guid.NewGuid(), WorkspaceExplorer.RootKind.Project, scratch.CreateSubdirectory("project").FullName);
@@ -19,8 +19,11 @@ internal static class LiveProviderConformance
         var manifest = await File.ReadAllBytesAsync(Path.Combine(fixture, "manifest.json"), token).ConfigureAwait(false);
         using var zip = File.OpenRead(Path.Combine(fixture, "bundle.zip"));
         await bundle.InstallAsync(pin, RuntimeInformation.RuntimeIdentifier, AdapterContract.CurrentVersion, manifest, zip, token).ConfigureAwait(false);
-        var select = new EmulatorProjectSelectionStore(project.Path, emulatorRoot.FullName, bundle);
-        await select.SelectAsync(pin, RuntimeInformation.RuntimeIdentifier, AdapterContract.CurrentVersion, token).ConfigureAwait(false);
+        if (selectForProject)
+        {
+            var select = new EmulatorProjectSelectionStore(project.Path, emulatorRoot.FullName, bundle);
+            await select.SelectAsync(pin, RuntimeInformation.RuntimeIdentifier, AdapterContract.CurrentVersion, token).ConfigureAwait(false);
+        }
         return (new EmulatorWorkspace(emulatorRoot.FullName, NullLogger.Instance), project, pin);
     }
 

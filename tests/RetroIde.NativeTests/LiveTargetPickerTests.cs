@@ -1,0 +1,178 @@
+using System.Text.Json;
+using Avalonia.Automation;
+using Avalonia.Controls;
+using Avalonia.VisualTree;
+using RetroIde.Application;
+using RetroIde.Application.Emulators;
+using RetroIde.Application.Workspaces;
+using RetroIde.Emulation;
+using RetroIde.Workbench;
+using static RetroIde.NativeTests.RemoteControlWorkflowTests;
+
+namespace RetroIde.NativeTests;
+
+internal static class LiveTargetPickerTests
+{
+    /// <summary>TEST-RETRO-002#verify-ac-target-presets; TEST-RETRO-002#verify-ac-session-controls.</summary>
+    internal static async Task RunAsync(bool viceSharp, CancellationTokenSource finished)
+    {
+        try
+        {
+            var variable = viceSharp ? "RETRO_IDE_VICESHARP_TEST_ROOT" : "RETRO_IDE_VICE_TEST_ROOT";
+            var fixture = Environment.GetEnvironmentVariable(variable)
+                ?? throw new InvalidOperationException("The installed target picker fixture is required.");
+            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(65));
+            var token = timeout.Token;
+            var scratch = Directory.CreateTempSubdirectory("retro-ide-native-target-picker-");
+            var nativeState = scratch.CreateSubdirectory("worker-state");
+            if (!viceSharp)
+                Environment.SetEnvironmentVariable("RETROIDE_VICE_STATE_ROOT", nativeState.FullName);
+
+            try
+            {
+                var target = viceSharp ? "vice-sharp" : "vice";
+                var (_, project, pin) = await LiveProviderConformance.InstallAsync(fixture, scratch,
+                    target, viceSharp ? "1.0.0" : "3.10.0", token, selectForProject: false).ConfigureAwait(true);
+                var receipt = await PrepareProjectAsync(fixture, project.Path, target, viceSharp, token).ConfigureAwait(true);
+                var state = await ExercisePickerAsync(scratch, project.Path, pin, receipt, token).ConfigureAwait(true);
+                if (!viceSharp)
+                {
+                    using var process = await LiveViceConformanceTests.ObserveWorkerAsync(nativeState, state.Identity.InstanceId, token).ConfigureAwait(true);
+                    Require(!process.HasExited, "The selected adapter-owned x64sc process did not survive desktop detach.");
+                }
+                Console.WriteLine($"RemoteControl selected {target} and activated {state.Identity.AdapterId} instance {state.Identity.InstanceId:D} with {state.Execution} execution.");
+            }
+            finally
+            {
+                await StopFixtureWorkersAsync(nativeState).ConfigureAwait(true);
+                scratch.Delete(recursive: true);
+            }
+        }
+        finally { finished.Cancel(); }
+    }
+
+    private static async Task<TargetReceipt> PrepareProjectAsync(string fixture, string project, string target, bool viceSharp, CancellationToken token)
+    {
+        var settings = Directory.CreateDirectory(Path.Combine(project, ".retroide"));
+        var choices = settings.CreateSubdirectory("presets");
+        var preset = await File.ReadAllBytesAsync(Path.Combine(fixture, target + ".json"), token).ConfigureAwait(true);
+        await File.WriteAllBytesAsync(Path.Combine(choices.FullName, target + ".json"), preset, token).ConfigureAwait(true);
+        await File.WriteAllTextAsync(Path.Combine(project, "build.ps1"),
+            "[IO.File]::WriteAllText('build-complete', 'fixture built')", token).ConfigureAwait(true);
+        await File.WriteAllTextAsync(Path.Combine(settings.FullName, "build.json"),
+            """{"version":1,"executable":"pwsh","arguments":["-NoProfile","-NonInteractive","-File","build.ps1"]}""", token).ConfigureAwait(true);
+        Guid? expected = null;
+        if (viceSharp)
+        {
+            using var ready = JsonDocument.Parse(await File.ReadAllBytesAsync(Path.Combine(fixture, "ready.json"), token).ConfigureAwait(true));
+            var instance = ready.RootElement.GetProperty("instanceId").GetString()!;
+            Require(instance.StartsWith("emulator-", StringComparison.Ordinal), "The ViceSharp host identity is malformed.");
+            expected = Guid.ParseExact(instance["emulator-".Length..], "N");
+        }
+        using var json = JsonDocument.Parse(preset);
+        var neutral = ProjectLaunchPreset.Parse(json.RootElement) ?? throw new InvalidOperationException("The pinned target preset is invalid.");
+        return new(target, neutral.AdapterId, expected, viceSharp);
+    }
+
+    private static async Task<SessionState> ExercisePickerAsync(DirectoryInfo data, string project, EmulatorBundleStore.Pin pin,
+        TargetReceipt target, CancellationToken token)
+    {
+        var store = new WorkspaceExplorerStore(Path.Combine(data.FullName, "workspace.json"));
+        await using var workbench = new WorkbenchSession(store, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
+        var window = new WorkbenchWindow(workbench);
+        window.Show();
+        try
+        {
+            Require(workbench.Layout.Focus("explorer"), "The native Project Explorer was unavailable.");
+            workbench.ExplorerView.PickDirectoryAsync = _ => Task.FromResult<string?>(project);
+            await ClickAsync(window, "workspace.open-project.toolbar", token).ConfigureAwait(true);
+            await WaitAsync(() => workbench.Explorer.Roots.Count == 1, "register the native picker project", token).ConfigureAwait(true);
+            Require(workbench.Layout.Focus("emulators"), "The native Emulators pane was unavailable.");
+            await ClickPaneActionAsync(window, "emulator.buckets.list.toolbar", token).ConfigureAwait(true);
+            var selection = workbench.EmulatorsView;
+            await WaitAsync(() => !selection.IsBusy && selection.Installations.Any(item => item.Pin == pin) &&
+                selection.LaunchPresets.Any(item => item.Id == target.Id), "load installed emulators and target presets", token).ConfigureAwait(true);
+            var installation = selection.Installations.Single(item => item.Pin == pin);
+            await PickAsync(window, "emulator.installed.items", installation, token).ConfigureAwait(true);
+            await ClickPaneActionAsync(window, "emulator.project.select.toolbar", token).ConfigureAwait(true);
+            await WaitAsync(() => !selection.IsBusy && selection.ActivePin == pin, "pin the selected emulator bundle", token).ConfigureAwait(true);
+
+            var chosen = selection.LaunchPresets.Single(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal));
+            await PickAsync(window, "emulator.project.presets.items", chosen, token).ConfigureAwait(true);
+            await ClickPaneActionAsync(window, "emulator.project.preset.use.toolbar", token).ConfigureAwait(true);
+            await WaitAsync(() => !selection.IsBusy && selection.ActiveLaunchPreset?.Id == target.Id, "activate the selected launch preset", token)
+                .ConfigureAwait(true);
+            var active = ProjectLaunchCatalog.CaptureActive(project);
+            Require(active?.Preset.Id == target.Id && active.Preset.AdapterId == target.Adapter,
+                "The native preset picker persisted a different emulator target.");
+            return await OpenSelectedAsync(window, workbench, project, target, token).ConfigureAwait(true);
+        }
+        finally { window.Close(); }
+    }
+
+    private static async Task<SessionState> OpenSelectedAsync(WorkbenchWindow window, WorkbenchSession workbench,
+        string project, TargetReceipt target, CancellationToken token)
+    {
+        var command = target.Attaches ? workbench.View.ReattachEmulatorCommand : workbench.View.StartDebuggingCommand;
+        var button = target.Attaches ? "project.debug.reattach.toolbar" : "project.debug.start.toolbar";
+        await ClickAsync(window, button, token).ConfigureAwait(true);
+        var completion = command.ExecutionTask ?? throw new InvalidOperationException("The rendered emulator command did not dispatch.");
+        await completion.WaitAsync(token).ConfigureAwait(true);
+        var result = workbench.View.LastResult;
+        Require(result is { Code: "ok" } && workbench.Layout.SelectedDocumentId == "emulation",
+            $"The selected target did not open the Emulation tab: {result?.Code} {result?.Summary}");
+        var state = result!.Data!.Value.GetProperty("session").Deserialize<SessionState>(WireJson.Options)!;
+        Require(state.Identity.AdapterId == target.Adapter && state.Identity.BundleId == target.Id &&
+            state.Identity.InstanceId != Guid.Empty && (target.Expected is null || state.Identity.InstanceId == target.Expected) &&
+            state.Execution == (target.Attaches ? ExecutionStatus.Running : ExecutionStatus.Paused),
+            "The picker opened a different backend or reported unexpected guest execution.");
+        Require(File.Exists(Path.Combine(project, "build-complete")) == !target.Attaches,
+            "The picker build and attach routes did not follow the selected preset.");
+        Require(state.Capabilities.Items.Any(capability => capability.Id == IMemoryPort.Capability) &&
+            state.Capabilities.Items.Any(capability => capability.Id == IRegisterPort.Capability),
+            "The selected native binding lost its negotiated raw inspection ports.");
+        await FindAsync(window, (TextBlock text) => text.Text?.Contains($"{state.Identity.InstanceId:D} · Connected", StringComparison.Ordinal) == true,
+            token).ConfigureAwait(true);
+        return state;
+    }
+
+    private static async Task PickAsync(Window window, string id, object value, CancellationToken token)
+    {
+        var combo = await FindAsync(window, (ComboBox control) => HasId(control, id), token).ConfigureAwait(true);
+        combo.BringIntoView();
+        Require(combo.Items.Contains(value), "The native picker did not render the requested choice.");
+        combo.SetCurrentValue(ComboBox.SelectedItemProperty, value);
+    }
+
+    private static async Task ClickPaneActionAsync(Window window, string id, CancellationToken token)
+    {
+        var button = await FindAsync(window, (Button control) => HasId(control, id), token).ConfigureAwait(true);
+        button.BringIntoView();
+        await ClickAsync(window, id, token).ConfigureAwait(true);
+    }
+
+    private static bool HasId(Control control, string id) =>
+        string.Equals(AutomationProperties.GetAutomationId(control), id, StringComparison.Ordinal);
+
+    private static async Task StopFixtureWorkersAsync(DirectoryInfo root)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+        foreach (var directory in root.EnumerateDirectories())
+        {
+            if (!Guid.TryParseExact(directory.Name, "N", out var id) || !File.Exists(Path.Combine(directory.FullName, "worker.json")))
+                continue;
+            using var process = await LiveViceConformanceTests.ObserveWorkerAsync(root, id, timeout.Token).ConfigureAwait(true);
+            if (!process.HasExited)
+                process.Kill(entireProcessTree: true);
+            await process.WaitForExitAsync(timeout.Token).ConfigureAwait(true);
+        }
+    }
+
+    private static void Require(bool condition, string message)
+    {
+        if (!condition)
+            throw new InvalidOperationException(message);
+    }
+
+    private sealed record TargetReceipt(string Id, string Adapter, Guid? Expected, bool Attaches);
+}
