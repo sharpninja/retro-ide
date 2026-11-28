@@ -54,6 +54,8 @@ internal static class LiveUaeProfileRetryTests
         var store = new WorkspaceExplorerStore(Path.Combine(data.FullName, "workspace.json"));
         await using var workbench = new WorkbenchSession(store, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
         var window = new WorkbenchWindow(workbench);
+        var closed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        window.Closed += (_, _) => closed.TrySetResult();
         window.Show();
         try
         {
@@ -83,11 +85,16 @@ internal static class LiveUaeProfileRetryTests
                 "The corrected native profile did not boot a running guest.");
             Console.WriteLine($"RemoteControl corrected the saved UAE40 profile and booted instance {instance:D} in the same workbench.");
         }
-        finally { window.Close(); }
+        finally
+        {
+            window.Close();
+            await closed.Task.WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(true);
+        }
     }
 
     private static async Task<DocumentViewModel> OpenProfileAsync(WorkbenchWindow window, WorkbenchSession workbench, CancellationToken token)
     {
+        await WaitAsync(() => workbench.ExplorerView.TreeRoots.Count == 1, "register the profile project", token).ConfigureAwait(true);
         var root = workbench.ExplorerView.TreeRoots.Single();
         var row = await FindAsync(window, (TreeViewItem item) => ReferenceEquals(item.DataContext, root), token).ConfigureAwait(true);
         row.SetCurrentValue(TreeViewItem.IsExpandedProperty, true);
