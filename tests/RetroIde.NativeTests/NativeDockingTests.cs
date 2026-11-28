@@ -48,8 +48,9 @@ internal static class NativeDockingTests
             var languageOnly = args is ["--remote-control-language-editor"];
             var buildOnly = args is ["--remote-control-build"];
             var liveUae = args is ["--live-uae"];
+            var liveUaeStale = args is ["--live-uae-stale-open"];
             var livePicker = args is ["--live-vice-picker"] or ["--live-vice-sharp-picker"];
-            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !livePicker)
+            if (args is not ([] or ["--remote-control"]) && !brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale && !livePicker)
                 throw new ArgumentException("Use --remote-control to run without desktop keyboard or mouse input.");
 
             var remoteControl = args.Length != 0;
@@ -60,11 +61,12 @@ internal static class NativeDockingTests
                 languageOnly ? RunLanguageEditorAsync(finished) :
                 buildOnly ? RemoteControlBuildTests.RunAsync(finished) :
                 liveUae ? LiveUaeWorkbenchTests.RunAsync(finished) :
+                liveUaeStale ? LiveUaeStaleOpenTests.RunAsync(finished) :
                 livePicker ? LiveTargetPickerTests.RunAsync(args is ["--live-vice-sharp-picker"], finished) :
                 remoteControl ? RemoteControlDockingTests.RunAsync(finished) : RunAsync(finished);
             Dispatcher.UIThread.MainLoop(finished.Token);
             result.GetAwaiter().GetResult();
-            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !livePicker)
+            if (!brandingOnly && !languageOnly && !buildOnly && !liveUae && !liveUaeStale && !livePicker)
                 Task.Run(() => ProductionAttachmentTests.RunAsync(useNativeShortcut: !remoteControl)).GetAwaiter().GetResult();
             return 0;
         }
