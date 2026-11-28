@@ -117,7 +117,8 @@ public sealed class WorkbenchSession : IDisposable, IAsyncDisposable
         try
         {
             await Task.WhenAll(Controller.DrainGitRefreshAsync(View), Documents.DrainTerminalsAsync(),
-                Controller.DrainLanguageServersAsync(), Controller.DrainDebugSessionsAsync(), EmulatorsView.DrainAsync()).ConfigureAwait(true);
+                Controller.DrainLanguageServersAsync(), Controller.DrainDebugSessionsAsync(),
+                Controller.DrainProjectCommandReadsAsync(), EmulatorsView.DrainAsync()).ConfigureAwait(true);
         }
         finally { Dispose(); }
     }

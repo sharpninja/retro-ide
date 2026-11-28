@@ -14,11 +14,20 @@ public sealed partial class WorkbenchController
     private WorkspaceExplorer.Root? _projectCommandRoot;
     private ProjectBuildFeatures.CommandAvailability _projectAvailability;
     private CancellationTokenSource? _projectCommandProbe;
+    private Task _projectCommandReads = Task.CompletedTask;
+    private bool _projectCommandReadsStopped;
 
     internal Task DrainDebugSessionsAsync()
     {
         RetireDebugSessions(owner: null);
         return _debugSessionDrain;
+    }
+
+    internal Task DrainProjectCommandReadsAsync()
+    {
+        _projectCommandReadsStopped = true;
+        _projectCommandProbe?.Cancel();
+        return _projectCommandReads;
     }
 
     private void RetireDebugSessions(Guid? owner)
@@ -138,7 +147,7 @@ public sealed partial class WorkbenchController
 
     private void RefreshBuildProject(bool invalidate = false)
     {
-        if (_disposed)
+        if (_disposed || _projectCommandReadsStopped)
             return;
         var project = FindCommandProject();
         if (invalidate || project != _projectCommandRoot)
@@ -151,7 +160,7 @@ public sealed partial class WorkbenchController
             {
                 var probe = CancellationTokenSource.CreateLinkedTokenSource(_shutdown.Token);
                 _projectCommandProbe = probe;
-                _ = ReadProjectCommandsAsync(project, probe);
+                _projectCommandReads = CombineDrains(_projectCommandReads, ReadProjectCommandsAsync(project, probe));
             }
         }
         PublishProjectCommands();
