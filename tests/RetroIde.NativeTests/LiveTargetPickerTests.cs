@@ -54,9 +54,7 @@ internal static class LiveTargetPickerTests
     private static async Task<TargetReceipt> PrepareProjectAsync(string fixture, string project, string target, bool viceSharp, CancellationToken token)
     {
         var settings = Directory.CreateDirectory(Path.Combine(project, ".retroide"));
-        var choices = settings.CreateSubdirectory("presets");
         var preset = await File.ReadAllBytesAsync(Path.Combine(fixture, target + ".json"), token).ConfigureAwait(true);
-        await File.WriteAllBytesAsync(Path.Combine(choices.FullName, target + ".json"), preset, token).ConfigureAwait(true);
         await File.WriteAllTextAsync(Path.Combine(project, "build.ps1"),
             "[IO.File]::WriteAllText('build-complete', 'fixture built')", token).ConfigureAwait(true);
         await File.WriteAllTextAsync(Path.Combine(settings.FullName, "build.json"),
@@ -90,8 +88,10 @@ internal static class LiveTargetPickerTests
             Require(workbench.Layout.Focus("emulators"), "The native Emulators pane was unavailable.");
             await ClickPaneActionAsync(window, "emulator.buckets.list.toolbar", token).ConfigureAwait(true);
             var selection = workbench.EmulatorsView;
-            await WaitAsync(() => !selection.IsBusy && selection.Installations.Any(item => item.Pin == pin) &&
-                selection.LaunchPresets.Any(item => item.Id == target.Id), "load installed emulators and target presets", token).ConfigureAwait(true);
+            await WaitAsync(() => !selection.IsBusy, "load the native emulator catalog", token).ConfigureAwait(true);
+            Require(selection.Installations.Any(item => item.Pin == pin), "The native catalog did not list the installed bundle.");
+            Require(selection.LaunchPresets.Any(item => string.Equals(item.Id, target.Id, StringComparison.Ordinal)),
+                $"The shipped native preset was unavailable: {selection.LastResult?.Code} {selection.LastResult?.Summary}.");
             var installation = selection.Installations.Single(item => item.Pin == pin);
             await PickAsync(window, "emulator.installed.items", installation, token).ConfigureAwait(true);
             await ClickPaneActionAsync(window, "emulator.project.select.toolbar", token).ConfigureAwait(true);
