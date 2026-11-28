@@ -2,7 +2,6 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Retro IDE target preset",
   "type": "object",
-  "additionalProperties": false,
   "required": [
     "version",
     "id",
@@ -15,34 +14,26 @@
       "const": 1
     },
     "id": {
-      "type": "string",
-      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      "$ref": "#/$defs/identifier"
     },
     "label": {
-      "type": "string",
-      "minLength": 1
+      "$ref": "#/$defs/nonBlank"
     },
     "machine": {
       "type": "object",
-      "additionalProperties": false,
-      "required": [
-        "id",
-        "cpu",
-        "video",
-        "profileFile"
-      ],
+      "required": ["id"],
       "properties": {
         "id": {
-          "type": "string"
+          "$ref": "#/$defs/nonBlank"
         },
         "cpu": {
-          "type": "string"
+          "$ref": "#/$defs/nonBlank"
         },
         "video": {
-          "type": "string"
+          "$ref": "#/$defs/nonBlank"
         },
         "profileFile": {
-          "type": "string"
+          "$ref": "#/$defs/nonBlank"
         }
       }
     },
@@ -51,26 +42,23 @@
       "type": "object",
       "required": [
         "adapter",
-        "mode"
+        "mode",
+        "bundle"
       ],
       "properties": {
         "adapter": {
-          "type": "string",
-          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          "$ref": "#/$defs/identifier"
         },
         "bundle": {
           "description": "Emulator bundle identity. The project pins its selected installed version and manifest revision separately.",
           "type": "object",
-          "additionalProperties": false,
           "required": ["bucket", "id"],
           "properties": {
             "bucket": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              "$ref": "#/$defs/identifier"
             },
             "id": {
-              "type": "string",
-              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              "$ref": "#/$defs/identifier"
             }
           }
         },
@@ -80,9 +68,28 @@
             "launch",
             "attach"
           ]
+        },
+        "endpointSetting": { "$ref": "#/$defs/nonBlank" },
+        "entryPoint": { "$ref": "#/$defs/nonBlank" },
+        "arguments": {
+          "type": "array",
+          "items": { "type": "string", "not": { "pattern": "\\u0000" } }
         }
       },
+      "if": { "properties": { "mode": { "const": "attach" } } },
+      "then": { "required": ["endpointSetting"] },
       "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*(?![\\s\\S])"
+    },
+    "nonBlank": {
+      "type": "string",
+      "pattern": "[^\\u0000\\u0009-\\u000D\\u0020\\u0085\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]",
+      "not": { "pattern": "\\u0000" }
     }
   }
 }

@@ -158,10 +158,10 @@ Open **Emulators** from the **View** menu to manage sources, review available an
 
 | Preset | Integration boundary | Current evidence |
 | --- | --- | --- |
-| UAE | The UAE bundle packages the worker and binding for the UAE control interface. `uae-developer` owns the UAE40 model, worker, protocol, and hardware-specific extensions. | The UAE control and worker projects exist. The desktop-facing bridge still needs implementation. |
-| VICE | The VICE bundle packages `x64sc` and its monitor binding. The launched process binds the binary monitor to loopback. | The monitor is the documented debugging interface. Video, audio, and input integration need independent capability checks. |
-| ViceSharp | The ViceSharp bundle supplies the host binaries and gRPC binding. The attach preset connects to a configured host using that binding. | The protocol defines session, media, video, input, monitor, snapshot, and diagnostics services. Transport availability and audio are negotiated. |
+| UAE | The tested Linux bundle contains the UAE Developer binding, control service, worker, and FS-UAE runtime. The binding connects to the configured authenticated control service. ROMs and disks are external. | The installed binding launched and reattached to the same UAE40 worker. The worker remained running after the desktop closed. The binding advertises base session state and lifecycle events. |
+| VICE | The tested Linux bundle contains `x64sc` and the binding for its loopback binary monitor. The adapter supports launching a worker or reattaching to a verified local instance. | The installed binding exercised bounded raw memory reads and CPU register reads, with reattach and independent worker isolation. |
+| ViceSharp | The tested bundle contains the gRPC client binding. Its attach preset selects an existing instance on an externally configured ViceSharp host. | The installed binding exercised memory reads, CPU register reads, and C64 clock observations without a phase value. It reattached to the same instance and reported gRPC loss when the host stopped. |
 
-Adapter capabilities are discovered from the selected host after bundle resolution. Project paths, local endpoints, and capability authorization remain subject to the host policy.
+The IDE discovers adapter capabilities from the selected host after bundle resolution. Project paths, local endpoints, and capability authorization remain subject to the host policy. [Installed adapter operations and close policies](emulator-adapter-contract.md#compatibility-and-backend-mapping)
 
 Sources: [UAE Developer](https://github.com/sharpninja/uae-developer), [VICE invocation manual](https://vice-emu.sourceforge.io/vice_2.html), [VICE binary monitor manual](https://vice-emu.sourceforge.io/manual/vice.pdf), and [ViceSharp host protocol](https://github.com/sharpninja/vice-sharp/blob/main/src/ViceSharp.Protocol/Protos/emulator_host.proto).

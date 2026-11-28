@@ -4,6 +4,7 @@
     <OutputType>Exe</OutputType>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="../../profiles/*.json" LogicalName="RetroIde.TestProfiles.%(Filename)%(Extension)" />
     <Compile Include="../Support/WorkbenchRemoteControl.cs" Link="WorkbenchRemoteControl.cs" />
     <Compile Include="../Support/AdapterFixtureSnapshot.cs" Link="AdapterFixtureSnapshot.cs" />
     <Compile Include="../Support/GitWorktreeFixture.cs" Link="GitWorktreeFixture.cs" />
@@ -13,6 +14,7 @@
     <PackageReference Include="Avalonia.Headless.XUnit" />
     <PackageReference Include="SharpNinja.Avalonia.RemoteControl.Runtime" />
     <PackageReference Include="ModelContextProtocol" />
+    <PackageReference Include="JsonSchema.Net" />
     <ProjectReference Include="../../src/RetroIde.Workbench/RetroIde.Workbench.csproj" />
     <ProjectReference Include="../RetroIde.AdapterFixture/RetroIde.AdapterFixture.csproj" />
     <ProjectReference Include="../RetroIde.LspFixture/RetroIde.LspFixture.csproj" />
