@@ -38,7 +38,11 @@ public sealed partial class BuildLaunchWorkflowTests
             var fromStdio = await http.CallAsync("emulator_list_launch_presets", query, stdio);
             Assert.True(string.Equals(fromHttp.GetProperty("code").GetString(), "ok", StringComparison.Ordinal), fromHttp.GetRawText());
             Assert.True(string.Equals(fromStdio.GetProperty("code").GetString(), "ok", StringComparison.Ordinal), fromStdio.GetRawText());
-            var choices = fromHttp.GetProperty("data").GetProperty("presets");
+            var coldCatalog = fromHttp.GetProperty("data");
+            Assert.Equal(JsonValueKind.Null, coldCatalog.GetProperty("activePreset").ValueKind);
+            Assert.Equal(JsonValueKind.Null, coldCatalog.GetProperty("activeRevision").ValueKind);
+            Assert.True(JsonElement.DeepEquals(coldCatalog, fromStdio.GetProperty("data")));
+            var choices = coldCatalog.GetProperty("presets");
             Assert.Equal(new[] { "fourth", "uae", "vice", "vice-sharp" }, choices.EnumerateArray().Select(item => item.GetProperty("id").GetString()),
                 StringComparer.Ordinal);
             Assert.Equal(choices.GetRawText(), fromStdio.GetProperty("data").GetProperty("presets").GetRawText(), StringComparer.Ordinal);

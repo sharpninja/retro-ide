@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using RetroIde.Application.Emulators;
 
 namespace RetroIde.Application.Workspaces;
@@ -12,7 +13,9 @@ internal static class ProjectLaunchCatalog
     private const string LaunchFileName = "launch.json";
 
     internal sealed record Choice(string Id, string Label, string MachineId, string AdapterId, string BucketId, string BundleId);
-    internal sealed record Snapshot(Choice[] Presets, Choice? ActivePreset, string? ActiveRevision);
+    internal sealed record Snapshot(Choice[] Presets,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] Choice? ActivePreset,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.Never)] string? ActiveRevision);
     internal sealed record Active(ProjectLaunchPreset Preset, string Revision);
 
     internal static Active? CaptureActive(string project)
