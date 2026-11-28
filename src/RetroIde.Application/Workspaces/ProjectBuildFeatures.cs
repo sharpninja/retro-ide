@@ -8,6 +8,12 @@ internal sealed class ProjectBuildFeatures
 
     internal sealed record ProjectInput(Guid RootId);
 
+    internal interface IRegistration
+    {
+        void SetBuildBusy(bool busy);
+        void PublishBuild(WorkspaceExplorer.Root project, ProjectBuild.Result result);
+    }
+
     internal Feature<ProjectInput> Build { get; } = new(BuildId, "project_build",
         "Build the registered project using its local build configuration.", PrepareAsync,
         typeof(ProjectBuild.Result), mutation: true, background: true);
@@ -26,19 +32,26 @@ internal sealed class ProjectBuildFeatures
             Commit = current => FindProject(current, input.RootId) == project
                 ? new FeatureOutcome("ok", "Project build authorized.")
                 {
-                    ExecuteAuthorizedAsync = cancellationToken => BuildAsync(project, definition, cancellationToken),
+                    ExecuteAuthorizedAsync = cancellationToken => BuildAsync(project, definition, current as IRegistration, cancellationToken),
                 }
                 : MissingProject(),
         };
     }
 
-    private static async Task<FeatureOutcome> BuildAsync(WorkspaceExplorer.Root project, ProjectBuild definition, CancellationToken token)
+    private static async Task<FeatureOutcome> BuildAsync(WorkspaceExplorer.Root project, ProjectBuild definition,
+        IRegistration? projection, CancellationToken token)
     {
-        var result = await definition.ExecuteAsync(project, token).ConfigureAwait(false);
-        return result.ExitCode == 0
-            ? FeatureOutcome.Success("Project build succeeded.", result)
-            : new FeatureOutcome("project_build_failed", "The configured build exited with an error.",
-                JsonSerializer.SerializeToElement(result, WireJson.Options));
+        projection?.SetBuildBusy(true);
+        try
+        {
+            var result = await definition.ExecuteAsync(project, token).ConfigureAwait(true);
+            projection?.PublishBuild(project, result);
+            return result.ExitCode == 0
+                ? FeatureOutcome.Success("Project build succeeded.", result)
+                : new FeatureOutcome("project_build_failed", "The configured build exited with an error.",
+                    JsonSerializer.SerializeToElement(result, WireJson.Options));
+        }
+        finally { projection?.SetBuildBusy(false); }
     }
 
     private static WorkspaceExplorer.Root? FindProject(IWorkbenchRegistration view, Guid id) =>

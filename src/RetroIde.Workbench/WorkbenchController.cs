@@ -80,6 +80,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         view.CommandRequested += OnCommandRequested;
         view.SetFocusRoute(_registry.FocusTool.Id, CanFocus);
         view.SetLanguageRoute(_registry.Localization.SetLanguage.Id);
+        view.SetBuildProject(EligibleBuildProject());
         view.Update(_layout.ActiveToolId, _layout.Revision);
     }
 
@@ -121,6 +122,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         RemoveView(view);
         view.SetFocusRoute(null, null);
         view.SetLanguageRoute(null);
+        view.SetBuildProject(null);
     }
 
     internal void RegisterExplorer(ExplorerViewModel view, WorkbenchViewModel workbench, DocumentController documents)
@@ -273,6 +275,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         _explorerWatch?.UpdateRoots(state.Roots);
         LanguageServers.ReconcileRoots();
         RefreshLanguagePanes();
+        RefreshBuildProject();
         RefreshSourceControl();
     }
 
@@ -313,6 +316,7 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
         foreach (var registration in _views.Values.ToArray())
             registration.View.Update(_layout.ActiveToolId, _layout.Revision);
         _explorerView?.SetRootEligibility(CanChangeExplorer());
+        RefreshBuildProject();
         RefreshSourceControl();
     }
 
@@ -327,6 +331,8 @@ public sealed partial class WorkbenchController : SimpleControllerBase, IWorkben
             {
                 FocusToolInput focus when string.Equals(request.CommandId, _registry.FocusTool.Id, StringComparison.Ordinal) =>
                     DispatchToViewAsync(registration.View, registration, _registry.FocusTool, focus, request),
+                ProjectBuildFeatures.ProjectInput build when string.Equals(request.CommandId, _registry.Projects.Build.Id, StringComparison.Ordinal) =>
+                    DispatchToViewAsync(registration.View, registration, _registry.Projects.Build, build, request),
                 LocalizationFeatures.SetLanguageInput language when string.Equals(request.CommandId, _registry.Localization.SetLanguage.Id, StringComparison.Ordinal) =>
                     // A local language choice targets the workbench and survives popup or Dock focus churn.
                     DispatchToViewAsync(registration.View, registration, _registry.Localization.SetLanguage, language, request,

@@ -114,6 +114,7 @@ public sealed partial class WorkbenchController
             LanguageServerFeatures.DecideServerEditInput edit when view == _languageServersView =>
                 Route(language.ApplyServerEdit, edit, useLiveWorkbench: true) || Route(language.DeclineServerEdit, edit, useLiveWorkbench: true),
             LanguageServerFeatures.OpenLocationInput open when view == _problemsView => Route(language.OpenLocation, open),
+            ExplorerFeatures.OpenEntryInput source when view == _problemsView => Route(_registry.Explorer.OpenEntry, source),
             _ => false,
         };
 

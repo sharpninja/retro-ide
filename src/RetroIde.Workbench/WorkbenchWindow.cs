@@ -70,7 +70,11 @@ public sealed partial class WorkbenchWindow : Window
         localization.Observe(viewMenu, () => viewMenu.Header = localization.Text(WorkbenchText.ViewMenu));
         var menu = new Menu
         {
-            ItemsSource = new[] { ExplorerPane.CreateFileMenu(session.ExplorerView), viewMenu, SourceControlPane.CreateMenu(session.SourceControl) },
+            ItemsSource = new[]
+            {
+                ExplorerPane.CreateFileMenu(session.ExplorerView), viewMenu, CreateProjectMenu(session),
+                SourceControlPane.CreateMenu(session.SourceControl),
+            },
         };
 
         FocusButtonLabel = new TextBlock { Text = CommandPresentation.Label };
@@ -166,6 +170,7 @@ public sealed partial class WorkbenchWindow : Window
             RegisterShortcut(surface, session.EmulatorsView.OpenPaneCommand, KeyGesture.Parse(WorkbenchCommands.OpenEmulators.EffectiveGesture));
             RegisterShortcut(surface, session.LanguageServersView.OpenPaneCommand, KeyGesture.Parse(WorkbenchCommands.OpenLanguageServers.EffectiveGesture));
             RegisterShortcut(surface, session.ProblemsView.OpenPaneCommand, KeyGesture.Parse(WorkbenchCommands.OpenProblems.EffectiveGesture));
+            RegisterShortcut(surface, session.View.BuildProjectCommand, KeyGesture.Parse(WorkbenchCommands.BuildProject.EffectiveGesture));
         }
     }
 
@@ -182,6 +187,19 @@ public sealed partial class WorkbenchWindow : Window
         void Apply(object? sender, EventArgs args) => window.FlowDirection = localization.State.RightToLeft
             ? FlowDirection.RightToLeft
             : FlowDirection.LeftToRight;
+    }
+
+    private static MenuItem CreateProjectMenu(WorkbenchSession session)
+    {
+        var menu = new MenuItem
+        {
+            ItemsSource = new[]
+            {
+                CommandPresentation.CreateMenuItem(WorkbenchCommands.BuildProject, session.View.BuildProjectCommand, session.Localization),
+            },
+        };
+        session.Localization.Observe(menu, () => menu.Header = session.Localization.Text(WorkbenchText.ProjectMenu));
+        return menu;
     }
 
     private static MenuItem CreateLanguageMenu(WorkbenchSession session)
@@ -464,12 +482,14 @@ public sealed partial class WorkbenchWindow : Window
             finally { refreshing = false; }
         });
 
+        var buildButton = CommandPresentation.CreateButton(WorkbenchCommands.BuildProject, session.View.BuildProjectCommand, session.Localization);
+        var buildArea = session.Interaction.Wrap(WorkbenchCommands.BuildProject.Id, buildButton);
         var commandBar = new StackPanel
         {
             Orientation = Orientation.Horizontal,
             Spacing = 8,
             Margin = new Thickness(10, 6),
-            Children = { picker, focusButton, LanguagePanes.CreateServerEditIndicator(session.LanguageServersView) },
+            Children = { picker, focusButton, buildArea, LanguagePanes.CreateServerEditIndicator(session.LanguageServersView) },
         };
 
         var status = new TextBlock { Margin = new Thickness(12, 4), TextTrimming = TextTrimming.CharacterEllipsis };

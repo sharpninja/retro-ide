@@ -1,7 +1,11 @@
 using System.Text.Json;
+using Avalonia.Automation;
+using Avalonia.Controls;
 using Avalonia.Headless.XUnit;
+using Avalonia.VisualTree;
 using ModelContextProtocol.Client;
 using RetroIde.Mcp;
+using RetroIde.Testing;
 using RetroIde.Workbench;
 using Xunit;
 using Connection = RetroIde.IntegrationTests.GitWorkspaceStateTests.WorkspaceConnection;
@@ -150,6 +154,74 @@ public sealed class BuildLaunchWorkflowTests
             Assert.False(File.Exists(Path.Combine(project.FullName, "finished")));
         }
         finally { project.Delete(recursive: true); }
+    }
+
+    /// <summary>TEST-RETRO-002#verify-ac-build-launch. RemoteControl exercises the Build Project desktop command and the Problems view.</summary>
+    [AvaloniaFact]
+    public async Task Build_toolbar_dispatches_a_registered_command_and_exposes_the_failure_in_problems()
+    {
+        using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
+        var token = deadline.Token;
+        var project = Directory.CreateTempSubdirectory("retro-ide-build-toolbar-");
+        try
+        {
+            await File.WriteAllTextAsync(Path.Combine(project.FullName, "main.asm"), "bad opcode", token);
+            await WriteBuildAsync(project, "[IO.File]::WriteAllText('build-started', 'ready'); "
+                + "for ($i = 0; $i -lt 160 -and !(Test-Path 'resume-build'); $i++) { Start-Sleep -Milliseconds 50 }; "
+                + "[Console]::Error.WriteLine('main.asm(1,1): error B101: Bad instruction'); exit 7", token);
+            await using var workbench = new WorkbenchSession(Guid.NewGuid());
+            await using var http = await Connection.ConnectAsync(workbench, token);
+            var window = new WorkbenchWindow(workbench);
+            window.Show();
+            try
+            {
+                await OpenProjectAsync(http, project);
+                var activeDocument = workbench.Layout.SelectedDocumentId;
+                var requested = new TaskCompletionSource<ViewCommandRequested>(TaskCreationOptions.RunContinuationsAsynchronously);
+                workbench.View.CommandRequested += (_, request) =>
+                {
+                    if (string.Equals(request.CommandId, "project.build", StringComparison.Ordinal))
+                        requested.TrySetResult(request);
+                };
+
+                var invocation = WorkbenchRemoteControl.ClickAsync(window, "project.build.toolbar");
+                var command = await requested.Task.WaitAsync(token);
+                while (!File.Exists(Path.Combine(project.FullName, "build-started")))
+                    await Task.Delay(25, token);
+                var overlay = ReadBuildWaitSurface(window, workbench);
+
+                await File.WriteAllTextAsync(Path.Combine(project.FullName, "resume-build"), "continue", token);
+                await invocation.WaitAsync(token);
+                await Assert.IsAssignableFrom<Task>(command.Completion).WaitAsync(token);
+                Assert.False(overlay.IsVisible);
+                Assert.NotEqual("Wait", overlay.Cursor?.ToString(), StringComparer.Ordinal);
+                Assert.Equal("project_build_failed", command.Result?.Code, StringComparer.Ordinal);
+                Assert.Equal(command.RequestId, workbench.View.LastResult?.OperationId);
+                Assert.Equal(activeDocument, workbench.Layout.SelectedDocumentId);
+                var problem = Assert.Single(workbench.ProblemsView.Items);
+                Assert.Contains("Bad instruction", problem.Title, StringComparison.Ordinal);
+                Assert.Contains("main.asm", problem.Detail, StringComparison.Ordinal);
+                Assert.Contains("B101", problem.Detail, StringComparison.Ordinal);
+                workbench.ProblemsView.SelectedProblem = problem;
+                await workbench.ProblemsView.OpenProblemCommand.ExecuteAsync(null);
+                Assert.Equal("main.asm", workbench.Layout.CurrentSource?.RelativePath, StringComparer.Ordinal);
+            }
+            finally { window.Close(); }
+        }
+        finally { project.Delete(recursive: true); }
+    }
+
+    private static Border ReadBuildWaitSurface(WorkbenchWindow window, WorkbenchSession workbench)
+    {
+        var control = Assert.Single(window.GetVisualDescendants().OfType<Button>(), button =>
+            string.Equals(AutomationProperties.GetAutomationId(button), "project.build.toolbar", StringComparison.Ordinal));
+        var area = Assert.IsType<Grid>(control.GetVisualParent());
+        var overlay = Assert.Single(area.Children.OfType<Border>());
+        Assert.True(overlay.IsVisible);
+        Assert.Equal("Wait", overlay.Cursor?.ToString(), StringComparer.Ordinal);
+        Assert.False(control.IsEffectivelyEnabled);
+        Assert.True(workbench.View.FocusCommand.CanExecute(null));
+        return overlay;
     }
 
     private static async Task<JsonElement> WaitForOperationAsync(Connection connection, Dictionary<string, object?> handle, CancellationToken token)

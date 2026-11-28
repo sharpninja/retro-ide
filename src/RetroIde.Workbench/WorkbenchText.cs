@@ -9,6 +9,7 @@ internal static class WorkbenchText
     internal const string BrandingRepositoryUnavailable = "branding.repository-unavailable";
     internal const string FileMenu = "menu.file";
     internal const string ViewMenu = "menu.view";
+    internal const string ProjectMenu = "menu.project";
     internal const string LanguageMenu = "menu.language";
     internal const string LanguageNewSymbol = "document.language.new-symbol";
     internal const string LanguageTools = "document.language.tools";
@@ -27,6 +28,7 @@ internal static class WorkbenchText
     internal const string LanguageNoOutput = "language.no-output";
     internal const string LanguageServerOutput = "language.server-output";
     internal const string LanguageProblemSource = "language.problem-source";
+    internal const string BuildProblemSource = "build.problem-source";
     internal const string LanguageProblemLimit = "language.problem-limit";
     internal const string LanguageServerEditReviews = "language.server-edits.reviews";
     internal const string LanguageServerEditPreview = "language.server-edits.preview";
@@ -185,10 +187,10 @@ internal static class WorkbenchText
     };
 
     internal static IReadOnlyList<string> Required { get; } =
-        [FileMenu, ViewMenu, LanguageMenu,
+        [FileMenu, ViewMenu, ProjectMenu, LanguageMenu,
             LanguageProfiles, LanguageRoot, LanguageProfileId, LanguageExecutable, LanguageAssociations, LanguageArguments,
             LanguageInitialization, LanguageSettings, LanguageAdvanced, LanguageConfiguration, LanguageInvalidFields,
-            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, LanguageProblemLimit,
+            LanguageNoOutput, LanguageServerOutput, LanguageProblemSource, BuildProblemSource, LanguageProblemLimit,
             LanguageServerEditReviews, LanguageServerEditPreview, LanguageServerEditIndicator,
             LanguageState("starting"), LanguageState("running"), LanguageState("stopped"), LanguageState("faulted"), LanguageState(""),
             LanguageSeverity(1), LanguageSeverity(2), LanguageSeverity(3), LanguageSeverity(4), LanguageSeverity(null), LanguageNewSymbol, LanguageTools, LanguageNoResults, SearchQuery, SearchReplacement, SearchMatchCase, FocusSelector, NoEmulator,
