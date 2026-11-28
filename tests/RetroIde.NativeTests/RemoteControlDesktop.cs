@@ -73,6 +73,7 @@ internal static class RemoteControlDesktop
                 "connected" => "Connected",
                 "feed" => "Event feed unavailable",
                 "faulted" => "Worker faulted",
+                "faulted-details" => "Worker faulted · worker process exited with code ",
                 "disconnected" => "Disconnected",
                 _ => throw new InvalidOperationException("Unknown session observation in the native fixture."),
             };

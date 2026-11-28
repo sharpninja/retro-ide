@@ -9,4 +9,8 @@ public sealed record SessionState(
     ulong StateRevision,
     SessionClosePolicy ClosePolicy,
     CapabilitySnapshot Capabilities,
-    EventCursor Cursor);
+    EventCursor Cursor)
+{
+    /// <summary>Gets a non-secret diagnostic reported for a faulted worker when the provider has one.</summary>
+    public string? FaultDiagnostic { get; init; }
+}

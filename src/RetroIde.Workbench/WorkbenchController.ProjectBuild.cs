@@ -80,6 +80,8 @@ public sealed partial class WorkbenchController
         var description = $"{session.Label} · {session.MachineId} · {state.Identity.InstanceId:D} · {_localization.Text(status)}";
         if (state.Lifecycle == SessionLifecycle.Connected && session.ObservationErrorCode is null && state.Execution != ExecutionStatus.Unknown)
             description += $" · {_localization.Text(WorkbenchText.EmulationExecution(state.Execution))}";
+        else if (state.Lifecycle == SessionLifecycle.Faulted && !string.IsNullOrWhiteSpace(state.FaultDiagnostic))
+            description += $" · {state.FaultDiagnostic}";
         _layout.PresentEmulationSession(description);
     }
 

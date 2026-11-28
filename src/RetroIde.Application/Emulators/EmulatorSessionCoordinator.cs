@@ -59,7 +59,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 return await RejectAsync(new(AdapterErrorCodes.Incompatible,
                     "The binding returned a different emulator instance or package identity.")).ConfigureAwait(false);
             verifiedIdentity = identity;
-            var current = await ReadInitialStateAsync(pending, identity, plan.Connection.ClosePolicy, token).ConfigureAwait(false);
+            var current = await ReadInitialStateAsync(pending, identity, plan.Connection, token).ConfigureAwait(false);
             if (!current.Succeeded)
                 return await RejectAsync(current.Error).ConfigureAwait(false);
 
@@ -147,15 +147,18 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
         (target is not SessionTarget.Attach { ExpectedInstance: { } expected } || identity == expected);
 
     private static async Task<AdapterResult<SessionState>> ReadInitialStateAsync(IEmulatorSession session,
-        SessionIdentity identity, SessionClosePolicy closePolicy, CancellationToken token)
+        SessionIdentity identity, EmulatorConnection connection, CancellationToken token)
     {
         var current = await session.GetStateAsync(token).ConfigureAwait(false);
         if (!current.Succeeded)
             return current;
 
         var state = current.Value;
-        return state.Identity == identity && state.Cursor.Session == identity && state.Lifecycle == SessionLifecycle.Connected &&
-            state.ClosePolicy == closePolicy && !state.Capabilities.Items.IsDefault
+        var inspectRecordedFault = connection is EmulatorConnection.Attach && state.Lifecycle == SessionLifecycle.Faulted &&
+            state.Execution == ExecutionStatus.Stopped && state.Capabilities.Items.IsDefaultOrEmpty;
+        return state.Identity == identity && state.Cursor.Session == identity &&
+            (state.Lifecycle == SessionLifecycle.Connected || inspectRecordedFault) &&
+            state.ClosePolicy == connection.ClosePolicy && !state.Capabilities.Items.IsDefault
             ? current : AdapterResult<SessionState>.Failure(new(AdapterErrorCodes.Incompatible,
                 "The emulator session returned inconsistent state or close policy."));
     }

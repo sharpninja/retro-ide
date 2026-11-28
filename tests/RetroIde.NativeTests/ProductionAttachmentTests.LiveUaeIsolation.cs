@@ -116,10 +116,13 @@ internal static partial class ProductionAttachmentTests
         }, cancellationToken: token).ConfigureAwait(false);
         Require(Code(opened) == "ok",
             $"The restored desktop could not inspect the exact faulted UAE instance: {opened.StructuredContent}.");
-        await desktop.RunUiCommandAsync($"observe-session {before.Faulted.Identity.InstanceId:D} faulted", token).ConfigureAwait(false);
+        await desktop.RunUiCommandAsync($"observe-session {before.Faulted.Identity.InstanceId:D} faulted-details", token).ConfigureAwait(false);
         var after = await ReadUaeMatrixAsync(client, before.Root, token).ConfigureAwait(false);
+        var faulted = after.Single(item => item.Identity == before.Faulted.Identity);
+        Require(faulted.Capabilities.Items.IsEmpty && faulted.FaultDiagnostic?.StartsWith("worker process exited with code ",
+            StringComparison.Ordinal) == true, "The recovered UAE worker did not expose its read-only diagnostic.");
         Require(after.Length == 2 && SameUaeSnapshot(before.Healthy, after.Single(item => item.Identity == before.Healthy.Identity)) &&
-            SameUaeSnapshot(before.Faulted, after.Single(item => item.Identity == before.Faulted.Identity)),
+            SameUaeSnapshot(before.Faulted, faulted),
             "Reconnect changed an existing worker's disposition, revision or cursor.");
         Console.WriteLine($"Desktop {desktop.Process.Id} restored the layout and reconciled UAE workers {before.Healthy.Identity.InstanceId:D} (Running) and {before.Faulted.Identity.InstanceId:D} (Faulted).");
         await desktop.CloseAsync(input: null, token).ConfigureAwait(false);
