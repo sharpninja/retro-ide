@@ -76,7 +76,7 @@ public sealed class ViewModelContextContractTests
             "language_hover", "language_implementation", "language_list_problems", "language_list_server_edits", "language_list_servers", "language_open_location",
             "language_preview_code_action", "language_preview_completion", "language_references", "language_remove_server", "language_rename",
             "language_restart_server", "language_signature_help", "language_stop_server", "language_type_definition",
-            "project_build", "project_start_debugging", "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
+            "project_build", "project_reattach_emulator", "project_start_debugging", "workbench_focus_tool", "workbench_get_context", "workbench_get_display_language",
             "workbench_operation_cancel", "workbench_operation_result", "workbench_operation_status",
             "workbench_set_display_language",
             "workspace_list_children", "workspace_list_roots", "workspace_open_file", "workspace_open_root",
@@ -93,6 +93,7 @@ public sealed class ViewModelContextContractTests
     /// <summary>TEST-RETRO-002#verify-ac-profile-contract. Project commands take an open root and the live workbench context.</summary>
     [Theory]
     [InlineData("project_build")]
+    [InlineData("project_reattach_emulator")]
     [InlineData("project_start_debugging")]
     public void Project_commands_capture_configuration_instead_of_receiving_process_arguments(string toolName)
     {
