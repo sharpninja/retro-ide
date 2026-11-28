@@ -21,7 +21,7 @@ internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IDispo
         var context = new BindingLoadContext(Path.Combine(bundle.Directory, "files"), path);
         try
         {
-            var assembly = context.LoadFromAssemblyPath(path);
+            var assembly = context.LoadManagedAssembly(path);
             var factoryType = assembly.ExportedTypes.SingleOrDefault(type => type.IsClass && !type.IsAbstract &&
                 typeof(IEmulatorAdapterFactory).IsAssignableFrom(type) && type.GetConstructor(Type.EmptyTypes) is not null);
             if (factoryType is null || Activator.CreateInstance(factoryType) is not IEmulatorAdapterFactory factory)
@@ -54,11 +54,19 @@ internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IDispo
         private static readonly Assembly Contract = typeof(IEmulatorAdapterFactory).Assembly;
         private readonly AssemblyDependencyResolver _dependencies = new(bindingPath);
 
+        // Bundle removal can follow session close immediately. Windows keeps path-loaded
+        // assemblies mapped until the collectible context has been garbage collected.
+        internal Assembly LoadManagedAssembly(string path)
+        {
+            using var stream = File.OpenRead(PackagedPath(path));
+            return LoadFromStream(stream);
+        }
+
         protected override Assembly? Load(AssemblyName name)
         {
             if (AssemblyName.ReferenceMatchesDefinition(name, Contract.GetName()))
                 return Contract;
-            return _dependencies.ResolveAssemblyToPath(name) is { } path ? LoadFromAssemblyPath(PackagedPath(path)) : null;
+            return _dependencies.ResolveAssemblyToPath(name) is { } path ? LoadManagedAssembly(path) : null;
         }
 
         protected override nint LoadUnmanagedDll(string unmanagedDllName) =>
