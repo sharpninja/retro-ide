@@ -41,9 +41,9 @@ internal sealed class InstalledEmulatorAdapter : IEmulatorAdapterFactory, IEmula
     public ValueTask<AdapterResult<IEmulatorSession>> OpenAsync(SessionRequest request, CancellationToken cancellationToken) =>
         _factory.OpenAsync(request, cancellationToken);
 
-    public ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, CancellationToken cancellationToken) =>
+    public ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, string? authority, CancellationToken cancellationToken) =>
         _factory is IEmulatorLaunchRecovery recovery
-            ? recovery.IsLaunchStoppedAsync(request, identity, cancellationToken)
+            ? recovery.IsLaunchStoppedAsync(request, identity, authority, cancellationToken)
             : ValueTask.FromResult(false);
 
     public void Dispose()

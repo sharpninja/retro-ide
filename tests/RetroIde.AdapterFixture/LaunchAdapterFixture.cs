@@ -44,9 +44,9 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory, IEmulatorLau
     }
 
     /// <inheritdoc />
-    public async ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, CancellationToken cancellationToken)
+    public async ValueTask<bool> IsLaunchStoppedAsync(SessionRequest request, SessionIdentity identity, string? authority, CancellationToken cancellationToken)
     {
-        if (FindProject(request) is not { } directory)
+        if (FindProject(request) is not { } directory || !string.Equals(directory, authority, StringComparison.Ordinal))
             return false;
         var state = Path.Combine(directory, "confirmed-worker-stop");
         return File.Exists(state) && string.Equals(
@@ -64,6 +64,8 @@ public sealed class LaunchAdapterFixture : IEmulatorAdapterFactory, IEmulatorLau
         private SessionState _state = state;
 
         public SessionIdentity Identity => _state.Identity;
+
+        public string? LaunchRecoveryAuthority => directory;
 
         public async ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken)
         {

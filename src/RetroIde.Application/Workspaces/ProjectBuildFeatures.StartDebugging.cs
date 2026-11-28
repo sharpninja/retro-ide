@@ -136,34 +136,51 @@ internal sealed partial class ProjectBuildFeatures
     private static async Task<FeatureOutcome> OpenDebugSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
         Guid operationId, ProjectBuild.Result? built, CancellationToken token)
     {
+        var launch = captured.Target.Preset.Plan.Connection is EmulatorConnection.Launch;
+        if (launch && !await captured.Workspace.ReserveLaunchAsync(captured.Project, captured.Binding,
+            captured.Target.Preset.Id, operationId, token).ConfigureAwait(true))
+            return LaunchFailure(AdapterErrorCodes.Unavailable, "The launch recovery journal could not reserve this operation.", built);
+
         Task<AdapterResult<PinnedEmulatorSession>>? opening = null;
-        OperationResult admitted;
-        using (await captured.Workspace.LockProjectAsync(captured.Project, token).ConfigureAwait(true))
+        try
         {
-            admitted = actor.Authorize(operationId, mutation: true, () =>
+            OperationResult admitted;
+            using (await captured.Workspace.LockProjectAsync(captured.Project, token).ConfigureAwait(true))
             {
-                if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
-                    return rejection;
-                opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Target.Preset.Plan, token,
-                    operationId, actor.Actor);
-                return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
-            });
+                admitted = actor.Authorize(operationId, mutation: true, () =>
+                {
+                    if (CheckLaunch(captured, projection, operationId, token) is { } rejection)
+                        return rejection;
+                    opening = captured.Workspace.OpenCapturedAsync(captured.Project, captured.Binding, captured.Target.Preset.Plan, token,
+                        operationId, actor.Actor);
+                    return new OperationResult(operationId, "ok", "Opening the captured emulator binding.");
+                });
+            }
+            if (opening is null)
+                return LaunchFailure(admitted.Code, admitted.Summary, built);
+
+            var result = await opening.ConfigureAwait(true);
+            if (!result.Succeeded)
+            {
+                if (launch && result.Error.OutstandingLaunch is null && result.Error.Code != AdapterErrorCodes.UnknownOutcome)
+                    await captured.Workspace.ClearLaunchReservationAsync(captured.Project, operationId).ConfigureAwait(true);
+                return await ReportOpenFailureAsync(captured, actor, operationId, built, result.Error).ConfigureAwait(true);
+            }
+
+            return await PublishSessionAsync(captured, projection, actor, operationId, built, result.Value, token).ConfigureAwait(true);
         }
-        if (opening is null)
-            return LaunchFailure(admitted.Code, admitted.Summary, built);
-
-        var result = await opening.ConfigureAwait(true);
-        if (!result.Succeeded)
-            return await ReportOpenFailureAsync(captured, actor, operationId, built, result.Error).ConfigureAwait(true);
-
-        return await PublishSessionAsync(captured, projection, actor, operationId, built, result.Value, token).ConfigureAwait(true);
+        finally
+        {
+            if (launch && opening is null)
+                await captured.Workspace.ClearLaunchReservationAsync(captured.Project, operationId).ConfigureAwait(true);
+        }
     }
 
     private static async Task<FeatureOutcome> ReportOpenFailureAsync(CapturedLaunch captured, ActorGrant actor, Guid operationId,
         ProjectBuild.Result? built, AdapterError error)
     {
         if (error.OutstandingLaunch is { } outstanding)
-            await RecordUnconfirmedLaunchAsync(captured, operationId, outstanding).ConfigureAwait(true);
+            await RecordUnconfirmedLaunchAsync(captured, operationId, outstanding, error.LaunchRecoveryAuthority).ConfigureAwait(true);
 
         var authorized = actor.Authorize(operationId, mutation: true, () => new(operationId, error.Code, error.Message));
         if (authorized.Code is "unauthorized" or "forbidden")
@@ -171,8 +188,8 @@ internal sealed partial class ProjectBuildFeatures
         return LaunchFailure(error.Code, error.Message, built, error.OutstandingLaunch);
     }
 
-    private static Task RecordUnconfirmedLaunchAsync(CapturedLaunch captured, Guid operationId, SessionIdentity identity) =>
-        captured.Workspace.RecordUnconfirmedLaunchAsync(captured.Project, captured.Binding, captured.Target.Preset.Id, operationId, identity);
+    private static Task RecordUnconfirmedLaunchAsync(CapturedLaunch captured, Guid operationId, SessionIdentity identity, string? authority) =>
+        captured.Workspace.RecordUnconfirmedLaunchAsync(captured.Project, captured.Binding, captured.Target.Preset.Id, operationId, identity, authority);
 
     private static async Task<FeatureOutcome> PublishSessionAsync(CapturedLaunch captured, IRegistration projection, ActorGrant actor,
         Guid operationId, ProjectBuild.Result? built, PinnedEmulatorSession session, CancellationToken token)
@@ -212,13 +229,17 @@ internal sealed partial class ProjectBuildFeatures
                     {
                         launchStopped = await session.AbortLaunchAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
                         if (!launchStopped)
-                            await RecordUnconfirmedLaunchAsync(captured, operationId, session.InitialState.Identity).ConfigureAwait(true);
+                            await RecordUnconfirmedLaunchAsync(captured, operationId, session.InitialState.Identity,
+                                session.Connection.LaunchRecoveryAuthority).ConfigureAwait(true);
                     }
                     else
                         await session.CloseAndReleaseAsync(operationId, actor.Actor, deadline.Token).ConfigureAwait(true);
                 }
             }
         }
+
+        if (captured.Target.Preset.Plan.Connection is EmulatorConnection.Launch && (adopted || launchStopped))
+            await captured.Workspace.ClearLaunchReservationAsync(captured.Project, operationId).ConfigureAwait(true);
 
         if (adopted)
             return FeatureOutcome.Success(finished.Summary, new DebugResult(built, session.InitialState));

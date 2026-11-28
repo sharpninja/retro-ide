@@ -31,26 +31,17 @@ internal static partial class ProductionAttachmentTests
         var overStdio = await ReadUnconfirmedLaunchesAsync(stdio, input, token).ConfigureAwait(false);
         Require(JsonElement.DeepEquals(overHttp, overStdio), "The reopened native desktop and both transports disagreed on the recovery receipt.");
         var receipt = overHttp.EnumerateArray().Single().Deserialize<UnconfirmedLaunchStore.Receipt>(WireJson.Options)!;
-        Require(receipt.OperationId != Guid.Empty && receipt.Session.InstanceId == worker &&
-            string.Equals(receipt.Session.AdapterId, "uae-developer", StringComparison.Ordinal),
+        Require(receipt.OperationId != Guid.Empty && receipt.Session is { } identity && identity.InstanceId == worker &&
+            string.Equals(identity.AdapterId, "uae-developer", StringComparison.Ordinal),
             "The recovery receipt did not identify the retired operation's actual UAE instance.");
         if (verifyBlockedRetry)
-        {
-            foreach (var transport in new[] { client, stdio })
-            {
-                var blocked = await StartForRootAsync(transport, projectId, token).ConfigureAwait(false);
-                Require(Code(blocked) == "unknown_outcome" &&
-                    blocked.StructuredContent!.Value.GetProperty("data").GetProperty("outstandingLaunch").GetProperty("instanceId").GetGuid() == worker,
-                    $"A retry did not identify the unreconciled UAE worker: {blocked.StructuredContent}.");
-            }
-            Console.WriteLine($"HTTP and stdio blocked a second launch while UAE {worker:D} was running.");
-        }
+            await VerifySafeUaeRetryAsync(client, stdio, projectId, worker, token).ConfigureAwait(false);
         input["rootId"] = Guid.NewGuid();
         var denied = await stdio.CallToolAsync(UnconfirmedLaunchTool, input, cancellationToken: token).ConfigureAwait(false);
         Require(Code(denied) == "project_not_open", "A different root could read the retired launch.");
         await desktop.CloseAsync(input: null, token).ConfigureAwait(false);
         await desktop.WaitForExitAsync(token).ConfigureAwait(false);
-        Console.WriteLine($"Native UAE recovered launch {receipt.OperationId:D} for surviving instance {receipt.Session.InstanceId:D} over HTTP and stdio.");
+        Console.WriteLine($"Native UAE recovered launch {receipt.OperationId:D} for surviving instance {worker:D} over HTTP and stdio.");
     }
 
     private static async Task<JsonElement> ReadUnconfirmedLaunchesAsync(McpClient client, Dictionary<string, object?> input, CancellationToken token)

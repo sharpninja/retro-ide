@@ -14,9 +14,10 @@ public sealed partial class BuildLaunchWorkflowTests
 
     /// <summary>TEST-RETRO-002#verify-ac-session-controls; TEST-RETRO-015#ac-test-mcp-scope.</summary>
     [AvaloniaTheory]
-    [InlineData(false)]
-    [InlineData(true)]
-    public async Task An_authorized_project_can_read_the_unconfirmed_worker_after_origin_retirement(bool failPrimaryWrite)
+    [InlineData(0)]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task An_authorized_project_can_read_the_unconfirmed_worker_after_origin_retirement(int storageFailures)
     {
         using var deadline = new CancellationTokenSource(TimeSpan.FromSeconds(30));
         var token = deadline.Token;
@@ -31,14 +32,14 @@ public sealed partial class BuildLaunchWorkflowTests
                 await File.WriteAllTextAsync(Path.Combine(project.FullName, ".retroide", "build.json"),
                     """{"version":1,"executable":"bash","arguments":["-c","printf built > build-complete"]}""", token).ConfigureAwait(true);
             await File.WriteAllTextAsync(Path.Combine(project.FullName, "hold-initial-state"), "hold", token).ConfigureAwait(true);
-            var (operation, instance) = await RetireOpeningProjectAsync(scratch, project, data, pin, failPrimaryWrite, token).ConfigureAwait(true);
-            await VerifyReopenedRecoveryAsync(scratch, project, data, operation, instance, token).ConfigureAwait(true);
+            var (operation, instance) = await RetireOpeningProjectAsync(scratch, project, data, pin, storageFailures, token).ConfigureAwait(true);
+            await VerifyReopenedRecoveryAsync(scratch, project, data, operation, instance, storageFailures, token).ConfigureAwait(true);
         }
         finally { scratch.Delete(recursive: true); }
     }
 
     private static async Task<(Guid Operation, Guid Instance)> RetireOpeningProjectAsync(DirectoryInfo scratch,
-        DirectoryInfo project, DirectoryInfo data, Pin pin, bool failPrimaryWrite, CancellationToken token)
+        DirectoryInfo project, DirectoryInfo data, Pin pin, int storageFailures, CancellationToken token)
     {
         var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "origin.json"));
         await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
@@ -57,15 +58,17 @@ public sealed partial class BuildLaunchWorkflowTests
             await Task.Delay(50, token).ConfigureAwait(true);
         }
         var instance = Guid.Parse(await File.ReadAllTextAsync(entered, token).ConfigureAwait(true));
-        if (failPrimaryWrite)
+        if (storageFailures > 0)
             await File.WriteAllTextAsync(Path.Combine(data.FullName, "emulators", "unconfirmed-launches"), "unavailable", token).ConfigureAwait(true);
+        if (storageFailures > 1)
+            await File.WriteAllTextAsync(Path.Combine(data.FullName, "emulators", "unconfirmed-launches-recovery"), "unavailable", token).ConfigureAwait(true);
         workbench.Controller.Unregister(workbench.View);
         AssertRejected(await origin.CallAsync(LaunchRecoveryTool, RootArgument(rootId)).ConfigureAwait(true), "view_closed");
         return (operation, instance);
     }
 
     private static async Task VerifyReopenedRecoveryAsync(DirectoryInfo scratch, DirectoryInfo project, DirectoryInfo data,
-        Guid operation, Guid instance, CancellationToken token)
+        Guid operation, Guid instance, int storageFailures, CancellationToken token)
     {
         var state = new WorkspaceExplorerStore(Path.Combine(scratch.FullName, "reopened.json"));
         await using var workbench = new WorkbenchSession(state, savedLayout: null, localization: null, logs: null, emulatorDataFolder: data.FullName);
@@ -79,11 +82,19 @@ public sealed partial class BuildLaunchWorkflowTests
             var reply = await owner.CallAsync(LaunchRecoveryTool, RootArgument(projectId)).ConfigureAwait(true);
             Assert.Equal("ok", reply.GetProperty("code").GetString(), StringComparer.Ordinal);
             result = reply.GetProperty("data");
-            if (result.GetArrayLength() != 0)
+            if (result.EnumerateArray().Any(entry => entry.TryGetProperty("session", out var session) && session.ValueKind == JsonValueKind.Object))
                 break;
             await Task.Delay(25, token).ConfigureAwait(true);
         }
         var recorded = Assert.Single(result.EnumerateArray());
+        if (storageFailures == 2)
+        {
+            var guard = Path.Combine(data.FullName, "emulators", "unconfirmed-launches-journal");
+            Assert.True(Directory.Exists(guard), "The retry guard existed only in the retiring process.");
+            using var persisted = JsonDocument.Parse(await File.ReadAllTextAsync(
+                Assert.Single(Directory.EnumerateFiles(guard, $"{operation:N}.json", SearchOption.AllDirectories)), token).ConfigureAwait(true));
+            Assert.Equal(instance, persisted.RootElement.GetProperty("session").GetProperty("instanceId").GetGuid());
+        }
         Assert.Equal(operation, recorded.GetProperty("operationId").GetGuid());
         Assert.Equal(instance, recorded.GetProperty("session").GetProperty("instanceId").GetGuid());
         var bridge = await owner.CallAsync(LaunchRecoveryTool, RootArgument(projectId), stdio).ConfigureAwait(true);

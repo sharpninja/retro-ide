@@ -9,6 +9,10 @@ public interface IEmulatorSession : IAsyncDisposable
     /// <summary>Gets the stable identity for the lifetime of this emulator instance.</summary>
     SessionIdentity Identity { get; }
 
+    /// <summary>Gets the binding's non-secret identifier for the authority that opened the worker.</summary>
+    /// <remarks>TEST-RETRO-002#verify-ac-session-controls.</remarks>
+    string? LaunchRecoveryAuthority => null;
+
     /// <summary>Reads authoritative state with a cursor from which later events can be consumed.</summary>
     ValueTask<AdapterResult<SessionState>> GetStateAsync(CancellationToken cancellationToken);
 

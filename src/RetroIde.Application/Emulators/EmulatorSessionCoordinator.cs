@@ -23,7 +23,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
     }
 
     internal static async Task<bool> ConfirmLaunchStoppedAsync(EmulatorBundleStore.BundleLease binding, EmulatorSessionPlan plan,
-        SessionIdentity identity, CancellationToken token)
+        SessionIdentity identity, string? authority, CancellationToken token)
     {
         using (binding)
         {
@@ -39,7 +39,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
             {
                 ProviderSettings = plan.ProviderSettings,
             };
-            return await adapter.IsLaunchStoppedAsync(request, identity, token).ConfigureAwait(false);
+            return await adapter.IsLaunchStoppedAsync(request, identity, authority, token).ConfigureAwait(false);
         }
     }
 
@@ -78,7 +78,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                     (target is not SessionTarget.Launch || !MatchesIdentity(outstanding, installed, target)))
                 {
                     logger.LogWarning("Launch {OperationId} returned a recovery identity outside its package.", operationId);
-                    return OpenResult.Failure(error with { OutstandingLaunch = null });
+                    return OpenResult.Failure(error with { OutstandingLaunch = null, LaunchRecoveryAuthority = null });
                 }
                 return OpenResult.Failure(error);
             }
@@ -144,6 +144,7 @@ internal sealed class EmulatorSessionCoordinator(Func<string, IEmulatorAdapterFa
                 "The emulator session could not be verified and its worker exit could not be confirmed.", operationId)
             {
                 OutstandingLaunch = verifiedIdentity,
+                LaunchRecoveryAuthority = verifiedIdentity is not null ? session.LaunchRecoveryAuthority : null,
             });
         }
     }

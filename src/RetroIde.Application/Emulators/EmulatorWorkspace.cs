@@ -245,16 +245,36 @@ internal sealed class EmulatorWorkspace
     internal Task<UnconfirmedLaunchStore.Receipt[]> ReadUnconfirmedLaunchesAsync(Project project, CancellationToken token) =>
         Task.Run(() => _unconfirmed.Read(project.Path, token), token);
 
-    internal Task RecordUnconfirmedLaunchAsync(Project project, Pin pin, string preset, Guid operation, SessionIdentity identity) =>
-        Task.Run(() => _unconfirmed.Write(project.Path, new(operation, identity, pin, preset, DateTimeOffset.UtcNow)));
+    internal async Task<bool> ReserveLaunchAsync(Project project, Pin pin, string preset, Guid operation, CancellationToken token)
+    {
+        try
+        {
+            await Task.Run(() => _unconfirmed.Reserve(project.Path, new(operation, pin, preset, DateTimeOffset.UtcNow)), token).ConfigureAwait(false);
+            return true;
+        }
+        catch (Exception error) when (!token.IsCancellationRequested && RuntimeFailures.CanRecover(error))
+        {
+            ReportFailure(error);
+            return false;
+        }
+    }
+
+    internal async Task ClearLaunchReservationAsync(Project project, Guid operation)
+    {
+        try { await Task.Run(() => _unconfirmed.ClearReservation(project.Path, operation)).ConfigureAwait(false); }
+        catch (Exception error) when (RuntimeFailures.CanRecover(error)) { ReportFailure(error); }
+    }
+
+    internal Task RecordUnconfirmedLaunchAsync(Project project, Pin pin, string preset, Guid operation, SessionIdentity identity, string? authority) =>
+        Task.Run(() => _unconfirmed.Write(project.Path, new(operation, pin, preset, DateTimeOffset.UtcNow, identity, authority)));
 
     internal async Task<UnconfirmedLaunchStore.Receipt?> ReconcileLaunchesAsync(Project project, ProjectLaunchPreset preset, CancellationToken token)
     {
         var receipts = await ReadUnconfirmedLaunchesAsync(project, token).ConfigureAwait(false);
         foreach (var receipt in receipts)
         {
-            if (!string.Equals(receipt.PresetId, preset.Id, StringComparison.Ordinal) ||
-                !await ConfirmLaunchStoppedAsync(preset.Plan, receipt, token).ConfigureAwait(false))
+            if (receipt.Session is not { } identity || !string.Equals(receipt.PresetId, preset.Id, StringComparison.Ordinal) ||
+                !await ConfirmLaunchStoppedAsync(preset.Plan, receipt, identity, token).ConfigureAwait(false))
                 return receipt;
 
             _unconfirmed.Remove(project.Path, receipt.OperationId);
@@ -262,13 +282,14 @@ internal sealed class EmulatorWorkspace
         return null;
     }
 
-    private async Task<bool> ConfirmLaunchStoppedAsync(EmulatorSessionPlan plan, UnconfirmedLaunchStore.Receipt receipt, CancellationToken token)
+    private async Task<bool> ConfirmLaunchStoppedAsync(EmulatorSessionPlan plan, UnconfirmedLaunchStore.Receipt receipt,
+        SessionIdentity identity, CancellationToken token)
     {
         var binding = ResolveBinding(() => _store.Acquire(receipt.Pin, RuntimeInformation.RuntimeIdentifier, AdapterApi));
         if (!binding.Succeeded)
             return false;
 
-        try { return await EmulatorSessionCoordinator.ConfirmLaunchStoppedAsync(binding.Value, plan, receipt.Session, token).ConfigureAwait(false); }
+        try { return await EmulatorSessionCoordinator.ConfirmLaunchStoppedAsync(binding.Value, plan, identity, receipt.Authority, token).ConfigureAwait(false); }
         catch (Exception error) when (!token.IsCancellationRequested && RuntimeFailures.CanRecover(error))
         {
             ReportFailure(error);
