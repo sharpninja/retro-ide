@@ -1,0 +1,95 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="341eaeee-d1ef-420d-acba-a88846da6a2d" name="@LAB-OMARCHY 2026-11-26 23:48:11" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T23:48:11.3132405-06:00" queuing="2026-11-26T23:48:11.3132406-06:00" start="2026-11-26T23:48:09.3825950-06:00" finish="2026-11-26T23:48:11.8102886-06:00" />
+  <TestSettings name="default" id="dc3c8e00-9503-4dda-bf6d-eaa6b07136ea">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_23_48_11" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="f480cc72-647d-439a-ab0b-bed13d143ca1" testId="1e7a3379-db54-8554-a527-05426ebd4586" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;commit-working-copy&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000566" startTime="2026-11-26T23:48:10.7723660-06:00" endTime="2026-11-26T23:48:10.7724422-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f480cc72-647d-439a-ab0b-bed13d143ca1" />
+    <UnitTestResult executionId="6387d22a-d6c1-43f9-bb34-76c931ae6450" testId="5b841e5f-62ee-adfc-b79c-03ca14c69ce3" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;accept-stale-preimage&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000550" startTime="2026-11-26T23:48:10.7721021-06:00" endTime="2026-11-26T23:48:10.7721768-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6387d22a-d6c1-43f9-bb34-76c931ae6450" />
+    <UnitTestResult executionId="17579a44-9b9b-43f9-adf9-b25241d34797" testId="7a4ddc93-815e-e20f-5e5d-8782d381c306" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Live_workbench_publishes_only_the_reviewed_index" computerName="LAB-OMARCHY" duration="00:00:00.6874872" startTime="2026-11-26T23:48:10.9828111-06:00" endTime="2026-11-26T23:48:11.6930327-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="17579a44-9b9b-43f9-adf9-b25241d34797">
+      <Output>
+        <ErrorInfo>
+          <Message>The live workbench does not expose git_get_commit_state.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token) in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs:line 44
+   at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token) in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs:line 52
+   at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token) in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs:line 52
+   at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token) in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs:line 54
+   at RetroIde.IntegrationTests.Phase03GitCommitContractTests.Live_workbench_publishes_only_the_reviewed_index() in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs:line 22
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bdac6713-9243-4d26-9582-93e57b19e611" testId="5691f6c1-0191-a8b9-1231-265911604a1d" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: null)" computerName="LAB-OMARCHY" duration="00:00:00.0216538" startTime="2026-11-26T23:48:10.7310686-06:00" endTime="2026-11-26T23:48:10.7616678-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bdac6713-9243-4d26-9582-93e57b19e611" />
+    <UnitTestResult executionId="70036972-7d55-4042-849d-43a95258b56b" testId="09a26fe8-c5cb-76a2-30a9-1d03d168f1ff" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;write-working-copy&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0002676" startTime="2026-11-26T23:48:10.7713225-06:00" endTime="2026-11-26T23:48:10.7716097-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70036972-7d55-4042-849d-43a95258b56b" />
+    <UnitTestResult executionId="28a086c9-1645-49f0-8b74-ab62e8e304d6" testId="544ba6fd-0017-a239-2dbf-6eac84ffd5a5" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;wrong-parent&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0047519" startTime="2026-11-26T23:48:10.7661393-06:00" endTime="2026-11-26T23:48:10.7709836-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28a086c9-1645-49f0-8b74-ab62e8e304d6" />
+    <UnitTestResult executionId="2e84d0fe-add9-433a-a4b7-97ba2c095d72" testId="bee502f5-a95f-bd7f-dd18-6dd3ad7aff90" testName="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;ignore-rejected-hook&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000530" startTime="2026-11-26T23:48:10.7718380-06:00" endTime="2026-11-26T23:48:10.7719070-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e84d0fe-add9-433a-a4b7-97ba2c095d72" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Live_workbench_publishes_only_the_reviewed_index" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="7a4ddc93-815e-e20f-5e5d-8782d381c306">
+      <Execution id="17579a44-9b9b-43f9-adf9-b25241d34797" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Live_workbench_publishes_only_the_reviewed_index" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;write-working-copy&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="09a26fe8-c5cb-76a2-30a9-1d03d168f1ff">
+      <Execution id="70036972-7d55-4042-849d-43a95258b56b" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;commit-working-copy&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="1e7a3379-db54-8554-a527-05426ebd4586">
+      <Execution id="f480cc72-647d-439a-ab0b-bed13d143ca1" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: null)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="5691f6c1-0191-a8b9-1231-265911604a1d">
+      <Execution id="bdac6713-9243-4d26-9582-93e57b19e611" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;ignore-rejected-hook&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="bee502f5-a95f-bd7f-dd18-6dd3ad7aff90">
+      <Execution id="2e84d0fe-add9-433a-a4b7-97ba2c095d72" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;accept-stale-preimage&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="5b841e5f-62ee-adfc-b79c-03ca14c69ce3">
+      <Execution id="6387d22a-d6c1-43f9-bb34-76c931ae6450" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03GitCommitContractTests.Reference_detects_review_and_commit_scope_faults(fault: &quot;wrong-parent&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="544ba6fd-0017-a239-2dbf-6eac84ffd5a5">
+      <Execution id="28a086c9-1645-49f0-8b74-ab62e8e304d6" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03GitCommitContractTests" name="Reference_detects_review_and_commit_scope_faults" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="1e7a3379-db54-8554-a527-05426ebd4586" executionId="f480cc72-647d-439a-ab0b-bed13d143ca1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b841e5f-62ee-adfc-b79c-03ca14c69ce3" executionId="6387d22a-d6c1-43f9-bb34-76c931ae6450" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7a4ddc93-815e-e20f-5e5d-8782d381c306" executionId="17579a44-9b9b-43f9-adf9-b25241d34797" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5691f6c1-0191-a8b9-1231-265911604a1d" executionId="bdac6713-9243-4d26-9582-93e57b19e611" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="09a26fe8-c5cb-76a2-30a9-1d03d168f1ff" executionId="70036972-7d55-4042-849d-43a95258b56b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="544ba6fd-0017-a239-2dbf-6eac84ffd5a5" executionId="28a086c9-1645-49f0-8b74-ab62e8e304d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bee502f5-a95f-bd7f-dd18-6dd3ad7aff90" executionId="2e84d0fe-add9-433a-a4b7-97ba2c095d72" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="6" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.27]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.61]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.84]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:01.88]       The live workbench does not expose git_get_commit_state.
+[xUnit.net 00:00:01.88]       Stack Trace:
+[xUnit.net 00:00:01.88]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs(44,0): at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token)
+[xUnit.net 00:00:01.88]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs(52,0): at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token)
+[xUnit.net 00:00:01.88]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs(52,0): at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token)
+[xUnit.net 00:00:01.88]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs(54,0): at RetroIde.IntegrationTests.Phase03GitCommitContractTests.VerifyWorkbenchAsync(DirectoryInfo folder, CancellationToken token)
+[xUnit.net 00:00:01.88]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03GitCommitContractTests.Live.cs(22,0): at RetroIde.IntegrationTests.Phase03GitCommitContractTests.Live_workbench_publishes_only_the_reviewed_index()
+[xUnit.net 00:00:01.88]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:01.90]   Finished:    RetroIde.IntegrationTests (ID = '6f4c9041e6e6cd59d22a1771e45938a1adfad657c0a2e74f87177baaa350a52d')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T23:48:11.7007946-06:00">
+        <Text>[xUnit.net 00:00:01.88]     RetroIde.IntegrationTests.Phase03GitCommitContractTests.Live_workbench_publishes_only_the_reviewed_index [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

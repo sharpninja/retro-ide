@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0875dced-620c-4f81-8b7a-f4a31434b22b" name="@LAB-OMARCHY 2026-11-26 23:32:04" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T23:32:04.3316129-06:00" queuing="2026-11-26T23:32:04.3316130-06:00" start="2026-11-26T23:32:02.3358732-06:00" finish="2026-11-26T23:32:04.9532112-06:00" />
+  <TestSettings name="default" id="7ee7fb35-8757-4ae5-b42e-b04c932d7988">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_23_32_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="ac4f5aa4-1043-44f1-b83a-36d67ba77006" testId="32ba2189-3111-c3da-5eeb-25bad6fd6245" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract" computerName="LAB-OMARCHY" duration="00:00:00.7000784" startTime="2026-11-26T23:32:04.1098225-06:00" endTime="2026-11-26T23:32:04.8296215-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac4f5aa4-1043-44f1-b83a-36d67ba77006">
+      <Output>
+        <ErrorInfo>
+          <Message>The live workbench does not expose workbench_operation_status.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract()
+   at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract() in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03OperationContractTests.Live.cs:line 42
+   at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract() in /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03OperationContractTests.Live.cs:line 42
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="30716ad5-8a23-45dc-b32e-72eb4c44e72d" testId="3f2b04de-e755-0cc9-b3de-36c444e72e77" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-final-state&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0032364" startTime="2026-11-26T23:32:03.8499560-06:00" endTime="2026-11-26T23:32:03.8532265-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="30716ad5-8a23-45dc-b32e-72eb4c44e72d" />
+    <UnitTestResult executionId="7761775b-08e4-49f8-9ba4-245e4163ae26" testId="584392e6-8127-32ad-8532-d801bf7929b4" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-result&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0005030" startTime="2026-11-26T23:32:03.8562398-06:00" endTime="2026-11-26T23:32:03.8567804-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7761775b-08e4-49f8-9ba4-245e4163ae26" />
+    <UnitTestResult executionId="6886b0a1-e98c-437d-813d-6da5e8d4e610" testId="42ab42d9-2bda-e83d-37d7-693be5243f96" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: null)" computerName="LAB-OMARCHY" duration="00:00:00.0013257" startTime="2026-11-26T23:32:03.8545494-06:00" endTime="2026-11-26T23:32:03.8559062-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6886b0a1-e98c-437d-813d-6da5e8d4e610" />
+    <UnitTestResult executionId="ab743560-695a-4eac-969a-5543cb388c1c" testId="46f0ad2c-94f9-9c77-cf30-130cdcb559b8" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;foreign-status&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0004410" startTime="2026-11-26T23:32:03.8491147-06:00" endTime="2026-11-26T23:32:03.8496335-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab743560-695a-4eac-969a-5543cb388c1c" />
+    <UnitTestResult executionId="57ef24a0-de1d-4fbe-a5fe-eeb1cc3a96b7" testId="fc30ea60-5181-58a6-61c8-1c3866e07f6c" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-handle&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0003167" startTime="2026-11-26T23:32:03.8535982-06:00" endTime="2026-11-26T23:32:03.8539395-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="57ef24a0-de1d-4fbe-a5fe-eeb1cc3a96b7" />
+    <UnitTestResult executionId="0a12c3f1-d100-450b-9d43-07aef7a496bf" testId="b2c2d28c-b156-a47f-42d3-8fda29b79169" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;foreign-cancel&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000727" startTime="2026-11-26T23:32:03.8542204-06:00" endTime="2026-11-26T23:32:03.8543128-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0a12c3f1-d100-450b-9d43-07aef7a496bf" />
+    <UnitTestResult executionId="4c821e33-5e46-4921-8a50-4426b0e02d6d" testId="d3570748-9c0b-8af5-862e-4cceb5845389" testName="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;premature-result&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0310073" startTime="2026-11-26T23:32:03.8011199-06:00" endTime="2026-11-26T23:32:03.8438720-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c821e33-5e46-4921-8a50-4426b0e02d6d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-final-state&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="3f2b04de-e755-0cc9-b3de-36c444e72e77">
+      <Execution id="30716ad5-8a23-45dc-b32e-72eb4c44e72d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;premature-result&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="d3570748-9c0b-8af5-862e-4cceb5845389">
+      <Execution id="4c821e33-5e46-4921-8a50-4426b0e02d6d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="32ba2189-3111-c3da-5eeb-25bad6fd6245">
+      <Execution id="ac4f5aa4-1043-44f1-b83a-36d67ba77006" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Live_workbench_obeys_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-result&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="584392e6-8127-32ad-8532-d801bf7929b4">
+      <Execution id="7761775b-08e4-49f8-9ba4-245e4163ae26" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;foreign-cancel&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b2c2d28c-b156-a47f-42d3-8fda29b79169">
+      <Execution id="0a12c3f1-d100-450b-9d43-07aef7a496bf" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;foreign-status&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="46f0ad2c-94f9-9c77-cf30-130cdcb559b8">
+      <Execution id="ab743560-695a-4eac-969a-5543cb388c1c" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: null)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="42ab42d9-2bda-e83d-37d7-693be5243f96">
+      <Execution id="6886b0a1-e98c-437d-813d-6da5e8d4e610" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase03OperationContractTests.Reference_detects_faults_in_the_scoped_operation_contract(fault: &quot;wrong-handle&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="fc30ea60-5181-58a6-61c8-1c3866e07f6c">
+      <Execution id="57ef24a0-de1d-4fbe-a5fe-eeb1cc3a96b7" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase03OperationContractTests" name="Reference_detects_faults_in_the_scoped_operation_contract" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="32ba2189-3111-c3da-5eeb-25bad6fd6245" executionId="ac4f5aa4-1043-44f1-b83a-36d67ba77006" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f2b04de-e755-0cc9-b3de-36c444e72e77" executionId="30716ad5-8a23-45dc-b32e-72eb4c44e72d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="584392e6-8127-32ad-8532-d801bf7929b4" executionId="7761775b-08e4-49f8-9ba4-245e4163ae26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="42ab42d9-2bda-e83d-37d7-693be5243f96" executionId="6886b0a1-e98c-437d-813d-6da5e8d4e610" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="46f0ad2c-94f9-9c77-cf30-130cdcb559b8" executionId="ab743560-695a-4eac-969a-5543cb388c1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fc30ea60-5181-58a6-61c8-1c3866e07f6c" executionId="57ef24a0-de1d-4fbe-a5fe-eeb1cc3a96b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b2c2d28c-b156-a47f-42d3-8fda29b79169" executionId="0a12c3f1-d100-450b-9d43-07aef7a496bf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d3570748-9c0b-8af5-862e-4cceb5845389" executionId="4c821e33-5e46-4921-8a50-4426b0e02d6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="8" executed="8" passed="7" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.27]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.64]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.88]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:02.00]       The live workbench does not expose workbench_operation_status.
+[xUnit.net 00:00:02.00]       Stack Trace:
+[xUnit.net 00:00:02.00]            at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract()
+[xUnit.net 00:00:02.01]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03OperationContractTests.Live.cs(42,0): at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract()
+[xUnit.net 00:00:02.01]         /home/sharpninja/github/retro-ide/.worktrees/phase03-renewed-proof/tests/RetroIde.IntegrationTests/Phase03OperationContractTests.Live.cs(42,0): at RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract()
+[xUnit.net 00:00:02.01]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.02]   Finished:    RetroIde.IntegrationTests (ID = '6f4c9041e6e6cd59d22a1771e45938a1adfad657c0a2e74f87177baaa350a52d')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T23:32:04.8380524-06:00">
+        <Text>[xUnit.net 00:00:02.00]     RetroIde.IntegrationTests.Phase03OperationContractTests.Live_workbench_obeys_the_scoped_operation_contract [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>
