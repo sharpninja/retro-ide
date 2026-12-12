@@ -1,0 +1,41 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-008#ac-test-pack-validation",
+  "covers": [
+    "malformed patterns",
+    "pack path containment",
+    "complete bundled coverage",
+    "incompatible message arguments and invalid resource types"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:09:17.6013490-06:00",
+  "finished": "2026-11-26T10:09:25.1130522-06:00",
+  "recordedAt": "2026-11-26T10:09:36.2053602-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "d9d97a6b8a51b5dbf40d20e4a62669abbe697b4f",
+  "testCommit": "2f5147eac7e2ac42747bb78e555042ad06fcc2f9",
+  "test": "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.cs",
+  "testSha256": "f025ca24e16b256040b3de43b7feb274b8d92782622a1826dedc0a3e6900f93c",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.Live.cs",
+  "sourceFileSha256": "db074d1d5d7123e67a815362287b908eac031b6a2dc8c264db43f9ffddb7bb2b",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02PackValidationContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/pack-validation",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "20b2747e-d470-4441-b7de-81cd634c7e32",
+  "trx": "workbench-red.trx",
+  "trxSha256": "4cfff556a5dec472ba42ee5b9167fcc1f08dab75ea3d48d8cdcb09e41cba359e",
+  "passed": 6,
+  "failed": 1,
+  "failure": "The live workbench did not expose pack and default-resource validation."
+}

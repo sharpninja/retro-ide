@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c91e1473-eb83-4d9c-9886-3a898f717da4" name="@LAB-OMARCHY 2026-11-26 07:49:26" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:49:26.3744748-06:00" queuing="2026-11-26T07:49:26.3744749-06:00" start="2026-11-26T07:49:24.7911503-06:00" finish="2026-11-26T07:49:26.3831532-06:00" />
+  <TestSettings name="default" id="1468a7a1-b05f-4039-913a-f63278eba3a2">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_49_26" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="09e836b6-acea-4226-a79a-bed774b97f84" testId="e9245eb9-5762-a890-75a9-5fb7961619eb" testName="RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped" computerName="LAB-OMARCHY" duration="00:00:00.0971689" startTime="2026-11-26T07:49:26.1218100-06:00" endTime="2026-11-26T07:49:26.2300827-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="09e836b6-acea-4226-a79a-bed774b97f84" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped" storage="/tmp/retroide-test-sensitivity-ff8jfx/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="e9245eb9-5762-a890-75a9-5fb7961619eb">
+      <Execution id="09e836b6-acea-4226-a79a-bed774b97f84" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.LocalizationWorkflowTests" name="Translations_that_change_argument_names_or_types_are_skipped" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="e9245eb9-5762-a890-75a9-5fb7961619eb" executionId="09e836b6-acea-4226-a79a-bed774b97f84" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.24]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.53]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.79]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:01.04]   Finished:    RetroIde.IntegrationTests (ID = '062dd1dae7247bcab10282aad5c15f7a2e96b4d966d8e9876c2cc318e150b644')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="729afc75-d30f-4000-b8fc-667670e74c06" name="@LAB-OMARCHY 2026-11-26 10:31:27" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T10:31:27.0134107-06:00" queuing="2026-11-26T10:31:27.0134107-06:00" start="2026-11-26T10:31:25.1182899-06:00" finish="2026-11-26T10:31:27.9235940-06:00" />
+  <TestSettings name="default" id="ea170550-e6bc-4bef-959b-e79c9f70673c">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_10_31_27" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2edf5e01-06a0-46e0-89d6-aadb9af98cf5" testId="26a5d2e1-98fc-3802-5d28-31bbbcd171d7" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;block-other-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0498458" startTime="2026-11-26T10:31:26.4436323-06:00" endTime="2026-11-26T10:31:26.5034493-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2edf5e01-06a0-46e0-89d6-aadb9af98cf5" />
+    <UnitTestResult executionId="6544418c-b8ca-48fe-895d-9ab14a544470" testId="9de3ee3a-f783-af7f-a183-87fe164fa555" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Explorer_refreshes_only_the_changed_available_branches" computerName="LAB-OMARCHY" duration="00:00:01.0491655" startTime="2026-11-26T10:31:26.7581271-06:00" endTime="2026-11-26T10:31:27.8102207-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6544418c-b8ca-48fe-895d-9ab14a544470" />
+    <UnitTestResult executionId="994675a4-c0e7-4b5b-a459-f69a121cf74d" testId="cc4dd76b-0ca5-0f51-7c4f-d8b9a9df923c" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-rename&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0032364" startTime="2026-11-26T10:31:26.5234422-06:00" endTime="2026-11-26T10:31:26.5267193-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="994675a4-c0e7-4b5b-a459-f69a121cf74d" />
+    <UnitTestResult executionId="063285cf-af47-4760-b9d5-73985fcb320a" testId="aba3e5cf-8884-780a-ad0d-f86b79ba2ee3" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;read-collapsed&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0044249" startTime="2026-11-26T10:31:26.5149104-06:00" endTime="2026-11-26T10:31:26.5194012-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="063285cf-af47-4760-b9d5-73985fcb320a" />
+    <UnitTestResult executionId="31cdc3eb-ee25-4948-bce7-10bc44b1d1d5" testId="25501647-395e-b580-7da2-2a524a2e6d5d" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;read-unrelated&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0029267" startTime="2026-11-26T10:31:26.5270974-06:00" endTime="2026-11-26T10:31:26.5300582-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31cdc3eb-ee25-4948-bce7-10bc44b1d1d5" />
+    <UnitTestResult executionId="5071d5db-4ccb-496b-909d-ad963ebc048f" testId="bb43c0cd-524a-aab3-2506-71cea749f5bd" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-create&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0063364" startTime="2026-11-26T10:31:26.5079720-06:00" endTime="2026-11-26T10:31:26.5144449-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5071d5db-4ccb-496b-909d-ad963ebc048f" />
+    <UnitTestResult executionId="4c49685f-0b5c-46ef-b857-2589493c403c" testId="0567ac70-c875-6626-1b16-19476e7f5d5e" testName="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-delete&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0032799" startTime="2026-11-26T10:31:26.5197520-06:00" endTime="2026-11-26T10:31:26.5230878-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c49685f-0b5c-46ef-b857-2589493c403c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;read-collapsed&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="aba3e5cf-8884-780a-ad0d-f86b79ba2ee3">
+      <Execution id="063285cf-af47-4760-b9d5-73985fcb320a" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-delete&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="0567ac70-c875-6626-1b16-19476e7f5d5e">
+      <Execution id="4c49685f-0b5c-46ef-b857-2589493c403c" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;block-other-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="26a5d2e1-98fc-3802-5d28-31bbbcd171d7">
+      <Execution id="2edf5e01-06a0-46e0-89d6-aadb9af98cf5" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-rename&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="cc4dd76b-0ca5-0f51-7c4f-d8b9a9df923c">
+      <Execution id="994675a4-c0e7-4b5b-a459-f69a121cf74d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Explorer_refreshes_only_the_changed_available_branches" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="9de3ee3a-f783-af7f-a183-87fe164fa555">
+      <Execution id="6544418c-b8ca-48fe-895d-9ab14a544470" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Explorer_refreshes_only_the_changed_available_branches" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;read-unrelated&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="25501647-395e-b580-7da2-2a524a2e6d5d">
+      <Execution id="31cdc3eb-ee25-4948-bce7-10bc44b1d1d5" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults(fault: &quot;miss-create&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="bb43c0cd-524a-aab3-2506-71cea749f5bd">
+      <Execution id="5071d5db-4ccb-496b-909d-ad963ebc048f" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerWatcherContractTests" name="Reference_detects_watcher_and_availability_faults" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="26a5d2e1-98fc-3802-5d28-31bbbcd171d7" executionId="2edf5e01-06a0-46e0-89d6-aadb9af98cf5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9de3ee3a-f783-af7f-a183-87fe164fa555" executionId="6544418c-b8ca-48fe-895d-9ab14a544470" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cc4dd76b-0ca5-0f51-7c4f-d8b9a9df923c" executionId="994675a4-c0e7-4b5b-a459-f69a121cf74d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aba3e5cf-8884-780a-ad0d-f86b79ba2ee3" executionId="063285cf-af47-4760-b9d5-73985fcb320a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="25501647-395e-b580-7da2-2a524a2e6d5d" executionId="31cdc3eb-ee25-4948-bce7-10bc44b1d1d5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bb43c0cd-524a-aab3-2506-71cea749f5bd" executionId="5071d5db-4ccb-496b-909d-ad963ebc048f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0567ac70-c875-6626-1b16-19476e7f5d5e" executionId="4c49685f-0b5c-46ef-b857-2589493c403c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.26]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.59]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.85]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:02.33]   Finished:    RetroIde.IntegrationTests (ID = 'bf759f5aeb8d7d80ee65061d5209b04dcab9244915d70121e81cbd6ac8e2072b')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+/tmp/retro-phase02-trx-launcher/Program.cs(33,5): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(36,9): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(48,5): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(91,9): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(92,20): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(92,35): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+/tmp/retro-phase02-trx-launcher/Program.cs(93,9): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-trx-launcher/WindowsEvidence.csproj]
+  WindowsEvidence -> /tmp/retro-phase02-trx-launcher/bin/Release/net10.0/win-x64/WindowsEvidence.dll
+  WindowsEvidence -> /tmp/retro-phase02-win-launcher-PkWpMH/launcher/

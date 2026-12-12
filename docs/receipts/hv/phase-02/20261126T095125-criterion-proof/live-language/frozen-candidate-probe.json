@@ -1,0 +1,40 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-008#ac-test-live-language",
+  "covers": [
+    "refresh native labels icons and accessibility",
+    "docked and floating RTL",
+    "stable actions and shortcuts",
+    "handle expanded pseudo-localized labels",
+    "persist locale"
+  ],
+  "started": "2026-11-26T10:35:29.2027151-06:00",
+  "finished": "2026-11-26T10:35:38.3690579-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "0f5073b4-9bb8-4a64-8f35-9da3315cd8fd",
+  "baselineRunId": "7a81de91-d1ca-4788-a978-3a64fc224490",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.cs": "14a5f8fa472e4ef915480cd4568befcb9a63aa4ef32648eca2a213cdbdd0f1d7",
+    "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.Live.cs": "537bf6c37c502444460febbb75c0b9139c5897c5a4702a91ada15d2876ce6fa5"
+  },
+  "passed": 11,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "fc8089b1-e86e-4330-b9c5-238cc636ad22",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "2ac6ce9491bfd4016f020e15980208612064ef0e8f9fe271bd21bdedfaaebb63",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02LiveLanguageContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/live-language",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

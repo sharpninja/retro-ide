@@ -1,0 +1,39 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-persistence",
+  "covers": [
+    "restore roots and expansion",
+    "restore selection",
+    "reject result from retired workspace",
+    "load replacement workspace while the old view is closed"
+  ],
+  "started": "2026-11-26T10:28:11.5973292-06:00",
+  "finished": "2026-11-26T10:28:20.5162660-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "3eae1f72-460f-45bf-a585-023ca038a1d4",
+  "baselineRunId": "c9b7d449-fe81-4484-a3db-7fb59f1ef6f6",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.cs": "e78ce931cce13d87005ad1f567549f186dec9e0e59f158838b8122798b0e9a96",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs": "c506b6945ba26d34b0abd378876aa3202b84b38a33548933002bfd7f51c0c0fe"
+  },
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "1bbbfd8a-7919-48c8-a722-bde144d93de1",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "cd09abdeefd7a11f9e317ec59d332cde9dad8808a1c83ebc58de29b09e4f1283",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerPersistenceContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-persistence",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

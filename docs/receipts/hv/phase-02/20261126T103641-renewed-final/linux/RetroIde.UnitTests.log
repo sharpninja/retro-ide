@@ -1,0 +1,5 @@
+Test run for /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.UnitTests/bin/Release/net10.0/RetroIde.UnitTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T103641-renewed-final/linux/RetroIde.UnitTests.trx
+
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 152 ms - RetroIde.UnitTests.dll (net10.0)

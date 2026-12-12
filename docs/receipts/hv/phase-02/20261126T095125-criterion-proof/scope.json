@@ -1,0 +1,53 @@
+{
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof",
+  "commit": "ac61839865b905da7a51ed3cd2e87fa0f0e022a7",
+  "acceptedSource": null,
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "preservedPublicationCandidate": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "priorVerdict": "docs/receipts/hv/20261126T092914-phase-02-fresh.verdict.md",
+  "priorVerdictSha256": "70700028b499c7127a3e89b43d28029afa8e1fce46d24c25c22bb6541ad6c89a",
+  "requiredCriteria": {
+    "TEST-RETRO-012#ac-test-explorer-mixed-roots": [
+      "keyboard activation",
+      "pointer activation",
+      "reveal exact source"
+    ],
+    "TEST-RETRO-012#ac-test-explorer-persistence": [
+      "restore roots and expansion",
+      "restore selection",
+      "reject result from retired workspace"
+    ],
+    "TEST-RETRO-012#ac-test-explorer-changes": [
+      "targeted create rename and delete refresh",
+      "collapsed branch lazy refresh",
+      "unavailable root isolation"
+    ],
+    "TEST-RETRO-011#ac-test-buffer-state": [
+      "independent buffers and undo/redo",
+      "caret and selection through float/redock",
+      "find and replace",
+      "syntax and plain fallback"
+    ],
+    "TEST-RETRO-011#ac-test-save-source": [
+      "diagnostic fixture line and column navigation"
+    ],
+    "TEST-RETRO-008#ac-test-pack-validation": [
+      "malformed patterns",
+      "pack path containment",
+      "complete bundled coverage"
+    ],
+    "TEST-RETRO-008#ac-test-live-language": [
+      "refresh native labels icons and accessibility",
+      "docked and floating RTL",
+      "stable actions and shortcuts",
+      "persist locale"
+    ]
+  },
+  "alreadyProven": [
+    "TEST-RETRO-007#ac-test-controller-ownership",
+    "TEST-RETRO-008#ac-test-resource-fallback",
+    "TEST-RETRO-008#ac-test-localized-formatting"
+  ],
+  "normalizedAdapterBaselineRun": "06969153-9b5e-42b7-b090-db0227418ddd",
+  "observedAt": "2026-11-26T09:51:25.3325345-06:00"
+}

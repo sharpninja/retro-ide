@@ -1,0 +1,11 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Host PAYTON-LEGION2 session 0 verified 222 Linux-built files and bundle 0cabc585c197919cb8a1f2bd6b2c5a29fdca552926ac8e3c0c1e2c65f91d2fd8.
+RetroIde.UnitTests 2/2 TRX 942cc76d-f19d-4b25-9224-2b3c6d643670
+Windows evidence archive SHA256 0c3ef00c58e596a6b6f815daaf71bfdaaa9022d7e00c945c373203a3c9b1340e.
+Unhandled exception. System.InvalidOperationException: RetroIde.IntegrationTests exited with 1. The archived log contains its output.
+   at Program.<>c__DisplayClass0_0.<<<Main>$>g__RunAsync|1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args)
+   at Program.<Main>(String[] args)

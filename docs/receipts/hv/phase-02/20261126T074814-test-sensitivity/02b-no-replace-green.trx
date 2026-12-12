@@ -1,0 +1,44 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f77c9d30-5f2d-464a-8147-72bdfaee670b" name="@LAB-OMARCHY 2026-11-26 07:48:59" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:48:59.7819382-06:00" queuing="2026-11-26T07:48:59.7819383-06:00" start="2026-11-26T07:48:57.2085676-06:00" finish="2026-11-26T07:48:59.7905569-06:00" />
+  <TestSettings name="default" id="9f403dd0-e218-4236-8326-0e782bad8250">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_48_59" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="79978454-1c8c-4109-ad67-15dc4ae8eb46" testId="ebf83983-143e-a771-3ae8-0bfd49bf3805" testName="RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision" computerName="LAB-OMARCHY" duration="00:00:00.8993544" startTime="2026-11-26T07:48:58.7495426-06:00" endTime="2026-11-26T07:48:59.6603329-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79978454-1c8c-4109-ad67-15dc4ae8eb46" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision" storage="/tmp/retroide-test-sensitivity-ff8jfx/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="ebf83983-143e-a771-3ae8-0bfd49bf3805">
+      <Execution id="79978454-1c8c-4109-ad67-15dc4ae8eb46" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.DocumentRevisionTests" name="Scoped_mcp_opens_and_saves_an_editor_revision" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ebf83983-143e-a771-3ae8-0bfd49bf3805" executionId="79978454-1c8c-4109-ad67-15dc4ae8eb46" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.22]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.51]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.76]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-test workspace=3b004656-b154-4ee8-902c-abb1ccb318dd view=4e098ae0-4b44-4b37-9133-b0b77bc397ea operation=683241c2-eff9-46eb-a0cf-e28e79b28b79 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-test workspace=3b004656-b154-4ee8-902c-abb1ccb318dd view=4e098ae0-4b44-4b37-9133-b0b77bc397ea operation=1ae801df-8f1c-4709-bf7e-1b03821ea206 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_edit_text actor=editor-test workspace=3b004656-b154-4ee8-902c-abb1ccb318dd view=4e098ae0-4b44-4b37-9133-b0b77bc397ea operation=c169da3d-5f99-47f6-a449-b8ee6c172ee1 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_save_document actor=editor-test workspace=3b004656-b154-4ee8-902c-abb1ccb318dd view=4e098ae0-4b44-4b37-9133-b0b77bc397ea operation=681e7cfb-b49c-484d-a125-8b130ba7a683 outcome=document_changed
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_save_document actor=editor-test workspace=3b004656-b154-4ee8-902c-abb1ccb318dd view=4e098ae0-4b44-4b37-9133-b0b77bc397ea operation=e29d8b25-7eeb-47e6-b2ab-304e792f4056 outcome=ok
+[xUnit.net 00:00:02.01]   Finished:    RetroIde.IntegrationTests (ID = '062dd1dae7247bcab10282aad5c15f7a2e96b4d966d8e9876c2cc318e150b644')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

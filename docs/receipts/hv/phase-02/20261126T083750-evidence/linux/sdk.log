@@ -1,0 +1,56 @@
+.NET SDK:
+ Version:           10.0.403
+ Commit:            5a2162bea6
+ Workload version:  10.0.403
+ MSBuild version:   18.9.15+5a2162bea
+
+Runtime Environment:
+ OS Name:     omarchy
+ OS Version:  4.5.0
+ OS Platform: Linux
+ RID:         linux-x64
+ Base Path:   /home/sharpninja/.dotnet/sdk/10.0.403/
+
+.NET workloads installed:
+ [android]
+   Installation Source: SDK 10.0.400
+   Manifest Version:    36.1.118/10.0.100
+   Manifest Path:       /home/sharpninja/.dotnet/sdk-manifests/10.0.100/microsoft.net.sdk.android/36.1.118/WorkloadManifest.json
+   Install Type:        FileBased
+
+Configured to use workload sets when installing new manifests.
+
+Host:
+  Version:      10.0.14
+  Architecture: x64
+  Commit:       0427b9abbe
+
+.NET SDKs installed:
+  10.0.201 [/home/sharpninja/.dotnet/sdk]
+  10.0.402 [/home/sharpninja/.dotnet/sdk]
+  10.0.403 [/home/sharpninja/.dotnet/sdk]
+
+.NET runtimes installed:
+  Microsoft.AspNetCore.App 10.0.5 [/home/sharpninja/.dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 10.0.13 [/home/sharpninja/.dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.AspNetCore.App 10.0.14 [/home/sharpninja/.dotnet/shared/Microsoft.AspNetCore.App]
+  Microsoft.NETCore.App 10.0.5 [/home/sharpninja/.dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 10.0.13 [/home/sharpninja/.dotnet/shared/Microsoft.NETCore.App]
+  Microsoft.NETCore.App 10.0.14 [/home/sharpninja/.dotnet/shared/Microsoft.NETCore.App]
+
+Other architectures found:
+  None
+
+Environment variables:
+  DOTNET_CLI_HOME                          [/tmp/retro-ide-phase01-repo-dotnet]
+  DOTNET_NOLOGO                            [1]
+  DOTNET_ROOT                              [/home/sharpninja/.dotnet]
+
+global.json file:
+  /home/sharpninja/github/retro-ide/global.json
+
+Learn more:
+  https://aka.ms/dotnet/info
+
+Download .NET:
+  https://aka.ms/dotnet/download

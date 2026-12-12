@@ -1,0 +1,31 @@
+{
+  "stage": "Reproduction on the accepted baseline after normalizing the Explorer enum in the test adapter",
+  "started": "2026-11-26T09:20:26.7924604-06:00",
+  "finished": "2026-11-26T09:20:36.1943570-06:00",
+  "testOnlyCommit": "9281e43be89399c9b96f67e21b9313b22d174d72",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "source": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs",
+  "originalSha256": "d94868d49d3adfa7a4123305d016190d839498b3f790468a0b18a1c4757fadff",
+  "currentSha256": "3cc6b0ff65e43baf5ec15f5a7bc3fc0a09e451f7bda042b8815bf07ca34dfdda",
+  "passed": 4,
+  "failed": 1,
+  "initialRunId": "199f3942-5145-44fb-882c-9a4e10421655",
+  "initialRunSha256": "c4f78108ae76d14da0b659d0ea12a71c627c99d17aca931a110c69295b7884b5",
+  "runId": "06969153-9b5e-42b7-b090-db0227418ddd",
+  "trx": "binding-baseline-red.trx",
+  "trxSha256": "15e7cc82357f45f4ca31e4d21ee4906363b1565b144cabbe2bba3ae26baccaad",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerRoutingContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T091822-redelivery",
+    "--logger",
+    "trx;LogFileName=binding-baseline-red.trx"
+  ],
+  "failure": "The live workbench did not advertise workspace_list_roots."
+}

@@ -1,0 +1,182 @@
+{
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "branch": "phase02-test-first",
+  "parent": "2d5a7c2ec301b654c0a9ddc7a621fe72d4dd4944",
+  "commit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "verifiedAt": "2026-11-26T09:04:58.2733507-06:00",
+  "sourceArchiveSha256": "269f4219f6ccf46fd8777d4a5ecb0e86b9103fda8986119fb0e2c1458557b5d2",
+  "source": [
+    {
+      "path": "Directory.Build.props",
+      "sha256": "616004a44c7478ec1f4660c0f51171c9c6b5c37ce4b1f007ed5eafda80e0fc3a"
+    },
+    {
+      "path": "Directory.Packages.props",
+      "sha256": "d6c6cd9fefe2d1aac1b085267d01b656732b24632a0cdf0754202ae166975682"
+    },
+    {
+      "path": "global.json",
+      "sha256": "1b33cc591138f2d00721e6779af509d66e1c4a21048c75d080c0c200b11cfca3"
+    },
+    {
+      "path": "NuGet.Config",
+      "sha256": "c92257237711b7c69d950ebe543baa28def482ef5a1e7edb1ea4c07a6e852eb6"
+    },
+    {
+      "path": "RetroIde.sln",
+      "sha256": "deb9eaded0958ccfe846b2c187b1d83a37527773536b8d8638fcea562e062221"
+    },
+    {
+      "path": "src/RetroIde.Application/RetroIde.Application.csproj",
+      "sha256": "3702bcd64b09004893c0afdb530b6b91249de567d2b8708f8ac16dab0c9dd561"
+    },
+    {
+      "path": "src/RetroIde.Application/ViewContextContract.cs",
+      "sha256": "1b2fc7eb92af75b21a06504be40453e926bad98e54739aeeff194d4d5c285c6e"
+    },
+    {
+      "path": "src/RetroIde.Application/WorkbenchDispatch.cs",
+      "sha256": "878f932e8d40a5c0b12fddb7079b45990136b2b158e1229cef1104517b813dc8"
+    },
+    {
+      "path": "src/RetroIde.Mcp.Stdio/BridgeEntryPoint.cs",
+      "sha256": "40be4231b00288805bda3acbd322ea45b60c8e88facb2c443598660dab22a20e"
+    },
+    {
+      "path": "src/RetroIde.Mcp.Stdio/RetroIde.Mcp.Stdio.csproj",
+      "sha256": "5724abc8f04fe8256d334a9dae6f15eebef35c8e2bcaa5657a0a0681549ea2eb"
+    },
+    {
+      "path": "src/RetroIde.Mcp/AttachmentDescriptor.cs",
+      "sha256": "6cb2a3b27854de055dd2f04b57603fb16e570831c0338be5ca986558469d27ff"
+    },
+    {
+      "path": "src/RetroIde.Mcp/LoopbackMcpHost.cs",
+      "sha256": "244eae98a5ddbc57d11ac62513aeb8e62137b9c95489c0bca4b07cd240e9c451"
+    },
+    {
+      "path": "src/RetroIde.Mcp/RetroIde.Mcp.csproj",
+      "sha256": "5b0cc43600cb3d6a97b81827cbec19ef96ba18e700d1f3187723889cb8bb947e"
+    },
+    {
+      "path": "src/RetroIde.Workbench/CommandPresentation.cs",
+      "sha256": "7ed16a259a389c21ae45a307f813a1d51fbf97127dff1328bf544d8f894251df"
+    },
+    {
+      "path": "src/RetroIde.Workbench/DockLayout.cs",
+      "sha256": "1b26d05d6d708131ab6c6726ce7a1459f896aa74f73ba0262e6224756871696f"
+    },
+    {
+      "path": "src/RetroIde.Workbench/InteractionBlocks.cs",
+      "sha256": "93d4b9f73a992cbab8884ab057074d3e3a3c3782d5e7a5693251b5f047b2f62b"
+    },
+    {
+      "path": "src/RetroIde.Workbench/LayoutStore.cs",
+      "sha256": "50214c82f14751557f9ef5e3105ce078960dad0f61a1d0d7ab1fcf2b54e18622"
+    },
+    {
+      "path": "src/RetroIde.Workbench/Program.cs",
+      "sha256": "51ce09521bb2696a842939d738443603d381d71082362d22e7b88f9683e722ae"
+    },
+    {
+      "path": "src/RetroIde.Workbench/Resources/en.json",
+      "sha256": "9ff6a8ff79459329ea1d5cd19dbee19511920351a5e764dc10595a4a61df3eee"
+    },
+    {
+      "path": "src/RetroIde.Workbench/RetroIde.Workbench.csproj",
+      "sha256": "f1d1ccaf95f3a9d80257b91ef380f5204bac94ada2f6928ecc0ca6269cb35af4"
+    },
+    {
+      "path": "src/RetroIde.Workbench/WorkbenchApp.cs",
+      "sha256": "cc34cf228adf67f36cadda4453d4ba1eefbd6425fc0babb2e17a989257fedf83"
+    },
+    {
+      "path": "src/RetroIde.Workbench/WorkbenchController.cs",
+      "sha256": "d3fa2b686a879a3d36463f5c05998b255b24c8ac1df7747b037d3b0a4167bb75"
+    },
+    {
+      "path": "src/RetroIde.Workbench/WorkbenchSession.cs",
+      "sha256": "4473b1596023a7bdebdae57118bf6f56380c14347ed93b7bb18d225b2bef02c5"
+    },
+    {
+      "path": "src/RetroIde.Workbench/WorkbenchViewModel.cs",
+      "sha256": "9417dfeab98d428d47d8fbdc9d83bc2585c0389502b607f9f9cb0279c3a52e17"
+    },
+    {
+      "path": "src/RetroIde.Workbench/WorkbenchWindow.cs",
+      "sha256": "7f172eb9b9f2bca4ed4fd8a2bc6b44ed7b0182caffdebb9488ac39e2887fa0a9"
+    },
+    {
+      "path": "tests/RetroIde.AdapterFixture/Program.cs",
+      "sha256": "679d022e92da2dca545b875e3a448fc9e1eb67c32bae20d589b98e055715564a"
+    },
+    {
+      "path": "tests/RetroIde.AdapterFixture/RetroIde.AdapterFixture.csproj",
+      "sha256": "dbe5c931916f7eca86067ca09a904ede58007c8caef577914c6fd252a2e456f8"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/McpWorkbenchTransportTests.cs",
+      "sha256": "e7374ad3b9192c5219c984fa4c2c0a5baab2b1a64840e2e40e08998d33834ae6"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/RetroIde.IntegrationTests.csproj",
+      "sha256": "92192f360ba282a5f6e6664fc1ae39b406b94090ace5ef196fd2c60c7598e281"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/RunningAdapterFixture.cs",
+      "sha256": "e15d5bb17ee5517cfc604e93c6895f5e76cc95187330a7d902cda566e1d01913"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/ShellLifecycleTests.cs",
+      "sha256": "5e60310b709bea5cbe027a094c574de318f5f2058e23302439b030d1a01a0eb7"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/TestApplication.cs",
+      "sha256": "88438cfb0b1727c128fcff741cd95b52c7a4ac2e52e4f72e422866c718716d82"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/WorkbenchDispatchTests.cs",
+      "sha256": "1b23b30622c78ad09a2bbbce67c07c88cd52aeb55031fc5757b3ce17ed097725"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/NativeDockingTests.cs",
+      "sha256": "bb18bda399b4e0d913bc1fb5b9ded46b1881678061bb5f0656e753ef14704338"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/NativeInput.cs",
+      "sha256": "7be8223b9605b5e1c8132f561f8f23c925261356c121587a371590029927b96e"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/ProductionAttachmentTests.cs",
+      "sha256": "81fb99a16d60842adcf09267a547c76e51d5c1abb643c9991c1e3147cc2d8165"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/RemoteControlDesktop.cs",
+      "sha256": "06b6321fee75cd31e7949268575607d1142be55830ce513b4b310c7da0c798bc"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/RemoteControlDockingTests.cs",
+      "sha256": "5de626552d42a38d763bea3946ff6530a60d7c78ea30d5c0d222e18911f3c399"
+    },
+    {
+      "path": "tests/RetroIde.NativeTests/RetroIde.NativeTests.csproj",
+      "sha256": "d01096348d94da3234392a7742f789f35743c32182cc4f888155980444161734"
+    },
+    {
+      "path": "tests/RetroIde.UnitTests/RetroIde.UnitTests.csproj",
+      "sha256": "7354db1f68a5c8037db20a66a3ecb7430c3877f8001c6717133bc16d95cd57f4"
+    },
+    {
+      "path": "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs",
+      "sha256": "b68d6c55766f15bbce4e1e66c891d8727561f374fd5d96df64ed99a18a48cacd"
+    },
+    {
+      "path": "tests/Support/AdapterFixtureSnapshot.cs",
+      "sha256": "f45578ce836e54036208865b691777b0e6c591be2b9ec56ee4b282c595d59ac7"
+    },
+    {
+      "path": "tests/Support/WorkbenchRemoteControl.cs",
+      "sha256": "4293ad9731de3e5911b7d91cdac8998161131f3a56136a02168425dd2b408ea1"
+    }
+  ]
+}

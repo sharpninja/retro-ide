@@ -1,0 +1,41 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-persistence",
+  "covers": [
+    "restore roots and expansion",
+    "restore selection",
+    "reject result from retired workspace",
+    "load replacement workspace while the old view is closed"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:27:51.7205680-06:00",
+  "finished": "2026-11-26T10:28:00.7863221-06:00",
+  "recordedAt": "2026-11-26T10:28:05.8933407-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "2e8db8c96716b4f54bd77ce9a1c125dcb2f49313",
+  "testCommit": "138c709737fdd7208be3f05c03babd0c3e7cc816",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.cs",
+  "testSha256": "e78ce931cce13d87005ad1f567549f186dec9e0e59f158838b8122798b0e9a96",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs",
+  "sourceFileSha256": "c506b6945ba26d34b0abd378876aa3202b84b38a33548933002bfd7f51c0c0fe",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerPersistenceContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-persistence",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "c9b7d449-fe81-4484-a3db-7fb59f1ef6f6",
+  "trx": "workbench-red.trx",
+  "trxSha256": "fc232e80f23c16d50c5a52f67061d76866746f31e7d55f3c7f6becbfc29f613f",
+  "passed": 5,
+  "failed": 1,
+  "failure": "The live workbench did not advertise workspace_list_roots for Explorer persistence."
+}

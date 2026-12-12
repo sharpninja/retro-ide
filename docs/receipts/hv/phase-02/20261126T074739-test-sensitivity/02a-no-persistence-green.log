@@ -1,0 +1,21 @@
+  RetroIde.Application -> /tmp/retroide-test-sensitivity-anHES0/src/RetroIde.Application/bin/Release/net10.0/RetroIde.Application.dll
+  RetroIde.AdapterFixture -> /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.AdapterFixture/bin/Release/net10.0/RetroIde.AdapterFixture.dll
+  RetroIde.Mcp -> /tmp/retroide-test-sensitivity-anHES0/src/RetroIde.Mcp/bin/Release/net10.0/RetroIde.Mcp.dll
+  RetroIde.Workbench -> /tmp/retroide-test-sensitivity-anHES0/src/RetroIde.Workbench/bin/Release/net10.0/RetroIde.Workbench.dll
+  RetroIde.Mcp.Stdio -> /tmp/retroide-test-sensitivity-anHES0/src/RetroIde.Mcp.Stdio/bin/Release/net10.0/RetroIde.Mcp.Stdio.dll
+  RetroIde.IntegrationTests -> /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll
+Test run for /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.92]     RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root [FAIL]
+  Failed RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root [75 ms]
+  Error Message:
+   Assert.IsType() Failure: Value is null
+Expected: typeof(RetroIde.Application.Workspaces.WorkspaceExplorer)
+Actual:   null
+  Stack Trace:
+     at RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root() in /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs:line 142
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+Results File: /home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T074739-test-sensitivity/02a-no-persistence-green.trx
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 97 ms - RetroIde.IntegrationTests.dll (net10.0)

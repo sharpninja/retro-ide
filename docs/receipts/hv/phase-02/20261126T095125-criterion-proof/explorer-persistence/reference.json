@@ -1,0 +1,41 @@
+{
+  "gate": "Reference",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-persistence",
+  "covers": [
+    "restore roots and expansion",
+    "restore selection",
+    "reject result from retired workspace",
+    "load replacement workspace while the old view is closed"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:25:39.5878272-06:00",
+  "finished": "2026-11-26T10:25:45.8704037-06:00",
+  "recordedAt": "2026-11-26T10:25:50.7761231-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "3282fce0c0bbfcafa143dc99c144092ac6a2d4ef",
+  "testCommit": "2e8db8c96716b4f54bd77ce9a1c125dcb2f49313",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.cs",
+  "testSha256": "e78ce931cce13d87005ad1f567549f186dec9e0e59f158838b8122798b0e9a96",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.cs",
+  "sourceFileSha256": "e78ce931cce13d87005ad1f567549f186dec9e0e59f158838b8122798b0e9a96",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-persistence",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ],
+  "runId": "3eae1f72-460f-45bf-a585-023ca038a1d4",
+  "trx": "reference.trx",
+  "trxSha256": "325d6f1d63ea02ebddb2e1643b7ece5f111bacea2afed4990492db80d73b3d5f",
+  "passed": 5,
+  "failed": 0,
+  "failure": null
+}

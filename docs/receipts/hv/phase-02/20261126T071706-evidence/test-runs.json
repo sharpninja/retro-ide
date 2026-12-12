@@ -1,0 +1,50 @@
+[
+  {
+    "file": "evidence/linux/RetroIde.UnitTests.trx",
+    "runId": "209be6ff-8bb3-4fbd-8239-f0f7bf72f369",
+    "host": "LAB-OMARCHY",
+    "gitBase": "e066c7325f3ad3c9a14c1310fbeba0c8b531edda",
+    "sourceSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+    "command": "dotnet test tests/RetroIde.UnitTests -c Release --no-build --results-directory <evidence/linux> --logger \"trx;LogFileName=RetroIde.UnitTests.trx\"",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "5141648e6c562087e2e9c2b52ed28fae1e9a4330b0b08ec8721e4f43238a8896"
+  },
+  {
+    "file": "evidence/linux/RetroIde.IntegrationTests.trx",
+    "runId": "1bc5de12-3512-445a-b42b-d6053e45102d",
+    "host": "LAB-OMARCHY",
+    "gitBase": "e066c7325f3ad3c9a14c1310fbeba0c8b531edda",
+    "sourceSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+    "command": "dotnet test tests/RetroIde.IntegrationTests -c Release --no-build --results-directory <evidence/linux> --logger \"trx;LogFileName=RetroIde.IntegrationTests.trx\"",
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "fb3578b14a7734612ee0677f1fbc5a94f63de5548937c298d87cf23e8abe8920"
+  },
+  {
+    "file": "evidence/windows-isolated/RetroIde.UnitTests.trx",
+    "runId": "542241fc-ddc6-4dce-9e09-711f41fdfa17",
+    "host": "PAYTON-LEGION2",
+    "gitBase": "e066c7325f3ad3c9a14c1310fbeba0c8b531edda",
+    "sourceSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+    "command": "dotnet vstest <verified-bundle>/bin/RetroIde.UnitTests.dll /TestAdapterPath:<verified-bundle>/bin /ResultsDirectory:<receipt-results> \"/Logger:trx;LogFileName=RetroIde.UnitTests.trx\"",
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "a96b6e3b2d9bc28cfe1af7d860f6563680826527c98a4a0a6ed3fdd15a9fc423"
+  },
+  {
+    "file": "evidence/windows-isolated/RetroIde.IntegrationTests.trx",
+    "runId": "82a8b774-b395-4fd2-bd4f-72cedb301c60",
+    "host": "PAYTON-LEGION2",
+    "gitBase": "e066c7325f3ad3c9a14c1310fbeba0c8b531edda",
+    "sourceSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+    "command": "dotnet vstest <verified-bundle>/bin/RetroIde.IntegrationTests.dll /TestAdapterPath:<verified-bundle>/bin /ResultsDirectory:<receipt-results> \"/Logger:trx;LogFileName=RetroIde.IntegrationTests.trx\"",
+    "passed": 57,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "9b3ffcbe4857ae4dd9fb23716b89f7b787d52dc681a5c0bde3945441d9b98756"
+  }
+]

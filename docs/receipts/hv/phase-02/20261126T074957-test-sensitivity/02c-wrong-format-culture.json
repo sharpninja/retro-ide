@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02c-wrong-format-culture",
+  "test": "Named_plural_and_select_formats_preserve_typed_arguments_and_culture",
+  "productionPath": "src/RetroIde.Application/Localization/LocaleCatalog.cs",
+  "removedBehavior": "message.Format(pack.Culture, formatting ?? display, arguments)",
+  "replacement": "message.Format(CultureInfo.InvariantCulture, CultureInfo.InvariantCulture, arguments)",
+  "testSha256": "ca4cdb39aed8c624a1deeb7fcc95b88d1a895677d93805a9554abbd5df18843d",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "fe94070fe22b89c7dc0e75b475d5e791a5bd08f8de0d0d9ef16b1198f19ba3fe",
+      "started": "2026-11-26T07:51:18.2225495-06:00",
+      "completed": "2026-11-26T07:51:23.2900068-06:00",
+      "runId": "25d35013-842d-44f3-a8ad-7be008aeb701",
+      "result": "failed",
+      "runtimeFile": "02c-wrong-format-culture-red.trx",
+      "trxSha256": "232fa8b68159410197eb24d8532e4a10787dcbd068d2738396664ab22b9a6965"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "6f3b6366756fc190fb90126a6647249dd2ff72a849e518a8618047c3885dee3d",
+      "started": "2026-11-26T07:51:23.2908588-06:00",
+      "completed": "2026-11-26T07:51:28.1211817-06:00",
+      "runId": "dd0f39cc-2d6a-4385-98e2-8aaf175d34ca",
+      "result": "passed",
+      "runtimeFile": "02c-wrong-format-culture-green.trx",
+      "trxSha256": "44d8de7179b68cc736d7d8c3a9f34898fb78b9f88c55f644d14f4206111f88fc"
+    }
+  ]
+}

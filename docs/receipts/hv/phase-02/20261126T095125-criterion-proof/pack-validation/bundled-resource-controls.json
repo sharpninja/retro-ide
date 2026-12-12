@@ -1,0 +1,50 @@
+{
+  "stage": "Controls on the previously reviewed build validator",
+  "runtime": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "criterion": "TEST-RETRO-008#ac-test-pack-validation",
+  "resource": "src/RetroIde.Workbench/Resources/en.json",
+  "originalSha256": "c7bfa1b5e59157f705973680d2b23b72209fbfba201cf89f67460f23185c585d",
+  "command": [
+    "dotnet",
+    "build",
+    "src/RetroIde.Workbench/RetroIde.Workbench.csproj",
+    "-c",
+    "Release",
+    "-v",
+    "quiet"
+  ],
+  "controls": [
+    {
+      "case": "missing-command-icon",
+      "deletedSlug": "command.document.save.icon",
+      "path": "src/RetroIde.Workbench/Resources/en.json",
+      "sourceSha256": "1298bdbd65d1f501b06d34432baeba93fcd0ea040aca6b941e0295f2d9e8a157",
+      "started": "2026-11-26T10:13:13.4605709-06:00",
+      "finished": "2026-11-26T10:13:16.0005901-06:00",
+      "buildExit": 1,
+      "validatorExit": 1,
+      "log": "missing-command-icon.log",
+      "validatorLog": "missing-command-icon-validator.log",
+      "validatorLogSha256": "622001d67d5a8183e687752dc3cda7d5688f851fbb276932b4773342aa263ef9",
+      "logSha256": "fdba42cd202696c7e3fbc27aeabc38dbf19d7f9b8cc11b4d2ba574e900c0a034"
+    },
+    {
+      "case": "missing-pane-title",
+      "deletedSlug": "pane.serial.title",
+      "path": "src/RetroIde.Workbench/Resources/en.json",
+      "sourceSha256": "54afb971cc474a63d9ad9f4d1eba9c0f0a9d817e6ee58013fc16c1ad7753ea50",
+      "started": "2026-11-26T10:13:16.0038766-06:00",
+      "finished": "2026-11-26T10:13:18.3825169-06:00",
+      "buildExit": 1,
+      "validatorExit": 1,
+      "log": "missing-pane-title.log",
+      "validatorLog": "missing-pane-title-validator.log",
+      "validatorLogSha256": "655e5ca29aef43ccfa48856ecdf0b4da21f346f6d7602e2c1c89c93ee13dbdbc",
+      "logSha256": "f93294385c275d7286fc1e876f6747085c575bc869420e1b3f4f8d98f8a0ccfb"
+    }
+  ],
+  "positivePassed": true,
+  "positiveLog": "bundled-restored.log",
+  "positiveSha256": "7e250a541d4571a4db067ba5ee7e9dec296d04941f580ead02f2757f7f76db31",
+  "completed": "2026-11-26T10:13:20.6417589-06:00"
+}

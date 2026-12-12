@@ -1,0 +1,37 @@
+{
+  "stage": "Green",
+  "started": "2026-11-26T07:16:10.0599351-06:00",
+  "gitBase": "e066c7325f3ad3c9a14c1310fbeba0c8b531edda",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Reopening_a_root_updates_its_live_kind_without_replacing_the_row",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T071506-explorer-root-kind",
+    "--logger",
+    "trx;LogFileName=green.trx"
+  ],
+  "files": [
+    {
+      "sha256": "385e7c6b308f4f7e4416325f21a9932fab30dd7f2fda377c10f77b99833fe923",
+      "path": "tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs"
+    },
+    {
+      "sha256": "2842a88e2c10855abaa53bed0955bbea40ed6ec14e275dde88d8e132dac364f2",
+      "path": "src/RetroIde.Workbench/ExplorerViewModel.cs"
+    },
+    {
+      "sha256": "42d2a0b74a7165f60a5769cbea53fcb57ad7a9b05601db7f37aab8b4e27a0e62",
+      "path": "src/RetroIde.Workbench/ExplorerTreeNode.cs"
+    }
+  ],
+  "completed": "2026-11-26T07:16:16.0190730-06:00",
+  "exitCode": 0,
+  "trxId": "4167cea1-3947-4b3e-9a4b-703b51a357e6",
+  "trxSha256": "f6dcbde62e83f9110abe4b3d552f5924e9a266f24468bd3f16ceaf1712645eb7"
+}

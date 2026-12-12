@@ -1,0 +1,40 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-changes",
+  "covers": [
+    "targeted create rename and delete refresh",
+    "collapsed branch lazy refresh",
+    "unavailable root isolation"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:31:02.5876839-06:00",
+  "finished": "2026-11-26T10:31:10.0361329-06:00",
+  "recordedAt": "2026-11-26T10:31:14.9832540-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "1d5735e9edffeab62ae5cea796d16771b7357495",
+  "testCommit": "c435f498a88ba1b97473c2fd80bdaee1a879fb26",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.cs",
+  "testSha256": "85a3048de4cc4e1483e3a8ac4ccf6df7b5dc1a3aabd7c9c3498bea1c67948f8a",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.Live.cs",
+  "sourceFileSha256": "bd074bea1e0db12f9dfbdbd65bf1413e5fd6d47c31f0a3c66d0d1291dda1e628",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerWatcherContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-external-changes",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "534feba8-4ab8-4d9e-bf65-3c98a4082aca",
+  "trx": "workbench-red.trx",
+  "trxSha256": "0cafe5342db0e0c57a61570ca3ac7eaea67b21c70d3057c482a6818c8d78c9ae",
+  "passed": 6,
+  "failed": 1,
+  "failure": "The live workbench does not expose the Project Explorer for external change monitoring."
+}

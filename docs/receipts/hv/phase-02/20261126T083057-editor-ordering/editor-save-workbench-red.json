@@ -1,0 +1,21 @@
+{
+  "sequence": "Unchanged shared assertions bound to the live workbench before production correction",
+  "captured": "2026-11-26T08:36:40.0139698-06:00",
+  "finished": "2026-11-26T08:33:42.0344881-06:00",
+  "mockRunId": "ff495498-d337-49d9-be2f-ce82e9ed716f",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.cs",
+  "testSha256": "4983c6816d3f72eec733c96df88af8046f5a609cf9d9c3e7ecfe30c90d0bd92a",
+  "binding": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.Live.cs",
+  "bindingSha256": "69ba80acf22b1cd05b081396091539701fee8206f712c93fc5131bbe22de33ca",
+  "source": "src/RetroIde.Application/Workspaces/ExplorerFeatures.cs",
+  "sourceSha256": "1d0ef29d1bca7681b119a4f7c5ac9b5c55458c78da5c35037e4d2734080b5580",
+  "productionBaseline": "docs/receipts/hv/phase-02/20261126T071706-evidence/source.json",
+  "productionBaselineSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+  "expectation": "save_failed",
+  "actual": "stale_revision",
+  "passed": 2,
+  "failed": 1,
+  "runId": "755bc20f-9aa4-456c-b802-99b6bc90e67e",
+  "trx": "editor-save-workbench-red.trx",
+  "trxSha256": "7e47f17b0b9836e24dbd086e04a0d628cddd288ea243d0177d8d40622cb2b409"
+}

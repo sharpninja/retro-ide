@@ -1,0 +1,41 @@
+{
+  "gate": "Reference",
+  "criterion": "TEST-RETRO-008#ac-test-pack-validation",
+  "covers": [
+    "malformed patterns",
+    "pack path containment",
+    "complete bundled coverage",
+    "incompatible message arguments and invalid resource types"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:08:22.3169012-06:00",
+  "finished": "2026-11-26T10:08:28.2326675-06:00",
+  "recordedAt": "2026-11-26T10:08:32.8232481-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "35fe655e07ea5225beeb81f78e628ddb071337fa",
+  "testCommit": "d9d97a6b8a51b5dbf40d20e4a62669abbe697b4f",
+  "test": "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.cs",
+  "testSha256": "f025ca24e16b256040b3de43b7feb274b8d92782622a1826dedc0a3e6900f93c",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.cs",
+  "sourceFileSha256": "f025ca24e16b256040b3de43b7feb274b8d92782622a1826dedc0a3e6900f93c",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02PackValidationContractTests.Reference_rejects_invalid_packs_and_incomplete_bundled_coverage",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/pack-validation",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ],
+  "runId": "2dc7b39a-a961-4e2f-bf9f-fee5f15c692a",
+  "trx": "reference.trx",
+  "trxSha256": "daf2a3c2659fcc69003b5f0360baca39c0fef7b55aa421f7fed4b129d3e549bc",
+  "passed": 6,
+  "failed": 0,
+  "failure": null
+}

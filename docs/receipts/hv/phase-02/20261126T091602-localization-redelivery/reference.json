@@ -1,0 +1,40 @@
+{
+  "gate": "Reference",
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T09:16:02.6213452-06:00",
+  "finished": "2026-11-26T09:16:07.2105364-06:00",
+  "recordedAt": "2026-11-26T09:16:11.3133179-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "556fe4500b06a5a3cfd768d1b209984bf109b4a4",
+  "testCommit": "a6d5cb999d0a1b2998944fc8b36403960600e062",
+  "test": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.cs",
+  "testSha256": "051073318d9dad0d2b5de976e1bef1870d5e0e3dac1cb07d795e88bf3a09349b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.cs",
+  "sourceFileSha256": "051073318d9dad0d2b5de976e1bef1870d5e0e3dac1cb07d795e88bf3a09349b",
+  "runId": "cf7dd746-5f86-4bc2-97c9-0f4c120d16a5",
+  "trx": "reference.trx",
+  "trxSha256": "9498b69e60ba100c626b302745d46be07aa83ebc1592868f7529b4a8f4b91522",
+  "testRequirements": [
+    "TEST-RETRO-008#ac-test-resource-fallback",
+    "TEST-RETRO-008#ac-test-pack-validation",
+    "TEST-RETRO-008#ac-test-localized-formatting"
+  ],
+  "passed": 5,
+  "failed": 0,
+  "failure": null,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T091602-localization-redelivery",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ]
+}

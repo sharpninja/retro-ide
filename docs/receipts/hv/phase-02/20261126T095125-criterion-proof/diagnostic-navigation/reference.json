@@ -1,0 +1,37 @@
+{
+  "gate": "Reference",
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T09:54:07.2379278-06:00",
+  "finished": "2026-11-26T09:54:16.1587064-06:00",
+  "recordedAt": "2026-11-26T09:54:22.3772135-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "ac61839865b905da7a51ed3cd2e87fa0f0e022a7",
+  "testCommit": "a5e2aa5c55434145e2fb5a858e1206f6e318a31d",
+  "test": "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs",
+  "testSha256": "c8cc796ba7137ba95a911442e8ccf3c2534dcc34c419816b03d56ed02fc47e5b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs",
+  "sourceFileSha256": "c8cc796ba7137ba95a911442e8ccf3c2534dcc34c419816b03d56ed02fc47e5b",
+  "runId": "516f3aee-6617-4358-89f4-8d02a9d9e621",
+  "trx": "reference.trx",
+  "trxSha256": "599188d93af04c08b6d8aa538bebfb1f33f2a7d7d16d9cf467e45ae1a61faaa9",
+  "testRequirements": [
+    "TEST-RETRO-011#ac-test-save-source"
+  ],
+  "passed": 4,
+  "failed": 0,
+  "failure": null,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/diagnostic-navigation",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ]
+}

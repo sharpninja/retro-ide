@@ -1,0 +1,184 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a6346759-2746-4580-b0c9-f33b731d54db" name="@LAB-OMARCHY 2026-11-26 09:21:25" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T09:21:25.3666006-06:00" queuing="2026-11-26T09:21:25.3666008-06:00" start="2026-11-26T09:21:23.8713490-06:00" finish="2026-11-26T09:21:26.4295132-06:00" />
+  <TestSettings name="default" id="8fdf148d-5291-448c-af92-e64d58105ad5">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_09_21_25" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="998ecadb-8c54-49b1-bfb9-7f73629286ab" testId="31545360-b42c-a2bb-6a6c-972b67934a22" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;later-edit&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0072106" startTime="2026-11-26T09:21:26.3101308-06:00" endTime="2026-11-26T09:21:26.3173917-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="998ecadb-8c54-49b1-bfb9-7f73629286ab" />
+    <UnitTestResult executionId="1fafe715-d30a-4174-ac16-b3006c24197a" testId="a0812bf8-fbcf-aa8e-6d94-fe1f7a17c3e3" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;closed-view&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0129596" startTime="2026-11-26T09:21:26.2913572-06:00" endTime="2026-11-26T09:21:26.3043640-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1fafe715-d30a-4174-ac16-b3006c24197a" />
+    <UnitTestResult executionId="a690e6a6-2153-46e3-a12c-36f3adb9c201" testId="a8cdf082-7d81-2cd9-0e6e-584b24268140" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;skip-english&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0002776" startTime="2026-11-26T09:21:25.2585110-06:00" endTime="2026-11-26T09:21:25.2588389-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a690e6a6-2153-46e3-a12c-36f3adb9c201" />
+    <UnitTestResult executionId="871eeb5b-822d-48dd-a705-2810b8d6c553" testId="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;wrong-formatting-culture&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0031970" startTime="2026-11-26T09:21:25.2547421-06:00" endTime="2026-11-26T09:21:25.2579745-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="871eeb5b-822d-48dd-a705-2810b8d6c553" />
+    <UnitTestResult executionId="16e941c3-88ba-428e-a0aa-dddbe1f800f0" testId="227e824b-f680-2077-32cf-f34f021f9aae" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;dirty-cleared&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0007438" startTime="2026-11-26T09:21:25.2534957-06:00" endTime="2026-11-26T09:21:25.2542817-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="16e941c3-88ba-428e-a0aa-dddbe1f800f0" />
+    <UnitTestResult executionId="4c1ffaa3-4d78-4ee3-8b42-0a0aa378b216" testId="ea50993f-4a1f-cf53-bb0d-c977afa74d63" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-branch&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0017756" startTime="2026-11-26T09:21:25.2574718-06:00" endTime="2026-11-26T09:21:25.2592810-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c1ffaa3-4d78-4ee3-8b42-0a0aa378b216" />
+    <UnitTestResult executionId="915ed4a2-2a84-4d3f-bb88-537c3e8b341c" testId="54fb46b8-420c-c9b9-2798-c641a46883ed" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;failed-write&quot;, fault: &quot;write-on-failure&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0001348" startTime="2026-11-26T09:21:25.2556061-06:00" endTime="2026-11-26T09:21:25.2557840-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="915ed4a2-2a84-4d3f-bb88-537c3e8b341c" />
+    <UnitTestResult executionId="2b3aedb9-a9a0-445a-9bb7-3571d34214ee" testId="d9f77de2-09c7-2a89-9df0-650d7106ba8d" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;invalid-entry-unreported&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0329255" startTime="2026-11-26T09:21:25.2031304-06:00" endTime="2026-11-26T09:21:25.2482040-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2b3aedb9-a9a0-445a-9bb7-3571d34214ee" />
+    <UnitTestResult executionId="dec9aec3-3884-4ac1-9b44-a380b20aa546" testId="921d3de1-26bf-9396-cd93-0b522fa48b55" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;wrong-recipient&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0006926" startTime="2026-11-26T09:21:25.2545025-06:00" endTime="2026-11-26T09:21:25.2552232-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dec9aec3-3884-4ac1-9b44-a380b20aa546" />
+    <UnitTestResult executionId="abac0349-45a1-4d7d-9e98-8cae30d5a930" testId="83bc5ccf-3de5-5dc4-199e-adeff07177a0" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-image&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000874" startTime="2026-11-26T09:21:25.2544101-06:00" endTime="2026-11-26T09:21:25.2545258-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="abac0349-45a1-4d7d-9e98-8cae30d5a930" />
+    <UnitTestResult executionId="c35b16ad-67b2-4263-a5cd-c3bc99ba0e93" testId="2b2a12bc-1cc4-b34d-5742-3f5e047d1449" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-document&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0009891" startTime="2026-11-26T09:21:25.2595558-06:00" endTime="2026-11-26T09:21:25.2605762-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c35b16ad-67b2-4263-a5cd-c3bc99ba0e93" />
+    <UnitTestResult executionId="1d3b3e68-2262-4f25-b241-8345fce73ba1" testId="5ac56ac1-25ae-2374-96de-965642b6a1be" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0429389" startTime="2026-11-26T09:21:25.2031362-06:00" endTime="2026-11-26T09:21:25.2570939-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d3b3e68-2262-4f25-b241-8345fce73ba1" />
+    <UnitTestResult executionId="e2c0bbfb-7c45-4dfe-b153-f9e6f536fe02" testId="0a102940-f13b-997c-706f-1e0bfddb3b16" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;failed-write&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.2009043" startTime="2026-11-26T09:21:25.4582403-06:00" endTime="2026-11-26T09:21:25.6605848-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e2c0bbfb-7c45-4dfe-b153-f9e6f536fe02" />
+    <UnitTestResult executionId="4da37ee7-b1a6-4b72-86d1-9911e37e35a1" testId="d5c04038-3403-b5d6-9115-e67efcf859f0" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;closed-view&quot;, fault: &quot;late-delivery&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0002277" startTime="2026-11-26T09:21:25.2560964-06:00" endTime="2026-11-26T09:21:25.2563530-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4da37ee7-b1a6-4b72-86d1-9911e37e35a1" />
+    <UnitTestResult executionId="53900e45-e547-4829-8bb8-c0a9baada232" testId="85f92798-6ac6-cff1-ebf5-eb48ecad64a9" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-document&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0023688" startTime="2026-11-26T09:21:25.2609331-06:00" endTime="2026-11-26T09:21:25.2633481-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53900e45-e547-4829-8bb8-c0a9baada232" />
+    <UnitTestResult executionId="5ab55bc8-e535-4055-b162-e74fd5314b42" testId="9df04901-d27f-daee-7729-68b618378770" testName="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;wrong-file&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0310274" startTime="2026-11-26T09:21:25.2031308-06:00" endTime="2026-11-26T09:21:25.2482000-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5ab55bc8-e535-4055-b162-e74fd5314b42" />
+    <UnitTestResult executionId="3cf040a0-55b2-4512-bae5-fc71ff935e53" testId="01511126-5a15-020b-92ee-35ad9a15b3ff" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-text&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0004699" startTime="2026-11-26T09:21:25.2534979-06:00" endTime="2026-11-26T09:21:25.2540422-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3cf040a0-55b2-4512-bae5-fc71ff935e53" />
+    <UnitTestResult executionId="2f9565ae-9ae6-4754-bf28-a7e4a89f3e8d" testId="36b24052-5555-bd69-4a16-41a7e0bc35ee" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench" computerName="LAB-OMARCHY" duration="00:00:00.6161846" startTime="2026-11-26T09:21:25.6715077-06:00" endTime="2026-11-26T09:21:26.2877446-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f9565ae-9ae6-4754-bf28-a7e4a89f3e8d" />
+    <UnitTestResult executionId="9d8f3363-eef4-42b9-a4f1-83ac85fba9c8" testId="9e53e550-1823-649f-b2c4-2e8c654abfb2" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract" computerName="LAB-OMARCHY" duration="00:00:00.1014335" startTime="2026-11-26T09:21:25.2594156-06:00" endTime="2026-11-26T09:21:25.3608964-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d8f3363-eef4-42b9-a4f1-83ac85fba9c8" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;failed-write&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="0a102940-f13b-997c-706f-1e0bfddb3b16">
+      <Execution id="e2c0bbfb-7c45-4dfe-b153-f9e6f536fe02" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_workbench" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;wrong-formatting-culture&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa">
+      <Execution id="871eeb5b-822d-48dd-a705-2810b8d6c553" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;closed-view&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="a0812bf8-fbcf-aa8e-6d94-fe1f7a17c3e3">
+      <Execution id="1fafe715-d30a-4174-ac16-b3006c24197a" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_workbench" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-document&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2b2a12bc-1cc4-b34d-5742-3f5e047d1449">
+      <Execution id="c35b16ad-67b2-4263-a5cd-c3bc99ba0e93" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;failed-write&quot;, fault: &quot;write-on-failure&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="54fb46b8-420c-c9b9-2798-c641a46883ed">
+      <Execution id="915ed4a2-2a84-4d3f-bb88-537c3e8b341c" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_mock" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;wrong-file&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="9df04901-d27f-daee-7729-68b618378770">
+      <Execution id="5ab55bc8-e535-4055-b162-e74fd5314b42" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_mock" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;skip-english&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="a8cdf082-7d81-2cd9-0e6e-584b24268140">
+      <Execution id="a690e6a6-2153-46e3-a12c-36f3adb9c201" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;invalid-entry-unreported&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="d9f77de2-09c7-2a89-9df0-650d7106ba8d">
+      <Execution id="2b3aedb9-a9a0-445a-9bb7-3571d34214ee" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;dirty-cleared&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="227e824b-f680-2077-32cf-f34f021f9aae">
+      <Execution id="16e941c3-88ba-428e-a0aa-dddbe1f800f0" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_mock" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-branch&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="ea50993f-4a1f-cf53-bb0d-c977afa74d63">
+      <Execution id="4c1ffaa3-4d78-4ee3-8b42-0a0aa378b216" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-image&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="83bc5ccf-3de5-5dc4-199e-adeff07177a0">
+      <Execution id="abac0349-45a1-4d7d-9e98-8cae30d5a930" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;closed-view&quot;, fault: &quot;late-delivery&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="d5c04038-3403-b5d6-9115-e67efcf859f0">
+      <Execution id="4da37ee7-b1a6-4b72-86d1-9911e37e35a1" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_mock" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-document&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="85f92798-6ac6-cff1-ebf5-eb48ecad64a9">
+      <Execution id="53900e45-e547-4829-8bb8-c0a9baada232" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-text&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="01511126-5a15-020b-92ee-35ad9a15b3ff">
+      <Execution id="3cf040a0-55b2-4512-bae5-fc71ff935e53" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_workbench(scenario: &quot;later-edit&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="31545360-b42c-a2bb-6a6c-972b67934a22">
+      <Execution id="998ecadb-8c54-49b1-bfb9-7f73629286ab" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_workbench" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="9e53e550-1823-649f-b2c4-2e8c654abfb2">
+      <Execution id="9d8f3363-eef4-42b9-a4f1-83ac85fba9c8" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Workbench_catalog_applies_the_typed_resource_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorSaveContractTests.Save_contract_mock(scenario: &quot;later-edit&quot;, fault: &quot;wrong-recipient&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="921d3de1-26bf-9396-cd93-0b522fa48b55">
+      <Execution id="dec9aec3-3884-4ac1-9b44-a380b20aa546" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorSaveContractTests" name="Save_contract_mock" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="36b24052-5555-bd69-4a16-41a7e0bc35ee">
+      <Execution id="2f9565ae-9ae6-4754-bf28-a7e4a89f3e8d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Routes_mixed_roots_and_same_name_documents_through_the_workbench" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="5ac56ac1-25ae-2374-96de-965642b6a1be">
+      <Execution id="1d3b3e68-2262-4f25-b241-8345fce73ba1" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="31545360-b42c-a2bb-6a6c-972b67934a22" executionId="998ecadb-8c54-49b1-bfb9-7f73629286ab" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0812bf8-fbcf-aa8e-6d94-fe1f7a17c3e3" executionId="1fafe715-d30a-4174-ac16-b3006c24197a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8cdf082-7d81-2cd9-0e6e-584b24268140" executionId="a690e6a6-2153-46e3-a12c-36f3adb9c201" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa" executionId="871eeb5b-822d-48dd-a705-2810b8d6c553" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="227e824b-f680-2077-32cf-f34f021f9aae" executionId="16e941c3-88ba-428e-a0aa-dddbe1f800f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ea50993f-4a1f-cf53-bb0d-c977afa74d63" executionId="4c1ffaa3-4d78-4ee3-8b42-0a0aa378b216" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="54fb46b8-420c-c9b9-2798-c641a46883ed" executionId="915ed4a2-2a84-4d3f-bb88-537c3e8b341c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9f77de2-09c7-2a89-9df0-650d7106ba8d" executionId="2b3aedb9-a9a0-445a-9bb7-3571d34214ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="921d3de1-26bf-9396-cd93-0b522fa48b55" executionId="dec9aec3-3884-4ac1-9b44-a380b20aa546" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83bc5ccf-3de5-5dc4-199e-adeff07177a0" executionId="abac0349-45a1-4d7d-9e98-8cae30d5a930" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2b2a12bc-1cc4-b34d-5742-3f5e047d1449" executionId="c35b16ad-67b2-4263-a5cd-c3bc99ba0e93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5ac56ac1-25ae-2374-96de-965642b6a1be" executionId="1d3b3e68-2262-4f25-b241-8345fce73ba1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0a102940-f13b-997c-706f-1e0bfddb3b16" executionId="e2c0bbfb-7c45-4dfe-b153-f9e6f536fe02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d5c04038-3403-b5d6-9115-e67efcf859f0" executionId="4da37ee7-b1a6-4b72-86d1-9911e37e35a1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="85f92798-6ac6-cff1-ebf5-eb48ecad64a9" executionId="53900e45-e547-4829-8bb8-c0a9baada232" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9df04901-d27f-daee-7729-68b618378770" executionId="5ab55bc8-e535-4055-b162-e74fd5314b42" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01511126-5a15-020b-92ee-35ad9a15b3ff" executionId="3cf040a0-55b2-4512-bae5-fc71ff935e53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36b24052-5555-bd69-4a16-41a7e0bc35ee" executionId="2f9565ae-9ae6-4754-bf28-a7e4a89f3e8d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e53e550-1823-649f-b2c4-2e8c654abfb2" executionId="9d8f3363-eef4-42b9-a4f1-83ac85fba9c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="19" executed="19" passed="19" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.28]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.58]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.83]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_list_roots actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=90d489de-ec44-4ad5-aed9-65ea6e644359 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=21bb21b2-8925-4540-8393-05f7d1047efc outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=bf2b55c5-6c2b-4490-ba8b-14f213638a0a outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_list_roots actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=90b262d7-28f9-4368-9ea2-7532eca16f81 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=0ff25311-aec1-4afc-aa48-668a9207eea5 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=4504dd3b-7f99-423c-8cf9-be46628a0341 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_list_roots actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=85213fd6-d835-4fb0-ad4a-cb99f0eacf6d outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_list_children actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=34a80dc7-ee95-4895-802b-819151c40825 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_list_children actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=ec3bbed5-d5c8-49ba-a630-036200304cf6 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=fddda5f0-e9b7-49aa-a444-5b31b9885db4 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=bf0c030d-43ce-4f66-b1e6-f3a4bd7151be outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=ad02f75e-97ec-408a-bec7-a82744df38ea outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=b184e5bb-bf66-4372-af07-778f3b0a1ebe outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=e4b7eca6-32f2-4d2b-820d-ff16260b04dd outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=f9e2e7a6-5b1a-4ec0-8ced-b72ba5f4c83f outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=a7565444-ac87-4144-bf51-cd042ecbec71 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=aa3a961c-83cb-48d4-b0de-52d2429bf5db outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=3d27cb4c-c68e-43f9-b88a-7ba8af34cfa5 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=1fbc41d0-b6f7-4efd-9c07-fc5949dbcdf2 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=34dabfe4-0c64-4bb2-a0e9-9d29b70fbc64 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=explorer-routing-contract workspace=b472374c-ce97-4646-9a23-79865d3aa7c7 view=0e989fc6-f43a-47c6-b326-e9a5ed59a17c operation=83b29d26-1bd4-455c-874c-b3c3e68384e0 outcome=ok
+[xUnit.net 00:00:02.03]   Finished:    RetroIde.IntegrationTests (ID = 'a1ddfa2f896eaaea89f982523e7341dbe956083778b116d532b596a8f95af2d4')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

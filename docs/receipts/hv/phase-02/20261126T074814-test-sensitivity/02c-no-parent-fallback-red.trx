@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="213e4a27-ab64-4163-8f81-cf4f23b4c01c" name="@LAB-OMARCHY 2026-11-26 07:49:17" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:49:17.2851252-06:00" queuing="2026-11-26T07:49:17.2851253-06:00" start="2026-11-26T07:49:15.7342053-06:00" finish="2026-11-26T07:49:17.2929956-06:00" />
+  <TestSettings name="default" id="c75dec36-74f1-48e5-ac76-48ab51a3c16a">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_49_17" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="31dd6492-13ee-4080-9bda-20cf4781c617" testId="2c190ab9-9cc6-e650-5990-f88427bc3ff3" testName="RetroIde.IntegrationTests.LocalizationWorkflowTests.Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries" computerName="LAB-OMARCHY" duration="00:00:00.0773219" startTime="2026-11-26T07:49:17.0373647-06:00" endTime="2026-11-26T07:49:17.1370423-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="31dd6492-13ee-4080-9bda-20cf4781c617">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+                  ↓ (pos 7)
+Expected: "Parent français"
+Actual:   "Parent default"
+                  ↑ (pos 7)</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.LocalizationWorkflowTests.Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries() in /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs:line 50
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.LocalizationWorkflowTests.Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries" storage="/tmp/retroide-test-sensitivity-ff8jfx/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2c190ab9-9cc6-e650-5990-f88427bc3ff3">
+      <Execution id="31dd6492-13ee-4080-9bda-20cf4781c617" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.LocalizationWorkflowTests" name="Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2c190ab9-9cc6-e650-5990-f88427bc3ff3" executionId="31dd6492-13ee-4080-9bda-20cf4781c617" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.25]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.54]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.77]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:00.96]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.96]                         ↓ (pos 7)
+[xUnit.net 00:00:00.96]       Expected: "Parent français"
+[xUnit.net 00:00:00.96]       Actual:   "Parent default"
+[xUnit.net 00:00:00.96]                         ↑ (pos 7)
+[xUnit.net 00:00:00.96]       Stack Trace:
+[xUnit.net 00:00:00.96]         /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs(50,0): at RetroIde.IntegrationTests.LocalizationWorkflowTests.Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries()
+[xUnit.net 00:00:00.96]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.96]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.98]   Finished:    RetroIde.IntegrationTests (ID = '062dd1dae7247bcab10282aad5c15f7a2e96b4d966d8e9876c2cc318e150b644')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T07:49:17.1463345-06:00">
+        <Text>[xUnit.net 00:00:00.96]     RetroIde.IntegrationTests.LocalizationWorkflowTests.Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

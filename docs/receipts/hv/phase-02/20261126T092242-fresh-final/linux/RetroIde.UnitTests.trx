@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="62ff850f-de65-4a68-b267-352fa6010624" name="@LAB-OMARCHY 2026-11-26 09:22:48" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T09:22:48.8645585-06:00" queuing="2026-11-26T09:22:48.8645586-06:00" start="2026-11-26T09:22:47.4152459-06:00" finish="2026-11-26T09:22:48.8731556-06:00" />
+  <TestSettings name="default" id="0a2495ea-11c3-419c-a098-a949cef93136">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_09_22_48" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="1b5ac695-7d41-46d4-a373-5123f111e541" testId="ae459d1a-3ea5-370d-a8e5-3cf8623b53db" testName="RetroIde.UnitTests.ViewModelContextContractTests.Public_schema_and_snapshot_share_an_exact_allowlist" computerName="LAB-OMARCHY" duration="00:00:00.0220038" startTime="2026-11-26T09:22:48.6911992-06:00" endTime="2026-11-26T09:22:48.7133326-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1b5ac695-7d41-46d4-a373-5123f111e541" />
+    <UnitTestResult executionId="adab2b80-4e05-4b5f-890e-e365bf1f3258" testId="87d9f9ba-d97a-78d8-ffca-2421ee529cf5" testName="RetroIde.UnitTests.ViewModelContextContractTests.Every_feature_has_a_unique_tool_and_context_contract" computerName="LAB-OMARCHY" duration="00:00:00.0855131" startTime="2026-11-26T09:22:48.5898180-06:00" endTime="2026-11-26T09:22:48.6847222-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="adab2b80-4e05-4b5f-890e-e365bf1f3258" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.UnitTests.ViewModelContextContractTests.Every_feature_has_a_unique_tool_and_context_contract" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.unittests/bin/release/net10.0/retroide.unittests.dll" id="87d9f9ba-d97a-78d8-ffca-2421ee529cf5">
+      <Execution id="adab2b80-4e05-4b5f-890e-e365bf1f3258" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.UnitTests/bin/Release/net10.0/RetroIde.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.UnitTests.ViewModelContextContractTests" name="Every_feature_has_a_unique_tool_and_context_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.UnitTests.ViewModelContextContractTests.Public_schema_and_snapshot_share_an_exact_allowlist" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.unittests/bin/release/net10.0/retroide.unittests.dll" id="ae459d1a-3ea5-370d-a8e5-3cf8623b53db">
+      <Execution id="1b5ac695-7d41-46d4-a373-5123f111e541" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.UnitTests/bin/Release/net10.0/RetroIde.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.UnitTests.ViewModelContextContractTests" name="Public_schema_and_snapshot_share_an_exact_allowlist" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ae459d1a-3ea5-370d-a8e5-3cf8623b53db" executionId="1b5ac695-7d41-46d4-a373-5123f111e541" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="87d9f9ba-d97a-78d8-ffca-2421ee529cf5" executionId="adab2b80-4e05-4b5f-890e-e365bf1f3258" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="2" executed="2" passed="2" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.24]   Discovering: RetroIde.UnitTests
+[xUnit.net 00:00:00.48]   Discovered:  RetroIde.UnitTests
+[xUnit.net 00:00:00.70]   Starting:    RetroIde.UnitTests
+[xUnit.net 00:00:00.91]   Finished:    RetroIde.UnitTests (ID = 'c67d55f7272ba51983a5972706cfc99c232f0ba21446b44fa8e0949326511523')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

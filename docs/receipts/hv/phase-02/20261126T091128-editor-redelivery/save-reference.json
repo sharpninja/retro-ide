@@ -1,0 +1,35 @@
+{
+  "stage": "Editor Save reference cases before renewed Phase 02 delivery",
+  "started": "2026-11-26T09:11:28.0740219-06:00",
+  "finished": "2026-11-26T09:11:33.3452689-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "5602d82548d8b79598dcce41d428a82a85e3ef2f",
+  "testCommit": "556fe4500b06a5a3cfd768d1b209984bf109b4a4",
+  "archiveSha256": "269f4219f6ccf46fd8777d4a5ecb0e86b9103fda8986119fb0e2c1458557b5d2",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.cs",
+  "testSha256": "4983c6816d3f72eec733c96df88af8046f5a609cf9d9c3e7ecfe30c90d0bd92a",
+  "previousMockRunId": "ff495498-d337-49d9-be2f-ce82e9ed716f",
+  "runId": "6336f8da-433b-4218-bb26-4782d51c0d9c",
+  "testRequirements": [
+    "TEST-RETRO-007#ac-test-controller-ownership",
+    "TEST-RETRO-011#ac-test-save-source"
+  ],
+  "passed": 5,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorSaveContractTests.Save_contract_mock",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T091128-editor-redelivery",
+    "--logger",
+    "trx;LogFileName=save-reference.trx"
+  ],
+  "trx": "save-reference.trx",
+  "trxSha256": "c8c42e6347ae4b5b3987777606df8df7b3dd6864b0790a3970eb13e5109d832a"
+}

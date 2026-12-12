@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="7a53b370-0cf3-48a5-abb7-b6c31788d06f" name="@LAB-OMARCHY 2026-11-26 07:51:13" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:51:13.6443912-06:00" queuing="2026-11-26T07:51:13.6443913-06:00" start="2026-11-26T07:51:11.5957088-06:00" finish="2026-11-26T07:51:13.6528386-06:00" />
+  <TestSettings name="default" id="d037f91b-f1cf-4dee-9775-851b8d7da56a">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_51_13" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="93faf917-b569-4025-947d-77d5e1c31dcc" testId="95f0da1f-d6ed-1a99-2f65-e6e54628f6f0" testName="RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped" computerName="LAB-OMARCHY" duration="00:00:00.0789608" startTime="2026-11-26T07:51:13.3730256-06:00" endTime="2026-11-26T07:51:13.4763157-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="93faf917-b569-4025-947d-77d5e1c31dcc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Contains() Failure: Filter not matched in collection
+Collection: [Diagnostic { Locale = fr, Kind = text, Slug = message.summary, Code = format_failed }]</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped() in /tmp/retroide-test-sensitivity-3yNSde/tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs:line 116
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped" storage="/tmp/retroide-test-sensitivity-3ynsde/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="95f0da1f-d6ed-1a99-2f65-e6e54628f6f0">
+      <Execution id="93faf917-b569-4025-947d-77d5e1c31dcc" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-3yNSde/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.LocalizationWorkflowTests" name="Translations_that_change_argument_names_or_types_are_skipped" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="95f0da1f-d6ed-1a99-2f65-e6e54628f6f0" executionId="93faf917-b569-4025-947d-77d5e1c31dcc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.42]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.73]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.97]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:01.18]       Assert.Contains() Failure: Filter not matched in collection
+[xUnit.net 00:00:01.18]       Collection: [Diagnostic { Locale = fr, Kind = text, Slug = message.summary, Code = format_failed }]
+[xUnit.net 00:00:01.18]       Stack Trace:
+[xUnit.net 00:00:01.18]         /tmp/retroide-test-sensitivity-3yNSde/tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs(116,0): at RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped()
+[xUnit.net 00:00:01.18]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:01.18]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:01.19]   Finished:    RetroIde.IntegrationTests (ID = '686c49c53ce1a1f6428e0fb08f6a93e55ff459bfca0cfd0d95b1fabf67820d8b')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T07:51:13.4867456-06:00">
+        <Text>[xUnit.net 00:00:01.18]     RetroIde.IntegrationTests.LocalizationWorkflowTests.Translations_that_change_argument_names_or_types_are_skipped [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

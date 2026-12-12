@@ -1,0 +1,58 @@
+{
+  "confirmedAt": "2026-11-26T09:18:22.8160559-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "preDeliveryCommit": "9281e43be89399c9b96f67e21b9313b22d174d72",
+  "sourceArchiveSha256": "269f4219f6ccf46fd8777d4a5ecb0e86b9103fda8986119fb0e2c1458557b5d2",
+  "portedCandidateSha256": "ce068fa0ecbe0865748ece46eb189771b27f154ac5db34266936564c2b0fb17a",
+  "portedCandidateFiles": 78,
+  "testFirstGates": [
+    {
+      "record": "docs/receipts/hv/phase-02/20261126T090636-explorer-routing/mock.json",
+      "sha256": "0c447e8501b2c7c1f7d85455f15f9bc51d983b4de2544844b5b7a2d61e206586",
+      "runId": "8e39e47f-50e6-43c2-b4c9-ca8f3f1837cf"
+    },
+    {
+      "record": "docs/receipts/hv/phase-02/20261126T090636-explorer-routing/workbench-red.json",
+      "sha256": "fedbe6d0b9a8b443410a302de750f9786d859e42a39a40c76dbff40d9cf72028",
+      "runId": "5943c327-e5a8-4223-b0a5-e2c01d87b284"
+    },
+    {
+      "record": "docs/receipts/hv/phase-02/20261126T091128-editor-redelivery/save-reference.json",
+      "sha256": "9f701be9c2ddbbc60a0f614b5ff05ea38367128adcabe826500afeba00db42b1",
+      "runId": "6336f8da-433b-4218-bb26-4782d51c0d9c"
+    },
+    {
+      "record": "docs/receipts/hv/phase-02/20261126T091602-localization-redelivery/reference.json",
+      "sha256": "52d3063ddda50c51918cde3ca9633c95329ccf8748367a54e53501e1fb423c23",
+      "runId": "cf7dd746-5f86-4bc2-97c9-0f4c120d16a5"
+    },
+    {
+      "record": "docs/receipts/hv/phase-02/20261126T091602-localization-redelivery/workbench-red.json",
+      "sha256": "ff35f93ee4d0c9222643adc155a1b0afbc3d6ca40dcf3a6841741e07bce9e118",
+      "runId": "02c072e9-4f32-4965-a979-12416ac03670"
+    }
+  ],
+  "testHashes": [
+    {
+      "path": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.cs",
+      "sha256": "27c94c56c554662d79ba9a359ed8267847509895bffda8c90eb36f11e47c9c08"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs",
+      "sha256": "d94868d49d3adfa7a4123305d016190d839498b3f790468a0b18a1c4757fadff"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.cs",
+      "sha256": "4983c6816d3f72eec733c96df88af8046f5a609cf9d9c3e7ecfe30c90d0bd92a"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.cs",
+      "sha256": "051073318d9dad0d2b5de976e1bef1870d5e0e3dac1cb07d795e88bf3a09349b"
+    },
+    {
+      "path": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.Live.cs",
+      "sha256": "05476458f432037703d88c8b29f65b69629d56057773fda4c80f89d4696722ac"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02a-no-watcher",
+  "test": "External_changes_refresh_only_affected_expanded_branches",
+  "productionPath": "src/RetroIde.Application/Workspaces/WorkspaceWatchSet.cs",
+  "removedBehavior": "watcher.EnableRaisingEvents = true;\n                _watcher = watcher;",
+  "replacement": "watcher.EnableRaisingEvents = false;\n                _watcher = watcher;",
+  "testSha256": "385e7c6b308f4f7e4416325f21a9932fab30dd7f2fda377c10f77b99833fe923",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "93fea3613531a3ba2d818269b5707e0f1bafed60338f5c059f1945d56f7f857a",
+      "started": "2026-11-26T07:48:26.2900098-06:00",
+      "completed": "2026-11-26T07:48:43.0025503-06:00",
+      "runId": "fc83f395-190e-46a4-9796-ab0d99debedf",
+      "result": "failed",
+      "runtimeFile": "02a-no-watcher-red.trx",
+      "trxSha256": "f27c2bb140eb569a467ad96918fff066d11e350dea6bd723384e4f199c523ed5"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "b2ab6fc920411b87de0ffaa965154d172cb4c45ad02f362a51072ea8f197ed37",
+      "started": "2026-11-26T07:48:43.0033920-06:00",
+      "completed": "2026-11-26T07:48:48.5308315-06:00",
+      "runId": "7a706f8d-a3c2-4ea9-82e8-e89048a3b4dc",
+      "result": "passed",
+      "runtimeFile": "02a-no-watcher-green.trx",
+      "trxSha256": "4831192359eec08113ce8f4ce99fa69a0de736a2e88456c4c4fee9dca2877a58"
+    }
+  ]
+}

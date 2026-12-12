@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="06969153-9b5e-42b7-b090-db0227418ddd" name="@LAB-OMARCHY 2026-11-26 09:20:35" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T09:20:35.6499741-06:00" queuing="2026-11-26T09:20:35.6499742-06:00" start="2026-11-26T09:20:33.7356003-06:00" finish="2026-11-26T09:20:36.0742532-06:00" />
+  <TestSettings name="default" id="3ed2636d-9f7c-46e6-a79d-3be3b5bb8283">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_09_20_35" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="c65ef6aa-7712-48a9-91f5-f912d20ca3d6" testId="7579efa2-3816-7096-167f-dfc5844e9289" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-document&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0557412" startTime="2026-11-26T09:20:35.0307107-06:00" endTime="2026-11-26T09:20:35.0969147-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c65ef6aa-7712-48a9-91f5-f912d20ca3d6" />
+    <UnitTestResult executionId="a827797b-e48d-4f9e-9bc7-7051faebbe63" testId="40a86e3a-bd4d-60cc-607f-89d8487b299a" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-branch&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0016640" startTime="2026-11-26T09:20:35.1042044-06:00" endTime="2026-11-26T09:20:35.1059469-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a827797b-e48d-4f9e-9bc7-7051faebbe63" />
+    <UnitTestResult executionId="32a69b6b-2e5c-4b15-9586-e9b0469e89db" testId="3c210052-83b9-4e50-fc8e-38978a6dbd74" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0006926" startTime="2026-11-26T09:20:35.1076966-06:00" endTime="2026-11-26T09:20:35.1084107-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="32a69b6b-2e5c-4b15-9586-e9b0469e89db" />
+    <UnitTestResult executionId="e0bab5ba-587d-4c04-9ed2-853b1c59c67d" testId="a8754059-cf76-e96a-8e38-123f505320cb" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench" computerName="LAB-OMARCHY" duration="00:00:00.5688960" startTime="2026-11-26T09:20:35.3783263-06:00" endTime="2026-11-26T09:20:35.9688184-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e0bab5ba-587d-4c04-9ed2-853b1c59c67d">
+      <Output>
+        <ErrorInfo>
+          <Message>The live workbench did not advertise workspace_list_roots.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.WorkbenchExplorerPort.InvokeAsync(String name, IReadOnlyDictionary`2 arguments) in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs:line 93
+   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.WorkbenchExplorerPort.ReadRootsAsync() in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs:line 37
+   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.VerifyMixedRootsAsync(IExplorerPort explorer, ExplorerInputs inputs) in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.cs:line 32
+   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench() in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs:line 31
+   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench() in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs:line 31
+   at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench() in /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs:line 31
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9a87080a-53c5-449f-b472-8a449d264718" testId="4e83646b-3ba0-eb93-26b5-1111b704a799" testName="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-document&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0010611" startTime="2026-11-26T09:20:35.1062962-06:00" endTime="2026-11-26T09:20:35.1073861-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a87080a-53c5-449f-b472-8a449d264718" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="3c210052-83b9-4e50-fc8e-38978a6dbd74">
+      <Execution id="32a69b6b-2e5c-4b15-9586-e9b0469e89db" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-branch&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="40a86e3a-bd4d-60cc-607f-89d8487b299a">
+      <Execution id="a827797b-e48d-4f9e-9bc7-7051faebbe63" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;duplicate-document&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="7579efa2-3816-7096-167f-dfc5844e9289">
+      <Execution id="c65ef6aa-7712-48a9-91f5-f912d20ca3d6" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault(fault: &quot;wrong-document&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="4e83646b-3ba0-eb93-26b5-1111b704a799">
+      <Execution id="9a87080a-53c5-449f-b472-8a449d264718" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Scripted_routing_accepts_the_contract_and_rejects_the_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="a8754059-cf76-e96a-8e38-123f505320cb">
+      <Execution id="e0bab5ba-587d-4c04-9ed2-853b1c59c67d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests" name="Routes_mixed_roots_and_same_name_documents_through_the_workbench" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="7579efa2-3816-7096-167f-dfc5844e9289" executionId="c65ef6aa-7712-48a9-91f5-f912d20ca3d6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="40a86e3a-bd4d-60cc-607f-89d8487b299a" executionId="a827797b-e48d-4f9e-9bc7-7051faebbe63" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c210052-83b9-4e50-fc8e-38978a6dbd74" executionId="32a69b6b-2e5c-4b15-9586-e9b0469e89db" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8754059-cf76-e96a-8e38-123f505320cb" executionId="e0bab5ba-587d-4c04-9ed2-853b1c59c67d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e83646b-3ba0-eb93-26b5-1111b704a799" executionId="9a87080a-53c5-449f-b472-8a449d264718" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="4" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.23]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.54]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.79]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:01.83]       The live workbench did not advertise workspace_list_roots.
+[xUnit.net 00:00:01.83]       Stack Trace:
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs(93,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.WorkbenchExplorerPort.InvokeAsync(String name, IReadOnlyDictionary`2 arguments)
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs(37,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.WorkbenchExplorerPort.ReadRootsAsync()
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.cs(32,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.VerifyMixedRootsAsync(IExplorerPort explorer, ExplorerInputs inputs)
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs(31,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench()
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs(31,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench()
+[xUnit.net 00:00:01.83]         /home/sharpninja/github/retro-ide/.worktrees/phase02-binding-check/tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs(31,0): at RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench()
+[xUnit.net 00:00:01.83]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:01.85]   Finished:    RetroIde.IntegrationTests (ID = '18015f0a5a4d1e1edb06762dcfed05130023396d8c38fb3f14c268f9c2a0745c')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T09:20:35.9779535-06:00">
+        <Text>[xUnit.net 00:00:01.83]     RetroIde.IntegrationTests.Phase02ExplorerRoutingContractTests.Routes_mixed_roots_and_same_name_documents_through_the_workbench [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

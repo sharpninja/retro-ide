@@ -1,0 +1,14 @@
+  RetroIde.AdapterFixture -> /home/sharpninja/github/retro-ide/tests/RetroIde.AdapterFixture/bin/Release/net10.0/RetroIde.AdapterFixture.dll
+  RetroIde.Application -> /home/sharpninja/github/retro-ide/src/RetroIde.Application/bin/Release/net10.0/RetroIde.Application.dll
+  RetroIde.Mcp -> /home/sharpninja/github/retro-ide/src/RetroIde.Mcp/bin/Release/net10.0/RetroIde.Mcp.dll
+  RetroIde.Mcp.Stdio -> /home/sharpninja/github/retro-ide/src/RetroIde.Mcp.Stdio/bin/Release/net10.0/RetroIde.Mcp.Stdio.dll
+  RetroIde.Workbench -> /home/sharpninja/github/retro-ide/src/RetroIde.Workbench/bin/Release/net10.0/RetroIde.Workbench.dll
+  RetroIde.UnitTests -> /home/sharpninja/github/retro-ide/tests/RetroIde.UnitTests/bin/Release/net10.0/RetroIde.UnitTests.dll
+  RetroIde.NativeTests -> /home/sharpninja/github/retro-ide/tests/RetroIde.NativeTests/bin/Release/net10.0/RetroIde.NativeTests.dll
+  RetroIde.IntegrationTests -> /home/sharpninja/github/retro-ide/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.19

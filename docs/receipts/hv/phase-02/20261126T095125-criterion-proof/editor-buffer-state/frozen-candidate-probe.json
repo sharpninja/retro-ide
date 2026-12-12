@@ -1,0 +1,39 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-011#ac-test-buffer-state",
+  "covers": [
+    "independent buffers and undo/redo",
+    "caret and selection through float/redock",
+    "find and replace",
+    "syntax and plain fallback"
+  ],
+  "started": "2026-11-26T10:05:32.3780695-06:00",
+  "finished": "2026-11-26T10:05:44.8790464-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "e4fddced-9836-4dfa-98ba-58be4df3ddc1",
+  "baselineRunId": "4daaac4b-b598-4169-994d-281d99cfa13e",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.cs": "1c7690d0bb6c46bc26b7165a31c1644ba4ea7167d6523c5df04a7cbb2638734b",
+    "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.Live.cs": "54d156ea8fa022d193f16167208eb8f4645398d1d5cd3bfd5938c3b3c181ee83"
+  },
+  "passed": 10,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "947e3a87-0af9-4933-bae6-73665a3860dd",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "7310dcb34e1612af493054e578c77a205ba31845c67ae8711a7fe0dd3d85ae91",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorBufferContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/editor-buffer-state",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

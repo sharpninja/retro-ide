@@ -1,0 +1,40 @@
+{
+  "gate": "Reference",
+  "criterion": "TEST-RETRO-011#ac-test-buffer-state",
+  "covers": [
+    "independent buffers and undo/redo",
+    "caret and selection through float/redock",
+    "find and replace",
+    "syntax and plain fallback"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:02:07.0392813-06:00",
+  "finished": "2026-11-26T10:02:31.1071951-06:00",
+  "recordedAt": "2026-11-26T10:02:36.4417565-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "aef615dd6cc89c1afa94213712d436d7bbe21d6a",
+  "testCommit": "ee33772dc43ed32ab292fb1edfd27c9ce6102ff8",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.cs",
+  "testSha256": "1c7690d0bb6c46bc26b7165a31c1644ba4ea7167d6523c5df04a7cbb2638734b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.cs",
+  "sourceFileSha256": "1c7690d0bb6c46bc26b7165a31c1644ba4ea7167d6523c5df04a7cbb2638734b",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/editor-buffer-state",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ],
+  "runId": "e4fddced-9836-4dfa-98ba-58be4df3ddc1",
+  "trx": "reference.trx",
+  "trxSha256": "f260036a1f3ac1320610400cfed8561e17932063e1235eb4125a91a6b3d2e95d",
+  "passed": 9,
+  "failed": 0,
+  "failure": null
+}

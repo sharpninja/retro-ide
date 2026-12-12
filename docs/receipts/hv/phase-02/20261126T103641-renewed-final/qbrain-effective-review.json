@@ -1,0 +1,2072 @@
+{
+  "capturedAt": "2026-11-26T10:40:15.6150191-06:00",
+  "parent": [
+    null
+  ],
+  "tasks": [
+    {
+      "todoId": "EXEC-TODO-001",
+      "title": "01A - Build and native workbench shell",
+      "status": "Complete",
+      "iterationPhaseId": "PHASE-001",
+      "goal": "Launch the pinned .NET 10 Avalonia and Dock.Avalonia workbench on Windows and Linux.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-001#verify-ac-behavior-desktop-1: Float and redock a real tool window on both hosts.",
+        "TEST-RETRO-001#verify-ac-contract-desktop-1: Workbench is runnable on both platforms and uses a platform-neutral application boundary."
+      ],
+      "requirementIds": [
+        "FR-RETRO-001",
+        "TR-RETRO-DESKTOP-001",
+        "TEST-RETRO-001"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet build RetroIde.sln -c Release",
+          "dotnet test RetroIde.sln -c Release --no-build",
+          "dotnet run --project tests/RetroIde.NativeTests -c Release --no-build -- --remote-control",
+          "Linux platform regression: run the native test on the isolated explicit unused display documented in README.md",
+          "pwsh -File eng/Verify-Phase01Trace.ps1 -QBrainExport docs/requirements/phase-01-test-criteria.yaml"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/RunningAdapterFixture.cs",
+          "tests/RetroIde.IntegrationTests/ShellLifecycleTests.cs",
+          "tests/RetroIde.NativeTests/NativeDockingTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlDockingTests.cs",
+          "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs",
+          "tests/Support/WorkbenchRemoteControl.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "pass",
+        "validationArtifactIds": [
+          "docs/receipts/phase-01-workbench-mcp.md",
+          "docs/architecture/structurizr/versions/implementation-01-workbench-mcp/manifest.json",
+          "docs/receipts/hv/phase-01-reconciled/request.jsonl",
+          "docs/receipts/hv/phase-01-reconciled/response.jsonl"
+        ],
+        "summary": "GPT-6.2 SOL High on LEGION2 accepted EXEC-TODO-001 at 100 accuracy and 100 completeness under the operator-approved RemoteControl protocol. All 27 managed tests passed on both hosts. The real Win32 workbench passed input-free RemoteControl. Linux also passed isolated X11 native drag and cursor verification.",
+        "lastValidatedAtUtc": "2026-11-26T09:26:01.0944766+00:00"
+      },
+      "pointers": {
+        "lastCheckpointId": "CHK-066",
+        "lastFailedTurnId": "req-20261125T021045Z-prompt-e4ae",
+        "lastSuccessfulTurnId": "req-20261126T090739Z-prompt-6b52",
+        "lastRelevantTurnId": "req-20261126T090739Z-prompt-6b52"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-002",
+      "title": "01B - Shared controller dispatch and tool-window focus",
+      "status": "Complete",
+      "iterationPhaseId": "PHASE-001",
+      "goal": "Focus a real docked tool using a shared Toolkit command and the main SimpleMVC controller.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-007#ac-test-simplemvc-views and ac-test-cqrs-unit-of-work: A live view routes the typed request once into the Unit of Work.",
+        "TEST-RETRO-007#ac-test-toolkit-bindings and ac-test-view-result-routing: Menu, toolbar and shortcut share the command; focus changes retain the recipient; closed or replaced view gets no callback."
+      ],
+      "requirementIds": [
+        "FR-RETRO-007",
+        "TR-RETRO-COMMAND-007",
+        "TEST-RETRO-007"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet test RetroIde.sln -c Release --no-build",
+          "dotnet run --project tests/RetroIde.NativeTests -c Release --no-build",
+          "pwsh -File eng/Verify-Phase01Trace.ps1 -QBrainExport docs/requirements/phase-01-test-criteria.yaml"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/WorkbenchDispatchTests.cs",
+          "tests/RetroIde.NativeTests/NativeDockingTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlDockingTests.cs",
+          "tests/Support/WorkbenchRemoteControl.cs",
+          "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "pass",
+        "validationArtifactIds": [
+          "docs/receipts/phase-01-reentrant-layout-hv.md",
+          "docs/receipts/hv/phase-01-reentrant-layout/request.jsonl",
+          "docs/receipts/hv/phase-01-reentrant-layout/response.jsonl"
+        ],
+        "summary": "Independent LEGION2 review accepted the shared Toolkit focus command, directly registered MVC owner, typed CQRS dispatch, and correlated origin result. Task 01B EXEC-TODO-002: AGREE (accuracy 100, completeness 100)",
+        "lastValidatedAtUtc": "2026-11-25T01:57:27.4659942+00:00"
+      },
+      "pointers": {
+        "lastCheckpointId": "CHK-057",
+        "lastFailedTurnId": "req-20261124T200227Z-prompt-f730",
+        "lastSuccessfulTurnId": "req-20261125T015133Z-prompt-1b5c",
+        "lastRelevantTurnId": "req-20261125T015133Z-prompt-1b5c"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-003",
+      "title": "01C - Public ViewModel context and MCP transport parity",
+      "status": "Complete",
+      "iterationPhaseId": "PHASE-001",
+      "goal": "Prove focus parity through a live ViewModel contract via both official MCP SDK transports.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-015#ac-test-mcp-same-instance and ac-test-mcp-viewmodel-context: Both transports reach the selected live IDE and expose the ViewModel contract.",
+        "Phase 01 subset of TEST-RETRO-015#ac-test-mcp-scope and ac-test-mcp-inventory: Cross-workspace, stale, closed, unauthorized and invalid Origin do not mutate; initial registry entries match tool discovery."
+      ],
+      "requirementIds": [
+        "FR-RETRO-015",
+        "TR-RETRO-MCP-015",
+        "TEST-RETRO-015"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet test RetroIde.sln -c Release --no-build",
+          "dotnet run --project tests/RetroIde.NativeTests -c Release --no-build",
+          "pwsh -File eng/Verify-Phase01Trace.ps1 -QBrainExport docs/requirements/phase-01-test-criteria.yaml"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/McpWorkbenchTransportTests.cs",
+          "tests/RetroIde.NativeTests/ProductionAttachmentTests.cs",
+          "tests/Support/WorkbenchRemoteControl.cs",
+          "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "pass",
+        "validationArtifactIds": [
+          "docs/receipts/phase-01-reentrant-layout-hv.md",
+          "docs/receipts/hv/phase-01-reentrant-layout/request.jsonl",
+          "docs/receipts/hv/phase-01-reentrant-layout/response.jsonl"
+        ],
+        "summary": "Independent LEGION2 review accepted ViewModel schema parity and the same running workbench reached through input-free UI, real stdio client and Streamable HTTP. Scoped live attachment was verified across two real processes. Task 01C EXEC-TODO-003: AGREE (accuracy 99, completeness 99)",
+        "lastValidatedAtUtc": "2026-11-25T01:57:35.3281418+00:00"
+      },
+      "pointers": {
+        "lastCheckpointId": "CHK-058",
+        "lastFailedTurnId": "req-20261124T200227Z-prompt-f730",
+        "lastSuccessfulTurnId": "req-20261125T015133Z-prompt-1b5c",
+        "lastRelevantTurnId": "req-20261125T015133Z-prompt-1b5c"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-004",
+      "title": "01D - Layout restoration and scoped wait cursor",
+      "status": "Complete",
+      "iterationPhaseId": "PHASE-001",
+      "goal": "Restore dock layout, preserve independent session state, and show the system wait cursor where interaction is blocked.",
+      "acceptanceCriteria": [
+        "Phase 01 fixture subset of TEST-RETRO-001#verify-ac-behavior-desktop-2 and verify-ac-contract-desktop-2: Restore layout after restart without changing independent session state.",
+        "TEST-RETRO-007#ac-test-system-wait-cursor: Docked and floated scope, responsive paint and available controls, overlap, success, failure, and cancellation.",
+        "TEST-RETRO-008#ac-test-gesture-parity: Menu, toolbar and shortcut match in the bundled English catalog."
+      ],
+      "requirementIds": [
+        "FR-RETRO-001",
+        "TR-RETRO-DESKTOP-001",
+        "TEST-RETRO-001",
+        "FR-RETRO-007",
+        "TR-RETRO-COMMAND-007",
+        "TEST-RETRO-007",
+        "FR-RETRO-008",
+        "TR-RETRO-LOCALIZATION-008",
+        "TEST-RETRO-008"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet build RetroIde.sln -c Release",
+          "dotnet test RetroIde.sln -c Release --no-build",
+          "dotnet run --project tests/RetroIde.NativeTests -c Release --no-build -- --remote-control",
+          "Linux platform regression: run the native test on the isolated explicit unused display documented in README.md",
+          "pwsh -File eng/Verify-Phase01Trace.ps1 -QBrainExport docs/requirements/phase-01-test-criteria.yaml"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/RunningAdapterFixture.cs",
+          "tests/RetroIde.IntegrationTests/ShellLifecycleTests.cs",
+          "tests/RetroIde.NativeTests/NativeDockingTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlDockingTests.cs",
+          "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs",
+          "tests/Support/WorkbenchRemoteControl.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "pass",
+        "validationArtifactIds": [
+          "docs/receipts/phase-01-workbench-mcp.md",
+          "docs/architecture/structurizr/versions/implementation-01-workbench-mcp/manifest.json",
+          "docs/receipts/hv/phase-01-reconciled/request.jsonl",
+          "docs/receipts/hv/phase-01-reconciled/response.jsonl"
+        ],
+        "summary": "GPT-6.2 SOL High on LEGION2 accepted EXEC-TODO-004 at 100 accuracy and 100 completeness under the operator-approved RemoteControl protocol. All 27 managed tests passed on both hosts. The real Win32 workbench passed input-free RemoteControl. Linux also passed isolated X11 native drag and cursor verification.",
+        "lastValidatedAtUtc": "2026-11-26T09:26:08.9049815+00:00"
+      },
+      "pointers": {
+        "lastCheckpointId": "CHK-067",
+        "lastFailedTurnId": "req-20261125T021045Z-prompt-e4ae",
+        "lastSuccessfulTurnId": "req-20261126T090739Z-prompt-6b52",
+        "lastRelevantTurnId": "req-20261126T090739Z-prompt-6b52"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-005",
+      "title": "02A - Workspace roots and Project Explorer",
+      "status": "Validating",
+      "iterationPhaseId": "PHASE-002",
+      "goal": "Open and browse mixed project and folder roots with stable identities and a scoped lazy tree.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-012#ac-test-explorer-mixed-roots: Folder-only and mixed workspaces, same-name files, repeat opens and Reveal.",
+        "TEST-RETRO-012#ac-test-explorer-persistence: Stable identity, roots, expansion and selection across restart. Reject stale results on root/workspace switches.",
+        "TEST-RETRO-012#ac-test-explorer-changes: Targeted coalesced refresh and isolated unavailable roots.",
+        "Exercise real Explorer UI with RemoteControl and the corresponding typed MCP operations through both existing transports."
+      ],
+      "requirementIds": [
+        "FR-RETRO-012",
+        "TR-RETRO-EXPLORER-012",
+        "TEST-RETRO-012",
+        "TEST-RETRO-015"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet build RetroIde.sln -c Release --no-restore",
+          "dotnet test tests/<project> -c Release --no-build --results-directory <results> --logger trx; see linked exact commands",
+          "Linux win-x64 cross-build followed by dotnet vstest on LEGION2 session 0; see the Linux-built digest and exact linked commands",
+          "dotnet RetroIde.NativeTests.dll --remote-control on each host",
+          "pwsh -NoProfile -NonInteractive -File eng/Verify-Phase01Trace.ps1 -ThroughPhase 02 -QBrainExport <effective-export>"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlWorkflowTests.cs",
+          "tests/RetroIde.NativeTests/Phase02AttachmentTests.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "fail",
+        "validationArtifactIds": [
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.request.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.response.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.verdict.md"
+        ],
+        "summary": "02A DISAGREE, accuracy 99 and completeness 98. Current behavior passed. TEST-RETRO-012#ac-test-explorer-mixed-roots still needs keyboard, pointer and Reveal chronology. The persistence and change criteria need restored and retired-workspace coverage, branch refresh and unavailable roots.",
+        "lastValidatedAtUtc": "2026-11-26T15:50:52.6681440+00:00"
+      },
+      "pointers": {
+        "lastFailedTurnId": "req-20261126T154114Z-prompt-74f3",
+        "lastCheckpointId": "CHK-163",
+        "lastRelevantTurnId": "req-20261126T162004Z-prompt-6249"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-006",
+      "title": "02B - Tabbed AvaloniaEdit and document controller",
+      "status": "Validating",
+      "iterationPhaseId": "PHASE-002",
+      "goal": "Deliver revision-safe tab editing and directly registered document ownership.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-011#ac-test-buffer-state and ac-test-save-source: Separate editor buffers, navigation and find/replace, float/redock, failed and stale saves, fixture source locations.",
+        "TEST-RETRO-007#ac-test-controller-ownership: Direct controller registration, captured target and late result suppression.",
+        "Verify the same typed document commands and public editor address through the UI and both MCP clients."
+      ],
+      "requirementIds": [
+        "FR-RETRO-011",
+        "TR-RETRO-EDITOR-011",
+        "TEST-RETRO-011",
+        "FR-RETRO-007",
+        "TR-RETRO-COMMAND-007",
+        "TEST-RETRO-007",
+        "TEST-RETRO-015",
+        "FR-RETRO-015"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet build RetroIde.sln -c Release --no-restore",
+          "dotnet test tests/<project> -c Release --no-build --results-directory <results> --logger trx; see linked exact commands",
+          "Linux win-x64 cross-build followed by dotnet vstest on LEGION2 session 0; see the Linux-built digest and exact linked commands",
+          "dotnet RetroIde.NativeTests.dll --remote-control on each host",
+          "pwsh -NoProfile -NonInteractive -File eng/Verify-Phase01Trace.ps1 -ThroughPhase 02 -QBrainExport <effective-export>"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlWorkflowTests.cs",
+          "tests/RetroIde.NativeTests/Phase02AttachmentTests.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "fail",
+        "validationArtifactIds": [
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.request.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.response.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.verdict.md"
+        ],
+        "summary": "02B DISAGREE, accuracy 99 and completeness 98. Current behavior passed. TEST-RETRO-011#ac-test-buffer-state needs separate buffers, undo, caret and selection across docking, find/replace and syntax/plain fallback. TEST-RETRO-011#ac-test-save-source still needs diagnostic-fixture line and column navigation. The Save and controller ownership proofs passed.",
+        "lastValidatedAtUtc": "2026-11-26T15:51:04.2393088+00:00"
+      },
+      "pointers": {
+        "lastFailedTurnId": "req-20261126T154114Z-prompt-74f3",
+        "lastCheckpointId": "CHK-164",
+        "lastRelevantTurnId": "req-20261126T162004Z-prompt-6249"
+      }
+    },
+    {
+      "todoId": "EXEC-TODO-007",
+      "title": "02C - Typed localization and live commands",
+      "status": "Validating",
+      "iterationPhaseId": "PHASE-002",
+      "goal": "Resolve typed text and image slugs with persisted locale, live refresh and gesture stability.",
+      "acceptanceCriteria": [
+        "TEST-RETRO-008#ac-test-resource-fallback and ac-test-pack-validation: Typed per-slug fallback, malformed resources, path and message argument safety.",
+        "TEST-RETRO-008#ac-test-live-language and ac-test-localized-formatting: Persist locale, refresh text/images/accessibility/RTL, handle plural/select and preserve shortcuts.",
+        "Verify localized desktop and floating views with RemoteControl and expose culture operations in the shared registry."
+      ],
+      "requirementIds": [
+        "FR-RETRO-008",
+        "TR-RETRO-LOCALIZATION-008",
+        "TEST-RETRO-008",
+        "TEST-RETRO-015"
+      ],
+      "testPlan": {
+        "testCommands": [
+          "dotnet build RetroIde.sln -c Release --no-restore",
+          "dotnet test tests/<project> -c Release --no-build --results-directory <results> --logger trx; see linked exact commands",
+          "Linux win-x64 cross-build followed by dotnet vstest on LEGION2 session 0; see the Linux-built digest and exact linked commands",
+          "dotnet RetroIde.NativeTests.dll --remote-control on each host",
+          "pwsh -NoProfile -NonInteractive -File eng/Verify-Phase01Trace.ps1 -ThroughPhase 02 -QBrainExport <effective-export>"
+        ],
+        "testFilePaths": [
+          "tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs",
+          "tests/RetroIde.NativeTests/RemoteControlWorkflowTests.cs",
+          "tests/RetroIde.NativeTests/Phase02AttachmentTests.cs"
+        ],
+        "unitTestsDefined": true,
+        "integrationTestsDefined": true,
+        "integrationTestsPassing": true,
+        "unitTestsPassing": true
+      },
+      "validation": {
+        "lastResult": "fail",
+        "validationArtifactIds": [
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.request.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.response.jsonl",
+          "docs/receipts/hv/20261126T092914-phase-02-fresh.verdict.md"
+        ],
+        "summary": "02C DISAGREE, accuracy 99 and completeness 98. Current behavior passed. TEST-RETRO-008#ac-test-pack-validation still needs malformed patterns, path escape and complete bundled resources. The live-language criterion needs rendered labels, icons, accessibility, RTL, stable shortcuts and persistence. Resource fallback and formatting proofs passed.",
+        "lastValidatedAtUtc": "2026-11-26T15:51:15.2204523+00:00"
+      },
+      "pointers": {
+        "lastFailedTurnId": "req-20261126T154114Z-prompt-74f3",
+        "lastCheckpointId": "CHK-165",
+        "lastRelevantTurnId": "req-20261126T162004Z-prompt-6249"
+      }
+    }
+  ],
+  "requirements": {
+    "functional": [
+      {
+        "id": "FR-RETRO-001",
+        "title": "Dockable cross-platform IDE shell",
+        "body": "Operate and debug emulator sessions from a common dockable desktop on Windows and Linux.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01A AGREE 100/100. Isolated Linux X11/XTEST tab, native tear-away and redock passed. Approved Win32 SharpNinja.Avalonia.RemoteControl verified tab selection, a distinct HWND and redock to the original group and root. See docs/receipts/phase-01-workbench-mcp.md, 01A and reconciled HV.",
+            "id": "ac-behavior-desktop-1",
+            "text": "Dock, tab, drag out into a separate window, and redock a supported tool pane on each target host."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-behavior-desktop-2",
+            "text": "Save and restore a layout across desktop restarts while the emulator session remains independently accessible."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-behavior-desktop-3",
+            "text": "Open supported Emulation, console, logs, debugger, snapshot, test, and agent activity views scoped to the selected instance."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "FR-RETRO-002",
+        "title": "Target selection and project launch",
+        "body": "Select a target preset, build the selected project, and launch or attach to the emulator from the IDE.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-target-presets",
+            "text": "The same IDE offers UAE, VICE, and ViceSharp presets and accepts an additional adapter without converting the built-in presets into special cases."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-build-launch",
+            "text": "A failed build exposes a source diagnostic in the IDE and starts no emulator. A successful debug launch opens Emulation for the selected target."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-session-controls",
+            "text": "Display the selected instance and lifecycle. Surface isolated faults, in-progress operations, stale revisions, and loss of control without applying an unauthorized mutation."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-003",
+        "title": "Emulation video, audio, input, and replay controls",
+        "body": "Use the Emulation document for the selected instance, including host audio level, captured frames, input, and playback of supported recordings.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-render-capture",
+            "text": "Render and capture a known fixture frame for the selected instance."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-audio-input",
+            "text": "Play selected guest audio and route keyboard and pointer input to the selected guest according to the adapter’s capabilities."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-responsive-media",
+            "text": "Keep controls responsive under video and audio load and display frame-delivery and audio-underrun observations where available."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-seek-volume",
+            "text": "In a seekable recording, drag the playhead on the progress bar under the time marker and update the displayed timestamp and frame. Set volume independently. For live emulation show elapsed time and disable unavailable seeking."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-004",
+        "title": "Debugger, console, and guest inspection tools",
+        "body": "Use the same tool window system to inspect CPU state, memory, disassembly, breakpoints, events, console, source symbols, and optional guest-specific tools.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-debug-workflow",
+            "text": "Pause, step, and continue through a fixture and show the current location, registers, memory, and breakpoint state for the selected target."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-symbol-fallback",
+            "text": "Resolve symbols and source when valid for the selected build. On missing or mismatched symbols retain raw address and disassembly views."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-console-sources",
+            "text": "Expose supported console input, early boot output, guest logs, and host events with distinct sources."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-guest-availability",
+            "text": "Expose guest-specific inspectors when advertised and describe unavailable capabilities while keeping supported machine-level views usable."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-005",
+        "title": "Media, snapshots, tests, and diagnostics",
+        "body": "Use supported media, checkpoint, test, and failure-evidence operations from the shared IDE.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-media-confirmation",
+            "text": "Show attached media for the selected instance and prompt before a destructive operation where policy requires it."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-snapshot-flow",
+            "text": "Show available snapshots, compatibility, compare and restore where supported. Never offer a failed or incomplete snapshot for restore."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-diagnostics",
+            "text": "Run a supported test from the IDE, show assertions and failure details, and open exported diagnostic evidence or a supported replay without losing the session context."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-006",
+        "title": "Integrated agent activity and scoped control",
+        "body": "Launch or attach a configured CLI agent and inspect its scoped emulator activity from the desktop.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-agent-connect",
+            "text": "From the desktop, connect a configured agent and display reads, authorized actions, and denials for the selected instance."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-agent-reconnect",
+            "text": "On agent or service disconnection, explain the failure and offer reattachment when available. Agent loss does not end a running emulator session."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-007",
+        "title": "IDE menus and command bars",
+        "body": "Use menus and command bars to invoke the same predefined IDE actions with consistent availability and outcomes.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-command-parity",
+            "text": "Equivalent menu and command-bar entries resolve to the same predefined command and invoke the same operation for the same workspace context."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-command-availability",
+            "text": "When the active target, instance, or operation state changes, both surfaces show the resulting command availability. An unavailable invocation produces no operation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-build-and-debug",
+            "text": "Build Project runs only the build. Start Debugging builds and launches only on success. Both surfaces display progress and source diagnostics from the same model."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-result-to-origin",
+            "text": "A UI command delivers its result on the Avalonia UI thread to the registered view that raised the request, even when focus or docking has changed. A closed or replaced view receives no callback."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-mdi-active-document",
+            "text": "In the tabbed document editor, document commands use the active editor tab. Switching tabs after invoking Save keeps the captured document and originating editor as the pending request target and result recipient."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01D AGREE 100/100. Win32 and Linux RemoteControl verified the Avalonia Wait overlay, rendering, available commands and restoration. Isolated Linux separately sampled effective OS cursor behavior. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-blocked-ui-wait-cursor",
+            "text": "While a background operation logically blocks interaction, the affected UI shows the platform wait cursor. Available controls remain responsive and keep their normal cursor. The normal cursor returns when the interaction block clears."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "FR-RETRO-008",
+        "title": "Command presentation and IDE localization",
+        "body": "Show each registered IDE command with its icon, localized label, and default keyboard shortcut. Resolve IDE-owned strings and images from stable resource slugs.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-command-presentation",
+            "text": "A command's label, icon, and displayed default shortcut come from the same descriptor in the menu and command bar. The keyboard binding invokes the same eligible command in its activation scope."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-locale-change",
+            "text": "Selecting the IDE display language refreshes strings, images, accessible names, and layout direction in open windows and persists the selection. Command actions and default bindings remain stable across locales."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-partial-locale",
+            "text": "A partially translated pack uses the first available text or image per slug from the selected locale, parent locales, and bundled English, in that order."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "FR-RETRO-009",
+        "title": "Manage emulator bundles from Git buckets",
+        "body": "Manage emulator executables, adapter bindings, and runtime files as versioned bundles in the Emulators manager. Discover releases from Scoop-style Git bucket repositories.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-emulators-catalog",
+            "text": "Emulators refreshes configured Git buckets, displays compatible releases and installed versions, and offers install, update, rollback, and remove operations."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-version-pins",
+            "text": "A project selects a bucket, bundle, version, and manifest revision. Catalog refresh and installing another release preserve project pins and running sessions. Rollback selects a previously verified version."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-offline-bundles",
+            "text": "On network or installation failure the last valid catalog and verified installed versions remain usable. A project launches its installed version offline."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-010",
+        "title": "Use one emulator session contract across backends",
+        "body": "Support UAE, VICE, ViceSharp, and future emulators through a shared launch, attach, and capability-driven session interface.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-shared-session",
+            "text": "A compatible adapter opens or attaches a session, reports its identity, state, and capabilities, and releases the session connection on close."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-capability-ui",
+            "text": "The IDE enables only operations advertised by the selected session, adapts to capability changes, and presents unsupported operations and failures consistently."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-adapter-extension",
+            "text": "An adapter may add optional, versioned capabilities for future machine families or workflows while base session features remain available to existing clients."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-011",
+        "title": "Tabbed source editor",
+        "body": "Edit project source using the Avalonia-based document workspace, with navigation from diagnostics and debugger source locations.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-edit-tabs",
+            "text": "Open and edit project files in separate tabs with independent buffers, undo history, caret, and selection. Preserve this state when switching and floating tabs."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-save-revisions",
+            "text": "Save the captured document revision. Later edits remain dirty after an older save completes. Failed saves preserve the buffer and report the error to the originating view."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-editor-source-navigation",
+            "text": "Go to the project file, line, and column from build diagnostics or debugger source location, and show the reported state of breakpoint requests from the editor gutter."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-012",
+        "title": "Explore workspace projects and folders",
+        "body": "Use a dockable Project Explorer to browse a workspace containing project and folder roots and navigate between the tree and the editor.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-workspace-roots",
+            "text": "Open a project or folder and browse project and folder roots together in one expandable tree. A plain folder opens for editing without requiring project metadata."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-open-and-reveal-file",
+            "text": "Open a selected file by keyboard or pointer, activate its existing tab on repeat open, and reveal an open document in the tree. Same-name files under different roots open their correct documents."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-explorer-restore-refresh",
+            "text": "Restore workspace roots, expanded paths, and selection when reopening. Refresh externally changed branches and display unavailable roots while other roots remain usable."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-013",
+        "title": "Complete workspace Git integration",
+        "body": "Use Git from the Source Control pane, Project Explorer, editor, and integrated terminal across workspace repositories and worktrees.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-git-context",
+            "text": "Discover or open repositories, initialize or clone a workspace root, select the repository and worktree visibly, and decorate the project tree with current Git status."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-review-and-publish",
+            "text": "Review staged and unstaged diffs, stage and unstage files or hunks, commit or amend, inspect history and blame, and manage branches, tags, upstream tracking, fetch, pull, and push."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-integration-workflows",
+            "text": "Support stash and patch workflows, merge, rebase, cherry-pick, revert and reset. Detect conflicts and ongoing operations, edit and stage resolutions, and expose continue, skip, and abort where applicable."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-advanced-workspace",
+            "text": "Manage linked worktrees and submodules. Honor Git LFS configuration where installed and allow advanced Git commands in the repository-scoped integrated terminal."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-014",
+        "title": "Language server support",
+        "body": "Use standard LSP servers in AvaloniaEdit for editing assistance, navigation, diagnostics, and refactoring across workspace roots.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-language-server-configuration",
+            "text": "Configure and select installed language servers by language and workspace root. Enable supported features after the server initializes."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-language-editor-features",
+            "text": "Use available completion, hover, symbols, references, definition navigation, diagnostics, formatting, rename, and code actions from the editor and Problems view."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-language-server-recovery",
+            "text": "Keep source editing available if a language server is missing or fails. Show server status and allow restart and resynchronization of open buffers."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-015",
+        "title": "Expose all Retro IDE features as MCP tools",
+        "body": "Use the official .NET MCP SDK and Microsoft hosting extensions to expose every supported IDE feature through MCP, including workbench operations.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-mcp-feature-coverage",
+            "text": "Every supported IDE feature operation has a discoverable MCP tool with stable identity and typed parameters, including the workbench, editor, language servers, Git, terminal, build and test, emulators, provider-dependent debugging, media, and agent operations."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-client-attach",
+            "text": "CLI and desktop agent clients attach to the same selected IDE instance using stdio and loopback Streamable HTTP. Calls operate in their granted workspace and capability context."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-ui-parity",
+            "text": "A supported tool produces the same modeled effect and domain result as its desktop feature. The client gets a structured result and affected workbench state is updated."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-mcp-operations",
+            "text": "Long-running features expose progress, status, result, and cancellation. Large results provide readable chunks or supported MCP media content."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-public-viewmodel-context",
+            "text": "An MCP client can discover and read the public context of a registered IDE ViewModel and reuse it to address the same workspace, document, or view in a tool invocation."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "FR-RETRO-016",
+        "title": "CPU-aware debugger and platform views",
+        "body": "Inspect 6502, 6809, Z80, 8080, 8086, 6800, and 68000 family targets using accurate CPU metadata and platform-appropriate register, disassembly, timing, and memory views. Let the user follow the emulator byte-order default or choose a persistent display preference.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-cpu-families",
+            "text": "For each 6502, 6809, Z80, 8080, 8086, 6800, and 68000 family, select an identified CPU and display the register set, flags, opcode and instruction decoding for the configured model or variant. Unknown instructions or unsupported variants retain raw byte and register inspection where available."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-cpu-timing",
+            "text": "Show applicable instruction timing and clock-phase or bus-cycle operation for the selected CPU. Distinguish documented cycles and conditional timing from live cycle and phase observations. Enable cycle or phase stepping when the selected session advertises it and show its availability otherwise."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-platform-views",
+            "text": "Display disassembly and grouped memory in a consistent layout with platform-appropriate address notation, raw instruction bytes, instruction text, symbols when supplied, memory region labels, address width, and bank or segment selection where applicable. Show limits and unmapped ranges on the selected target."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-endian-toggle",
+            "text": "Use the emulator-supplied byte order by default. In the debugger, provide Default, Little-endian and Big-endian display options. Persist the user preference, display the effective byte order, and let Default restore the active target or address-space default. Preserve the underlying memory bytes and target CPU decoding when changing display order."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "FR-RETRO-017",
+        "title": "Emulator-supplied debugger machine description",
+        "body": "An emulator adapter supplies the live target configuration used by the debugger, including the actual CPU, memory layout, clock information, and machine defaults. The selected instance drives the disassembly and memory presentation.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-machine-description-discovery",
+            "text": "On launch, attach or reconnect, a compatible emulator reports the selected machine and CPU instance or instances, specific CPU model and variant, clock information, memory spaces and regions, applicable bank or segment mappings, native byte-order defaults and platform display profile. Distinguish optional telemetry and unsupported values."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-machine-description-live-map",
+            "text": "Apply active bank, overlay and memory-map changes to the selected instance so registers, disassembly, and memory views address the current target and distinguish ROM, RAM, memory-mapped devices, and unmapped ranges. Preserve instance isolation when switching or reconnecting."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-machine-description-legacy",
+            "text": "Keep compatible raw machine inspection usable when the emulator advertises it and a detailed description, optional field or supported profile is unavailable. Surface the missing detail and avoid applying another instance or CPU profile."
+          }
+        ],
+        "status": "pending"
+      }
+    ],
+    "technical": [
+      {
+        "id": "TR-RETRO-ADAPTER-010",
+        "title": "Versioned .NET session contract and capability ports",
+        "body": "Define the shared .NET adapter factory, session identity and lifetime, optional capability ports, request and event semantics, and media stream boundaries.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-adapter-core",
+            "text": "Check the bundle adapter identity and supported contract versions. Negotiate a compatible session with stable identity, lifecycle, state revision, capabilities, an event cursor, and an explicit close policy for launch versus attach."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-typed-capability-ports",
+            "text": "Discover typed capability ports with negotiated versions and limits for execution, debugger and inspection, video, audio, input, media, snapshots and replay, console and diagnostics, and guest tools. Unknown optional extensions preserve common session behavior."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-operation-results",
+            "text": "Route scoped operations with correlated IDs and expected revisions where applicable. Normalize typed outcomes and errors while preserving backend authorization. Reconcile uncertain mutation outcomes before unsafe retries."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-events-and-streams",
+            "text": "Expose ordered control events with cursor resumption or explicit gap recovery. Keep bounded and separately timestamped media streams independent of control traffic and release subscriptions and bundle leases on session disposal."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-backend-translation",
+            "text": "Document the UAE control, VICE binary monitor, and ViceSharp gRPC mappings. Distinguish frame capture from continuous video, and only advertise verified capabilities."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-AGENT-006",
+        "title": "Integrated agent activity and scoped control contract",
+        "body": "Use local MCP stdio for a launched agent and shared instance identity and authorization across IDE and headless clients.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-agent-authorization",
+            "text": "Agent activity respects host capabilities and permissions and does not introduce a path around the adapter."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-AVINPUT-003",
+        "title": "Emulation video, audio, input, and replay controls contract",
+        "body": "Adapt media streams and input through capability-driven contracts. Keep presentation and host playback controls independent of the underlying transport.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-media-presentation",
+            "text": "Use adapter-described dimensions, format, timing, and input routing. Prevent media, input, and playback state from bleeding between instances."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-BUNDLE-009",
+        "title": "Emulator bundle publishing and installation contract",
+        "body": "Read versioned JSON manifests from configured Git buckets, verify host-specific release archives, and resolve installed bindings through pinned receipts.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-bucket-manifest",
+            "text": "Each emulator repository entry is bucket/<id>.json at a recorded Git commit. It declares schema version, stable bundle ID, immutable release version, display and license metadata, adapter identity and compatible contract, and runtime-identifier targets with archive URLs, SHA-256 and relative entry points."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-bundle-transaction",
+            "text": "Select a compatible platform artifact, verify SHA-256, validate archive paths and entry points, and publish the staged files and receipt atomically. A failed or canceled operation leaves verified versions usable."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-bundle-runtime-resolution",
+            "text": "Resolve emulator binaries and bindings from a compatible receipt matching the project pin, with a clear diagnostic for missing or incompatible versions. A live session holds its installed bundle version and prevents its removal."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-COMMAND-007",
+        "title": "SimpleMVC command dispatch and CQRS Unit of Work",
+        "body": "Use CommunityToolkit.Mvvm for observable IView ViewModels and RelayCommand or AsyncRelayCommand bindings. Each view registers directly with its dispatching SimpleMVC controller, which handles its events, dispatches typed requests through the main controller shared CQRS Unit of Work entry point, and delivers the results through Avalonia.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-command-catalog",
+            "text": "The view binds equivalent entries to a shared ICommand with a stable ID. CanExecute reads eligibility published by the Model, and CanExecuteChanged refreshes the bound controls."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-mvc-dispatch",
+            "text": "The main controller derives from GPS.SimpleMVC.Controllers.SimpleControllerBase and provides the shared execution entry point to the custom CQRS Unit of Work. Dispatch owners use that entry point with the typed request and captured context."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-command-guard",
+            "text": "A stale command context or an unsupported capability produces no emulator mutation. The adapter host remains authoritative for authorization."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-simplemvc-views",
+            "text": "Use the GPS.SimpleMVC NuGet package. Every IDE ViewModel implements Retro IDE IView, which extends GPS.SimpleMVC.Views.ISimpleView. Each live ViewModel has a unique ViewKey and participates in the SimpleMVC view registry."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-cqrs-unit-of-work",
+            "text": "All IDE application logic uses the custom CQRS Unit of Work dispatched by the main MVC controller. The Unit of Work scopes each typed request and invokes a registered handler. Queries return read-only results. Commands validate context and publish operation progress and outcomes to the Model."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-toolkit-viewmodels",
+            "text": "Every IDE ViewModel derives from CommunityToolkit.Mvvm ObservableObject, uses generated observable properties for UI state, and implements IView for SimpleMVC registration."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-toolkit-commands",
+            "text": "Shared UI commands use RelayCommand or AsyncRelayCommand. Task-based commands await completion, expose IsRunning, suppress repeat activation by default, and forward supported cancellation tokens. Eligibility changes invalidate CanExecute through the Toolkit API."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-view-request-events",
+            "text": "The controller a view registers with subscribes once and detaches on removal. Toolkit commands raise CommandRequested on the originating registered view with a request ID, ViewKey, command ID, captured context, and any applicable cancellation token. Its dispatch owner verifies the sender and selects the typed CQRS request."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-avalonia-result-dispatch",
+            "text": "The dispatch owner schedules correlated success, failure, and cancellation on the Avalonia UI dispatcher. The owner checks that its originating registration is still live in the callback, then updates that view. Shared model state remains observable independently."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-controller-ownership",
+            "text": "Each live IView registers directly with one SimpleMVC controller. That registration determines the dispatch owner and the sole CommandRequested subscription. The owner dispatches the request and delivers the result. Multiple controllers can own distinct views at the same time."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-mdi-dispatch",
+            "text": "In the tabbed MDI reference design, each editor tab implements IView and registers directly with DocumentController. The active tab supplies the document command binding. The chosen command captures the document ID and editor registration at invocation."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01D AGREE 100/100. Win32 and Linux RemoteControl verified the Avalonia Wait overlay, rendering, available commands and restoration. Isolated Linux separately sampled effective OS cursor behavior. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-system-wait-cursor",
+            "text": "Publish interaction blocks by operation and UI scope. Apply Avalonia StandardCursorType.Wait to the affected surfaces on the UI thread, keep paint and available input responsive, and clear the temporary override once all covering operations release their blocks on completion, failure, or cancellation."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TR-RETRO-CPU-016",
+        "title": "CPU model, debugger rendering, and byte order contract",
+        "body": "Keep reusable CPU model and variant definitions separate from live emulator observations. Render normalized debugger data using the selected platform display profile and a scoped byte-order preference.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-cpu-reference-model",
+            "text": "Resolve a declared CPU family, exact model, and variant to register and flag widths, instruction encodings, addressing modes, byte order, architectural address limits, and timing and clock-phase semantics. Preserve explicit unknown or unsupported values and identify metadata version."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-cpu-timing-provenance",
+            "text": "Represent nominal, conditional, and observed timing separately. Normalize timestamps or cycle counts in the relevant clock domain and describe phase or bus events only when the provider supplies them. Preserve negotiated operation capabilities."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-layout-contract",
+            "text": "Use versioned platform display profiles for shared disassembly rows and memory groups. Preserve stable CPU, address-space, bank or segment, and location identity across view and tool modes. Render scoped bounded ranges and adopt the corresponding address notation and column defaults without hard-coded backend names."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-debugger-endian-precedence",
+            "text": "Resolve the effective display byte order from an explicit Little-endian or Big-endian user preference, otherwise the selected address space default, otherwise the declared emulator machine or CPU default. Preview typed multibyte values accordingly while preserving bytes, actual CPU configuration, and instruction decoding. When the provider cannot supply the default, surface it as unknown until the user chooses a display interpretation."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-DEBUG-004",
+        "title": "Debugger, console, and guest inspection tools contract",
+        "body": "Use machine metadata and optional extensions to present address spaces, registers, device inspectors, symbol resolution, and guest features.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-machine-neutral",
+            "text": "The common shell does not assume 68040, AGA, 32-bit addresses, ELF/DWARF, or an A1200 OS guest."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-observation-scoping",
+            "text": "Tag observed state by target and instance. Display raw state safely when an optional interpreter or guest extension is unavailable."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-DESKTOP-001",
+        "title": "Dockable cross-platform IDE shell contract",
+        "body": "Use Avalonia and Dock.Avalonia on .NET. Serialize layout separately from emulator state and route instance operations through the adapter boundary.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01A AGREE 100/100. The workbench ran on both hosts while a separate adapter fixture process had no desktop dependencies in its manifest or loaded assemblies. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-contract-desktop-1",
+            "text": "Run the desktop on Windows and Linux without requiring the adapter host to load desktop dependencies."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-contract-desktop-2",
+            "text": "Restore the docking layout without altering emulator instance state."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-contract-desktop-3",
+            "text": "Reattach to a running instance through the adapter."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TR-RETRO-EDITOR-011",
+        "title": "AvaloniaEdit editor surface and integration",
+        "body": "Implement the Windows and Linux source surface using AvaloniaEdit.TextEditor from Avalonia.AvaloniaEdit. Integrate it with tabbed MDI and the existing controller and CQRS path.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-editor-control",
+            "text": "Host a separate AvaloniaEdit.TextEditor and document buffer per source tab. Provide line numbers, search and replace, supported language highlighting, and a plain-text fallback."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-editor-controller",
+            "text": "Use the tab's registered IView and DocumentController for document commands. Capture document ID, buffer, and revision for save and apply results through the Avalonia UI dispatcher."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-editor-debugger-boundary",
+            "text": "Project diagnostics and debugger locations into the source view. Route gutter requests through the view owner, CQRS, and the selected adapter capability."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-EXPLORER-012",
+        "title": "Workspace tree and editor routing",
+        "body": "Implement the dockable project and folder tree using the registered Explorer ViewModel, shared CQRS dispatch, and the existing editor lifecycle.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-explorer-root-identity",
+            "text": "Persist project or folder root kind and stable root identity. Address tree items and selected documents by workspace root and path."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-explorer-cqrs",
+            "text": "Route explorer commands and queries through the main controller registration and CQRS. Return directory and open-document outcomes on the Avalonia UI thread. Open or activate the correct AvaloniaEdit tab."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-explorer-incremental",
+            "text": "Load children on expansion and refresh affected branches on external file changes. Apply async results only to their originating workspace and root. Report missing or inaccessible paths locally."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-GIT-013",
+        "title": "Native Git execution and workspace state",
+        "body": "Use native Git from typed MVC and CQRS requests with explicit repository and worktree context, usable outcomes and integration with the editor state.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-git-native-host",
+            "text": "Discover or configure the installed Git executable and invoke it asynchronously with argument arrays and a captured working directory. Respect native credentials, SSH, hooks, and signing, and omit secrets from logs."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-machine-state",
+            "text": "Parse stable NUL-delimited state, account for separate worktree indexes and shared Git refs, scope file selection literally, and apply async results to the captured context."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-state-consistency",
+            "text": "Respect Git locking, serialize overlapping IDE writes, refresh after external changes, and revalidate hunk preimages. Keep unsaved buffers distinct from disk and index state."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-operation-recovery",
+            "text": "Expose typed outcomes and Git diagnostics. Detect merge and rebase state, verify conflict stages, and refresh authoritative status after success, errors, or cancellation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-git-terminal",
+            "text": "Start the integrated terminal in the selected worktree using the user's Git environment so advanced Git operations remain accessible and state changes are reflected in the IDE."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-LOCALIZATION-008",
+        "title": "Command descriptors and typed locale catalogs",
+        "body": "Attach label and icon slugs and a default keyboard gesture to every ICommand registration. Use one localizer for typed text and image lookup, locale-aware formatting, fallback, and live presentation updates.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-command-descriptor",
+            "text": "Each shared ICommand has a stable ID, label slug, icon slug, and a default gesture. Any platform override supplies both the displayed shortcut and the binding. Gesture validation detects collisions in overlapping activation scopes."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-typed-resource-catalog",
+            "text": "Versioned BCP 47 locale packs resolve typed text or image slugs. Text entries are UTF-8 strings or message patterns. Image entries resolve to packaged SVG or PNG resources inside the pack. Bundled English covers every required slug."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-fallback-and-diagnostics",
+            "text": "Lookup tries exact and parent locales, then bundled English, independently for each resource. An unresolved slug produces a placeholder string or fallback icon and a diagnostic identifying the slug and type."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-message-formatting",
+            "text": "The resolver supports named typed arguments, plural and select forms, and culture-aware number and date formatting. It applies plural rules from the resolved translation's locale."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-validated-refresh",
+            "text": "Validation checks resource kinds, paths, message arguments, command IDs, and required descriptor fields. The MVC controller dispatches a typed language change through the CQRS Unit of Work to persist and publish culture changes, and open views update bindings and layout direction."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TR-RETRO-LSP-014",
+        "title": "Versioned editor synchronization and LSP lifecycle",
+        "body": "Implement an LSP client against the 3.18 reference with capability-based interoperability for 3.17 servers.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-lsp-lifecycle",
+            "text": "Route installed servers by workspace root and language. Exchange framed JSON-RPC over stdio with initialize, shutdown, and exit. Handle supported configuration, workspace folders, and capability registrations."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-lsp-document-sync",
+            "text": "Synchronize open, changed, saved, and closed documents according to capabilities. Use monotonic document versions, correct file URIs, and the negotiated character encoding with UTF-16 fallback."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-lsp-request-correlation",
+            "text": "Correlate requests and results by server session, workspace, and versioned document. Cancel superseded work, discard stale replies, and deliver results only to the originating registered editor on the Avalonia UI thread."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-lsp-workspace-edits",
+            "text": "Validate workspace edit targets and document versions before routing supported changes through the owning controller and CQRS. Preserve unsaved buffers and advertise only supported edit and failure-handling capabilities."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-MACHINE-017",
+        "title": "Versioned debugger target descriptor and map revisions",
+        "body": "Carry a typed machine descriptor over the existing versioned emulator session contract alongside scoped capability and state revisions.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-descriptor-schema",
+            "text": "Negotiate a versioned session-bound machine descriptor with stable instance and CPU IDs, an exact model/variant reference, hardware and address-space default byte order, supported clock domains, profile reference, address width and units, explicit region ranges and permissions, and mapping identity for banks, overlays, mirrors or segments when present."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-descriptor-revision",
+            "text": "Publish the initial descriptor and revision and apply ordered map changes or reload a current snapshot after a gap. Validate selected instance, CPU, address-space scope, range bounds and applicable mapping revision before reads, presentation, or writes. Resolve overlapping regions by an explicit mapping policy and distinguish side-effect-free inspection from device reads."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-descriptor-compatibility",
+            "text": "Validate version and descriptor fields before use, reject malformed ranges and ambiguous mappings, and present stable unavailable outcomes for missing descriptions or unsupported optional fields. Continue successfully negotiated common session capabilities and documented safe raw inspection."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-MCP-015",
+        "title": "Official MCP .NET hosting and shared CQRS tool contract",
+        "body": "Use ModelContextProtocol, ModelContextProtocol.AspNetCore, and Microsoft hosting extensions for IDE tools. Use the Tasks extension when negotiated.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-sdk-transports",
+            "text": "Host the desktop endpoint with ModelContextProtocol.AspNetCore Streamable HTTP and provide a ModelContextProtocol stdio attachment to the same IDE instance. Validate transport and client scope."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-mcp-registry",
+            "text": "Generate tool names and input and output schemas from typed IDE feature registrations. Verify registry coverage and observe supported tool discovery notifications."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-typed-dispatch",
+            "text": "Validate arguments, workspace, target and capabilities before dispatch through the main MVC controller and CQRS. Return the result to the calling tool, and deliver affected model updates on the Avalonia UI thread."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-context-and-outcomes",
+            "text": "Enforce workspace and capability grants independently of transport. Validate expected versions where the operation depends on prior state. Return stable result codes, contextual IDs, and audit outcomes."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-mcp-long-and-large",
+            "text": "Propagate cancellation and report progress for requested long operations. Use an operation handle with status and cancel tools, and MCP Tasks when negotiated. Support bounded reads and stream or cursor handles for large data."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-mcp-viewmodel-schema",
+            "text": "Derive MCP context schemas and snapshots from explicitly exposed public ViewModel members. Capture UI-bound values on the Avalonia UI thread. Resolve the authorized live registration and expected revision before dispatching the typed CQRS request. Keep internal commands and services outside the tool context."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TR-RETRO-PROFILE-002",
+        "title": "Target selection and project launch contract",
+        "body": "Use an emulator-neutral, versioned preset and capability-driven adapter contract.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-profile-contract",
+            "text": "Validate the shared preset shape independently of adapter-specific payload validation. Keep binaries, ROMs, and endpoint settings external."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-capability-negotiation",
+            "text": "Distinguish deliberate capability unavailability from adapter connection or launch failures."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TR-RETRO-WORKFLOW-005",
+        "title": "Media, snapshots, tests, and diagnostics contract",
+        "body": "Use adapter-reported operation progress, status, and artifact identity. Keep artifact storage and emulator-specific compatibility decisions in their owning hosts.",
+        "condition": null,
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-artifact-contract",
+            "text": "Route mutations through authorized instance operations and carry provenance and operation state into the corresponding panels."
+          }
+        ],
+        "status": "pending"
+      }
+    ],
+    "testing": [
+      {
+        "id": "TEST-RETRO-001",
+        "title": "Verify dockable cross-platform ide shell",
+        "body": null,
+        "condition": "Verify each FR-RETRO-001 and TR-RETRO-DESKTOP-001 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01A AGREE 100/100. Linux X11/XTEST tab, tear-away and redock and approved Win32 RemoteControl on distinct native HWNDs passed. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "verify-ac-behavior-desktop-1",
+            "text": "Verify FR-RETRO-001#ac-behavior-desktop-1. On Windows use SharpNinja.Avalonia.RemoteControl on a real Win32 workbench to verify the selected docked tab, float to a distinct native window using the Dock model, and redock to the original group. On Linux verify the same lifecycle and exercise drag-out and redock on an isolated display. The Windows proof uses app-level automation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-behavior-desktop-2",
+            "text": "Verify FR-RETRO-001#ac-behavior-desktop-2. Save and restore a layout across desktop restarts while the emulator session remains independently accessible."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-behavior-desktop-3",
+            "text": "Verify FR-RETRO-001#ac-behavior-desktop-3. Open supported Emulation, console, logs, debugger, snapshot, test, and agent activity views scoped to the selected instance."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01A AGREE 100/100. The workbench ran on both hosts while a separate adapter fixture process had no desktop dependencies in its manifest or loaded assemblies. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "verify-ac-contract-desktop-1",
+            "text": "Verify TR-RETRO-DESKTOP-001#ac-contract-desktop-1. Run the desktop on Windows and Linux without requiring the adapter host to load desktop dependencies."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-contract-desktop-2",
+            "text": "Verify TR-RETRO-DESKTOP-001#ac-contract-desktop-2. Restore the docking layout without altering emulator instance state."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-contract-desktop-3",
+            "text": "Verify TR-RETRO-DESKTOP-001#ac-contract-desktop-3. Reattach to a running instance through the adapter."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TEST-RETRO-002",
+        "title": "Verify target selection and project launch",
+        "body": null,
+        "condition": "Verify each FR-RETRO-002 and TR-RETRO-PROFILE-002 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-target-presets",
+            "text": "Verify FR-RETRO-002#ac-target-presets. The same IDE offers UAE, VICE, and ViceSharp presets and accepts an additional adapter without converting the built-in presets into special cases."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-build-launch",
+            "text": "Verify FR-RETRO-002#ac-build-launch. A failed build exposes a source diagnostic in the IDE and starts no emulator. A successful debug launch opens Emulation for the selected target."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-session-controls",
+            "text": "Verify FR-RETRO-002#ac-session-controls. Display the selected instance and lifecycle. Surface isolated faults, in-progress operations, stale revisions, and loss of control without applying an unauthorized mutation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-profile-contract",
+            "text": "Verify TR-RETRO-PROFILE-002#ac-profile-contract. Validate the shared preset shape independently of adapter-specific payload validation. Keep binaries, ROMs, and endpoint settings external."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-capability-negotiation",
+            "text": "Verify TR-RETRO-PROFILE-002#ac-capability-negotiation. Distinguish deliberate capability unavailability from adapter connection or launch failures."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-003",
+        "title": "Verify emulation video, audio, input, and replay controls",
+        "body": null,
+        "condition": "Verify each FR-RETRO-003 and TR-RETRO-AVINPUT-003 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-render-capture",
+            "text": "Verify FR-RETRO-003#ac-render-capture. Render and capture a known fixture frame for the selected instance."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-audio-input",
+            "text": "Verify FR-RETRO-003#ac-audio-input. Play selected guest audio and route keyboard and pointer input to the selected guest according to the adapter’s capabilities."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-responsive-media",
+            "text": "Verify FR-RETRO-003#ac-responsive-media. Keep controls responsive under video and audio load and display frame-delivery and audio-underrun observations where available."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-seek-volume",
+            "text": "Verify FR-RETRO-003#ac-seek-volume. In a seekable recording, drag the playhead on the progress bar under the time marker and update the displayed timestamp and frame. Set volume independently. For live emulation show elapsed time and disable unavailable seeking."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-media-presentation",
+            "text": "Verify TR-RETRO-AVINPUT-003#ac-media-presentation. Use adapter-described dimensions, format, timing, and input routing. Prevent media, input, and playback state from bleeding between instances."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-004",
+        "title": "Verify debugger, console, and guest inspection tools",
+        "body": null,
+        "condition": "Verify each FR-RETRO-004 and TR-RETRO-DEBUG-004 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-debug-workflow",
+            "text": "Verify FR-RETRO-004#ac-debug-workflow. Pause, step, and continue through a fixture and show the current location, registers, memory, and breakpoint state for the selected target."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-symbol-fallback",
+            "text": "Verify FR-RETRO-004#ac-symbol-fallback. Resolve symbols and source when valid for the selected build. On missing or mismatched symbols retain raw address and disassembly views."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-console-sources",
+            "text": "Verify FR-RETRO-004#ac-console-sources. Expose supported console input, early boot output, guest logs, and host events with distinct sources."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-guest-availability",
+            "text": "Verify FR-RETRO-004#ac-guest-availability. Expose guest-specific inspectors when advertised and describe unavailable capabilities while keeping supported machine-level views usable."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-machine-neutral",
+            "text": "Verify TR-RETRO-DEBUG-004#ac-machine-neutral. The common shell does not assume 68040, AGA, 32-bit addresses, ELF/DWARF, or an A1200 OS guest."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-observation-scoping",
+            "text": "Verify TR-RETRO-DEBUG-004#ac-observation-scoping. Tag observed state by target and instance. Display raw state safely when an optional interpreter or guest extension is unavailable."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-005",
+        "title": "Verify media, snapshots, tests, and diagnostics",
+        "body": null,
+        "condition": "Verify each FR-RETRO-005 and TR-RETRO-WORKFLOW-005 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-media-confirmation",
+            "text": "Verify FR-RETRO-005#ac-media-confirmation. Show attached media for the selected instance and prompt before a destructive operation where policy requires it."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-snapshot-flow",
+            "text": "Verify FR-RETRO-005#ac-snapshot-flow. Show available snapshots, compatibility, compare and restore where supported. Never offer a failed or incomplete snapshot for restore."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-test-diagnostics",
+            "text": "Verify FR-RETRO-005#ac-test-diagnostics. Run a supported test from the IDE, show assertions and failure details, and open exported diagnostic evidence or a supported replay without losing the session context."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-artifact-contract",
+            "text": "Verify TR-RETRO-WORKFLOW-005#ac-artifact-contract. Route mutations through authorized instance operations and carry provenance and operation state into the corresponding panels."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-006",
+        "title": "Verify integrated agent activity and scoped control",
+        "body": null,
+        "condition": "Verify each FR-RETRO-006 and TR-RETRO-AGENT-006 criterion against controlled adapter fixtures. Run desktop checks on Windows and Linux, and report backend integration separately.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-agent-connect",
+            "text": "Verify FR-RETRO-006#ac-agent-connect. From the desktop, connect a configured agent and display reads, authorized actions, and denials for the selected instance."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-agent-reconnect",
+            "text": "Verify FR-RETRO-006#ac-agent-reconnect. On agent or service disconnection, explain the failure and offer reattachment when available. Agent loss does not end a running emulator session."
+          },
+          {
+            "isSatisfied": false,
+            "id": "verify-ac-agent-authorization",
+            "text": "Verify TR-RETRO-AGENT-006#ac-agent-authorization. Agent activity respects host capabilities and permissions and does not introduce a path around the adapter."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-007",
+        "title": "Verify shared commands and MVC dispatch",
+        "body": null,
+        "condition": "Verify FR-RETRO-007 and TR-RETRO-COMMAND-007 with SimpleMVC, Unit of Work, build, and adapter fixtures. Verify menu and command-bar bindings on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-command-parity",
+            "text": "Invoke Build Project separately through a menu and command bar, using the same fixture context. Each invokes the same registered controller route exactly once, reports the same diagnostics, and does not launch an emulator."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-command-availability",
+            "text": "Change target capability and operation state. Both controls update availability and an attempted disabled or stale execution causes no build or emulator mutation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-controller-model",
+            "text": "Run Start Debugging with a successful build and a failed build. Only the successful handler launches the captured target. Both outcomes reach the ViewModel through the observable Model."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-test-simplemvc-views",
+            "text": "Verify every IDE ViewModel type implements IView and is assignable to the package ISimpleView. Register two live instances with distinct keys and remove one without removing the other."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-test-cqrs-unit-of-work",
+            "text": "Prove a typed request is dispatched once by the main controller into the expected Unit of Work handler. Confirm the query fixture produces no write or emulator mutation. Confirm command success, failure, and stale-context rejection produce the correct Model outcome."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-test-toolkit-bindings",
+            "text": "Verify ViewModels implement IView and notify through ObservableObject. Bind menu, command bar, and shortcut to one Toolkit command. Verify eligibility notifications, one subscribed dispatch, running state, and cancellation propagation."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100. The reviewer verified SimpleMVC ownership and registration, typed CQRS, one dispatch per request, Toolkit eligibility and cancellation, and Avalonia results delivered to the originating live view. See the accepted 01B findings in docs/receipts/phase-01-reentrant-layout-hv.md.",
+            "id": "ac-test-view-result-routing",
+            "text": "Register two views and complete a request from one after focusing or docking the other. Assert one correlated completion on the originating Avalonia UI thread. Close or replace a view before delivery and assert there is no stale callback. Exercise success, failure, and cancellation."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-controller-ownership",
+            "text": "Register a workbench view with the main controller and two editor views with the document controller. Assert each command event is handled once by its registered owner and the shared CQRS entry point receives one typed request. Invoke Save in the first editor, activate the second while the save is pending, and assert completion updates the first on the Avalonia UI thread. Unregister the first editor and verify a late callback is suppressed."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01D AGREE 100/100. Win32 and Linux RemoteControl verified the Avalonia Wait overlay, rendering, available commands and restoration. Isolated Linux separately sampled effective OS cursor behavior. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-test-system-wait-cursor",
+            "text": "On Windows and Linux use SharpNinja.Avalonia.RemoteControl to verify the rendered blocked scope receives Avalonia StandardCursorType.Wait, remains the hit target, and restores its normal cursor and input eligibility after the block. Render during the block and invoke an available control. Check docked and floating views, background work, overlapping blocks, success, failure, and cancellation. The Linux platform suite also samples the effective X11 cursor."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TEST-RETRO-008",
+        "title": "Verify localized commands and keyboard bindings",
+        "body": null,
+        "condition": "Verify FR-RETRO-008 and TR-RETRO-LOCALIZATION-008 across Windows and Linux using exact, parent, default, right-to-left, and expanded pseudo-localized resource fixtures.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01B AGREE 100/100 and Phase 01D AGREE 100/100. Shared Toolkit command, descriptor label and icon, desktop bindings and duplicate-gesture rejection were verified with passing managed and native tests. docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-test-gesture-parity",
+            "text": "Compare menu and command bar labels, icons, and shortcut hints. Invoke a command from the keyboard and verify the same command runs once with the same availability. Reject a conflicting binding in an overlapping activation scope."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-resource-fallback",
+            "text": "Resolve a text slug and image slug from exact, parent, and default catalogs, including a locale that has a translated label but reuses the default icon. A missing or mistyped entry produces the specified fallback and diagnostic."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-pack-validation",
+            "text": "Reject malformed patterns, incompatible message parameters, invalid resource types, and image paths outside their pack. Verify the bundled catalog covers all required slugs."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-live-language",
+            "text": "Change the language through the IDE and reopen it to verify persistence. Verify open windows refresh strings, localized icons, and accessible names, honor right-to-left flow, handle expanded pseudo-localized labels, and retain keyboard bindings."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-localized-formatting",
+            "text": "Exercise named arguments, plural and select forms, and locale-specific number and date formatting, including a message resolved through fallback."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TEST-RETRO-009",
+        "title": "Verify emulator bucket and bundle lifecycle",
+        "body": null,
+        "condition": "Verify the Emulators manager and package resolution using fixture Git buckets and archives for Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-bucket-platforms",
+            "text": "Refresh a fixture Git bucket and install the correct host archive. Check manifest revision, entry points, receipt, and clear diagnostics for incompatible platform and adapter contract."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-bundle-integrity",
+            "text": "Exercise a digest mismatch, an invalid archive path, a missing entry point, and an interrupted install. Confirm existing versions and the last valid catalog remain usable."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-bundle-versions",
+            "text": "Pin a project, install a newer release alongside it, launch the pinned version offline, and select a prior verified release. Verify a live session blocks removal of its installed version."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-010",
+        "title": "Verify adapter contract conformance",
+        "body": null,
+        "condition": "Run a shared conformance fixture and exercise the actual supported adapter capabilities for UAE, VICE, and ViceSharp on supported hosts.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-session-contract",
+            "text": "Use the fixture to verify launch and attach, incompatible versions, capability changes, unsupported features, disconnect, reconnect identity, and detach or close behavior."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-control-semantics",
+            "text": "Verify correlated results, mutation revision conflicts, unknown outcome reconciliation, and state reload after an event gap."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-media-ports",
+            "text": "Flood a supported fixture media stream while issuing status and control requests. Verify bounded streams, discontinuity signaling where applicable, and independent control progress."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-port-conformance",
+            "text": "Exercise at least one operation per advertised capability on each shipped backend, and confirm an older client handles a fixture exposing a new optional port."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-011",
+        "title": "Verify editor workflows",
+        "body": null,
+        "condition": "Verify AvaloniaEdit, its tab lifecycle and controller routing, and source navigation on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-buffer-state",
+            "text": "Edit two files, select and navigate within each, undo and redo independently, search and replace, and float and redock a tab while retaining its state."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-save-source",
+            "text": "Verify successful and failed saves and edits made during a pending save. Open a source diagnostic and resolve its line and column."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-breakpoint-navigation",
+            "text": "Open a mapped debugger stop, exercise a supported gutter breakpoint request, and confirm the reported marker. Verify raw debugging remains available for an unmapped source location."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-012",
+        "title": "Verify Project Explorer workspaces",
+        "body": null,
+        "condition": "Verify the project and folder tree, document routing, persistence, and error handling on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-explorer-mixed-roots",
+            "text": "Open a folder-only workspace and a mixed workspace. Expand both root types and open same-name files in different roots by keyboard and pointer. Verify repeat opens activate the right tab and Reveal selects the correct item."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-explorer-persistence",
+            "text": "Reopen a workspace and verify roots, expansion, and selection restore. Verify tree operations use the current workspace when switching while a listing is pending."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-explorer-changes",
+            "text": "Create, rename, and remove files outside the IDE while browsing. Verify targeted refresh and confirm a missing or inaccessible root leaves another root usable."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-013",
+        "title": "Verify Git integration across workspace contexts",
+        "body": null,
+        "condition": "Test native Git integrations on Windows and Linux with isolated repositories, a local bare remote, and controlled credential and extension fixtures.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-git-multiple-repos",
+            "text": "Exercise clone, init, nested roots, linked worktrees, same-name files, and unusual paths. Verify repo selection and worktree-specific status and indexing."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-git-stage-and-push",
+            "text": "Verify partial staging and unstaging, commit and amend, history and blame, tags, branches, fetch, pull and push including divergence, rejected updates, and configured authentication and signing."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-git-recovery",
+            "text": "Exercise stash and patches, merge and rebase conflicts, start an operation externally, edit and stage resolutions, and use native continue, abort and reset. Verify stale hunks, canceled operations, and dirty buffers."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-git-extensions",
+            "text": "Verify submodule and linked-worktree management, installed LFS integration, and IDE refresh after native terminal or external Git changes."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-014",
+        "title": "Verify LSP conformance and editor workflows",
+        "body": null,
+        "condition": "Verify deterministic LSP fixtures and real clangd and rust-analyzer interoperability on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-language-session",
+            "text": "Exercise initialize and shutdown, static and dynamic capability changes, multi-root routing, unsupported features, and restart after process failure."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-language-documents",
+            "text": "Verify URI and Unicode positions, full and incremental sync from unsaved buffers, dirty files, cancellation, late replies, and server generation changes."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-language-features",
+            "text": "Exercise completion, hover, diagnostics, navigation, code actions, and accepted and rejected workspace edits with a fixture. Verify live clangd and rust-analyzer behavior in small projects."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-015",
+        "title": "Verify full MCP coverage and transport parity",
+        "body": null,
+        "condition": "Verify the official SDK integration, complete tool inventory, equivalent desktop effects, and scoped requests on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-mcp-inventory",
+            "text": "Compare supported IDE registrations and tool schemas. Invoke representative tools from every feature area in the coverage matrix and verify every supported action is registered."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-test-mcp-same-instance",
+            "text": "Attach through stdio and Streamable HTTP to one IDE instance and exercise discovery and typed invocation. Compare UI and MCP effects and verify changes reach the correct attached view."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-mcp-scope",
+            "text": "Reject an unauthorized client, wrong workspace, stale revision, or missing backend capability. Confirm rejected calls have no unintended effect, and verify Git and emulator operations preserve domain permissions."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-mcp-operation",
+            "text": "Verify async progress, operation retrieval, cancellation, and bounded diagnostic or image results. Exercise clients with and without the negotiated Tasks extension."
+          },
+          {
+            "isSatisfied": true,
+            "evidence": "2026-11-26 Phase 01C AGREE 99/99. UI and both MCP transports exercised the same selected workbench with typed results, public ViewModel context and scoped grants. See the accepted 01C findings in docs/receipts/phase-01-reentrant-layout-hv.md and production regression in docs/receipts/phase-01-workbench-mcp.md.",
+            "id": "ac-test-mcp-viewmodel-context",
+            "text": "Compare discovered MCP context schemas with the public ViewModel contract, round-trip a captured context into a tool call, and verify closed registrations, mismatched workspace or target, stale revisions, and undeclared ViewModel members are handled correctly."
+          }
+        ],
+        "status": "in_progress"
+      },
+      {
+        "id": "TEST-RETRO-016",
+        "title": "Verify CPU family debugging and endian preferences",
+        "body": null,
+        "condition": "Verify the debugger CPU model, timing, normalized views and byte-order preference using independent fixtures on Windows and Linux.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-cpu-families",
+            "text": "In CpuFamilyDebuggerTests, cover 6502, 6809, Z80, 8080, 8086, 6800, and 68000 with independent register/flag reference cases and known byte encodings for representative instructions, addressing modes, timing conditions and invalid opcodes. Verify FR-RETRO-016#ac-debugger-cpu-families and TR-RETRO-CPU-016#ac-cpu-reference-model."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-cpu-clock-phase",
+            "text": "In CpuClockPhaseTests, verify nominal and conditional cycle counts and a deterministic clock-domain phase and bus-event sequence. Verify a matching supported cycle or phase step and unavailable controls when telemetry is absent. Cover FR-RETRO-016#ac-debugger-cpu-timing and TR-RETRO-CPU-016#ac-cpu-timing-provenance."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-platform-debugger-layout",
+            "text": "In PlatformDebuggerViewTests, compare disassembly and memory layouts with independent fixtures for the declared platforms. Verify address width, bytes, mnemonic or equivalent instruction text, optional symbols, region bounds, and distinct banked or segmented addresses. Cover FR-RETRO-016#ac-debugger-platform-views and TR-RETRO-CPU-016#ac-debugger-layout-contract."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-debugger-endianness",
+            "text": "In DebuggerByteOrderTests, use known multibyte sequences under distinct emulator and address-space defaults. Verify selection, persistence across restart, effective order on target switch, restored Default, and unavailable metadata. Assert unchanged bytes, execution state, and instruction decode. Cover FR-RETRO-016#ac-debugger-endian-toggle and TR-RETRO-CPU-016#ac-debugger-endian-precedence."
+          }
+        ],
+        "status": "pending"
+      },
+      {
+        "id": "TEST-RETRO-017",
+        "title": "Verify machine descriptor interoperability",
+        "body": null,
+        "condition": "Verify a deterministic adapter-to-debugger descriptor contract, mapping changes, compatibility, and shipped emulator provider translations on their supported hosts.",
+        "description": null,
+        "acceptanceCriteria": [
+          {
+            "isSatisfied": false,
+            "id": "ac-test-machine-descriptor-contract",
+            "text": "In MachineDescriptorConformanceTests, launch and attach fixtures with distinct CPU variants and one multi-CPU target. Verify exact descriptor identity, clock, byte order, region limits and profile references. Exercise the advertised machine description path on each shipped adapter and verify normalized values. Cover FR-RETRO-017#ac-machine-description-discovery and TR-RETRO-MACHINE-017#ac-descriptor-schema."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-live-machine-maps",
+            "text": "In MachineMemoryMapTests, switch a bank or overlay and reconnect after an event gap. Verify current boundaries, map revision, and selected-instance scoping for disassembly and memory. Exercise stale and wrong-target operations, region boundaries, and device access limits. Cover FR-RETRO-017#ac-machine-description-live-map and TR-RETRO-MACHINE-017#ac-descriptor-revision."
+          },
+          {
+            "isSatisfied": false,
+            "id": "ac-test-machine-descriptor-compatibility",
+            "text": "In MachineDescriptorCompatibilityTests, exercise missing descriptors, unknown profiles, incompatible versions, malformed limits and ambiguous overlaps. Verify safe advertised raw inspection and common session handling remain available and state from another instance is never reused. Cover FR-RETRO-017#ac-machine-description-legacy and TR-RETRO-MACHINE-017#ac-descriptor-compatibility."
+          }
+        ],
+        "status": "pending"
+      }
+    ],
+    "mappings": [
+      {
+        "frId": "FR-RETRO-001",
+        "trIds": [
+          "TR-RETRO-DESKTOP-001"
+        ],
+        "testIds": [
+          "TEST-RETRO-001"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-002",
+        "trIds": [
+          "TR-RETRO-PROFILE-002"
+        ],
+        "testIds": [
+          "TEST-RETRO-002"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-003",
+        "trIds": [
+          "TR-RETRO-AVINPUT-003"
+        ],
+        "testIds": [
+          "TEST-RETRO-003"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-004",
+        "trIds": [
+          "TR-RETRO-DEBUG-004"
+        ],
+        "testIds": [
+          "TEST-RETRO-004"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-005",
+        "trIds": [
+          "TR-RETRO-WORKFLOW-005"
+        ],
+        "testIds": [
+          "TEST-RETRO-005"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-006",
+        "trIds": [
+          "TR-RETRO-AGENT-006"
+        ],
+        "testIds": [
+          "TEST-RETRO-006"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-007",
+        "trIds": [
+          "TR-RETRO-COMMAND-007"
+        ],
+        "testIds": [
+          "TEST-RETRO-007"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-008",
+        "trIds": [
+          "TR-RETRO-LOCALIZATION-008"
+        ],
+        "testIds": [
+          "TEST-RETRO-008"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-009",
+        "trIds": [
+          "TR-RETRO-BUNDLE-009"
+        ],
+        "testIds": [
+          "TEST-RETRO-009"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-010",
+        "trIds": [
+          "TR-RETRO-ADAPTER-010"
+        ],
+        "testIds": [
+          "TEST-RETRO-010"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-011",
+        "trIds": [
+          "TR-RETRO-EDITOR-011"
+        ],
+        "testIds": [
+          "TEST-RETRO-011"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-012",
+        "trIds": [
+          "TR-RETRO-EXPLORER-012"
+        ],
+        "testIds": [
+          "TEST-RETRO-012"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-013",
+        "trIds": [
+          "TR-RETRO-GIT-013"
+        ],
+        "testIds": [
+          "TEST-RETRO-013"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-014",
+        "trIds": [
+          "TR-RETRO-LSP-014"
+        ],
+        "testIds": [
+          "TEST-RETRO-014"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-015",
+        "trIds": [
+          "TR-RETRO-MCP-015"
+        ],
+        "testIds": [
+          "TEST-RETRO-015"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-016",
+        "trIds": [
+          "TR-RETRO-CPU-016"
+        ],
+        "testIds": [
+          "TEST-RETRO-016"
+        ]
+      },
+      {
+        "frId": "FR-RETRO-017",
+        "trIds": [
+          "TR-RETRO-MACHINE-017"
+        ],
+        "testIds": [
+          "TEST-RETRO-017"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> get "/F:/GitHub/retro-ide-validation-256919ac31b74cb48a66c748ea92e24c/receipt.zip" "/home/sharpninja/.cache/retro-ide-validation/retro-phase02-win-launcher-52hX6f/receipt.zip"

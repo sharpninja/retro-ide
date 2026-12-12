@@ -1,0 +1,5 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> mkdir "/F:/GitHub/retro-ide-hv-phase02-fresh-20261126T092914"
+sftp> put "/home/sharpninja/.cache/retro-ide-validation/retro-fresh-phase02-hv-pYYLkL/candidate-20261126T092914.zip" "/F:/GitHub/retro-ide-hv-phase02-fresh-20261126T092914/candidate.zip"

@@ -1,0 +1,8 @@
+Test run for /home/sharpninja/github/retro-ide/tests/RetroIde.UnitTests/bin/Release/net10.0/RetroIde.UnitTests.dll (.NETCoreApp,Version=v10.0)
+Test run for /home/sharpninja/github/retro-ide/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 184 ms - RetroIde.UnitTests.dll (net10.0)
+
+Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)

@@ -1,0 +1,40 @@
+{
+  "gate": "Live",
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T09:16:49.0042816-06:00",
+  "finished": "2026-11-26T09:16:54.0017413-06:00",
+  "recordedAt": "2026-11-26T09:16:58.1965889-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "a6d5cb999d0a1b2998944fc8b36403960600e062",
+  "testCommit": "9281e43be89399c9b96f67e21b9313b22d174d72",
+  "test": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.cs",
+  "testSha256": "051073318d9dad0d2b5de976e1bef1870d5e0e3dac1cb07d795e88bf3a09349b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.Live.cs",
+  "sourceFileSha256": "05476458f432037703d88c8b29f65b69629d56057773fda4c80f89d4696722ac",
+  "runId": "02c072e9-4f32-4965-a979-12416ac03670",
+  "trx": "workbench-red.trx",
+  "trxSha256": "6595e964e46c33bff60d92cbef0f2dec5aad13ecbc5c4cf24d01dc379a17d503",
+  "testRequirements": [
+    "TEST-RETRO-008#ac-test-resource-fallback",
+    "TEST-RETRO-008#ac-test-pack-validation",
+    "TEST-RETRO-008#ac-test-localized-formatting"
+  ],
+  "passed": 5,
+  "failed": 1,
+  "failure": "The workbench application did not expose the typed locale catalog.",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02LocalizationContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T091602-localization-redelivery",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ]
+}

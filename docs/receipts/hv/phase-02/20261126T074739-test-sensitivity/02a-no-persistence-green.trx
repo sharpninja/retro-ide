@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="bdd8f5de-6c9b-4343-83c0-71b9d86d6292" name="@LAB-OMARCHY 2026-11-26 07:47:55" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:47:55.8323224-06:00" queuing="2026-11-26T07:47:55.8323226-06:00" start="2026-11-26T07:47:54.3646321-06:00" finish="2026-11-26T07:47:55.8422534-06:00" />
+  <TestSettings name="default" id="7ec167d9-72b2-46fc-9f58-0df43c050b78">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_47_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="aa0b4027-7dde-40e3-a901-11b7e75b29cc" testId="21710e03-c583-58a7-6f55-614b1af0d4df" testName="RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root" computerName="LAB-OMARCHY" duration="00:00:00.0755714" startTime="2026-11-26T07:47:55.5807588-06:00" endTime="2026-11-26T07:47:55.6781343-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa0b4027-7dde-40e3-a901-11b7e75b29cc">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsType() Failure: Value is null
+Expected: typeof(RetroIde.Application.Workspaces.WorkspaceExplorer)
+Actual:   null</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root() in /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs:line 142
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root" storage="/tmp/retroide-test-sensitivity-anhes0/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="21710e03-c583-58a7-6f55-614b1af0d4df">
+      <Execution id="aa0b4027-7dde-40e3-a901-11b7e75b29cc" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.ExplorerWorkspaceTests" name="Restores_the_explorer_snapshot_with_an_unavailable_root" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="21710e03-c583-58a7-6f55-614b1af0d4df" executionId="aa0b4027-7dde-40e3-a901-11b7e75b29cc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.24]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.53]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.74]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:00.92]       Assert.IsType() Failure: Value is null
+[xUnit.net 00:00:00.92]       Expected: typeof(RetroIde.Application.Workspaces.WorkspaceExplorer)
+[xUnit.net 00:00:00.92]       Actual:   null
+[xUnit.net 00:00:00.92]       Stack Trace:
+[xUnit.net 00:00:00.92]         /tmp/retroide-test-sensitivity-anHES0/tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs(142,0): at RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root()
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.95]   Finished:    RetroIde.IntegrationTests (ID = '7b23134b2afeb0eb63fa2ca2932aecfabc36f038c35bed9dc11b21f1d74219a5')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T07:47:55.6922764-06:00">
+        <Text>[xUnit.net 00:00:00.92]     RetroIde.IntegrationTests.ExplorerWorkspaceTests.Restores_the_explorer_snapshot_with_an_unavailable_root [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

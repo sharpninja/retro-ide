@@ -1,0 +1,4 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> get "/F:/GitHub/retro-ide-hv-phase02-20261126T064647/verdict.md" "/home/sharpninja/github/retro-ide/docs/receipts/hv/20261126T064647-phase-02.verdict.md"

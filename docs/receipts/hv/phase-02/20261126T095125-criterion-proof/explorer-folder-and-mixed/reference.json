@@ -1,0 +1,43 @@
+{
+  "gate": "Reference",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-mixed-roots",
+  "covers": [
+    "folder-only source opening",
+    "mixed root source opening",
+    "keyboard activation",
+    "pointer activation",
+    "reveal exact source",
+    "repeat open preserves identity"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:24:31.4114160-06:00",
+  "finished": "2026-11-26T10:24:38.8934859-06:00",
+  "recordedAt": "2026-11-26T10:24:43.7478992-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "f7c5b50d356aab9159a8028481bcbe67b8065145",
+  "testCommit": "3282fce0c0bbfcafa143dc99c144092ac6a2d4ef",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.cs",
+  "testSha256": "ee9d8a544085add4ad36f7f686e0be1ff03042ddf378cf36eceddbaeef5a97d4",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.cs",
+  "sourceFileSha256": "ee9d8a544085add4ad36f7f686e0be1ff03042ddf378cf36eceddbaeef5a97d4",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-folder-and-mixed",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ],
+  "runId": "fde2f59f-9fad-4083-953b-6e59fcdd3653",
+  "trx": "reference.trx",
+  "trxSha256": "420e399563273729e77b9f3879fc93946e67c9cea9b5dae45bd1858aa7ba2925",
+  "passed": 4,
+  "failed": 0,
+  "failure": null
+}

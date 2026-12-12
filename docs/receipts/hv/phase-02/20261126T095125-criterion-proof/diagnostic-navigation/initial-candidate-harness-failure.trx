@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c7005962-f102-46a4-b0ab-dd6fff32df7f" name="@LAB-OMARCHY 2026-11-26 09:56:19" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T09:56:19.1645040-06:00" queuing="2026-11-26T09:56:19.1645041-06:00" start="2026-11-26T09:56:17.2579472-06:00" finish="2026-11-26T09:56:20.9182683-06:00" />
+  <TestSettings name="default" id="e44ed767-dabb-4928-8d8a-bac76e1ee181">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_09_56_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="4562cf3c-6583-45bd-ae44-833754a4cdc3" testId="fcc2da24-1e12-93cb-8278-e30af9ddd3bf" testName="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-line&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0014482" startTime="2026-11-26T09:56:18.6365129-06:00" endTime="2026-11-26T09:56:18.6380264-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4562cf3c-6583-45bd-ae44-833754a4cdc3" />
+    <UnitTestResult executionId="68c7fe69-f9f9-4846-a1ed-ade17addc982" testId="6139f7e9-c24d-ba6d-0958-30aab2877764" testName="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;accepts-zero&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0024897" startTime="2026-11-26T09:56:18.6419012-06:00" endTime="2026-11-26T09:56:18.6444250-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="68c7fe69-f9f9-4846-a1ed-ade17addc982" />
+    <UnitTestResult executionId="1a7959aa-5d77-48bb-add4-bb1e99ecbc02" testId="ec299a8c-2401-4cfd-39fa-626ea6d22edc" testName="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-column&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0513175" startTime="2026-11-26T09:56:18.5626911-06:00" endTime="2026-11-26T09:56:18.6269746-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a7959aa-5d77-48bb-add4-bb1e99ecbc02" />
+    <UnitTestResult executionId="713cfa5c-f804-48a3-865c-a84fae695c8e" testId="0ff6077c-3e39-cc04-7093-206e7bb5d59d" testName="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor" computerName="LAB-OMARCHY" duration="00:00:01.9215087" startTime="2026-11-26T09:56:18.8487338-06:00" endTime="2026-11-26T09:56:20.7852398-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="713cfa5c-f804-48a3-865c-a84fae695c8e">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.IsAssignableFrom() Failure: Value is null
+Expected: typeof(System.Reflection.PropertyInfo)
+Actual:   null</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.LiveNavigation.Read(Object instance, String name) in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs:line 117
+   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.LiveNavigation.NavigateAsync(DiagnosticLocation request) in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs:line 74
+   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.VerifyNavigationAsync(INavigationPort editor, DiagnosticSource source) in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs:line 26
+   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor() in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs:line 42
+   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor() in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs:line 42
+   at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor() in /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs:line 42
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f547142e-9237-4359-9e27-5a6c9172a993" testId="90a6ad91-7923-5b68-5cd0-03dbe357c22a" testName="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-source&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0031720" startTime="2026-11-26T09:56:18.6383306-06:00" endTime="2026-11-26T09:56:18.6415334-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f547142e-9237-4359-9e27-5a6c9172a993" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-line&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="fcc2da24-1e12-93cb-8278-e30af9ddd3bf">
+      <Execution id="4562cf3c-6583-45bd-ae44-833754a4cdc3" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests" name="Diagnostic_reference_rejects_wrong_source_or_position" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;accepts-zero&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="6139f7e9-c24d-ba6d-0958-30aab2877764">
+      <Execution id="68c7fe69-f9f9-4846-a1ed-ade17addc982" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests" name="Diagnostic_reference_rejects_wrong_source_or_position" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-column&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="ec299a8c-2401-4cfd-39fa-626ea6d22edc">
+      <Execution id="1a7959aa-5d77-48bb-add4-bb1e99ecbc02" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests" name="Diagnostic_reference_rejects_wrong_source_or_position" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="0ff6077c-3e39-cc04-7093-206e7bb5d59d">
+      <Execution id="713cfa5c-f804-48a3-865c-a84fae695c8e" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests" name="Diagnostic_fixture_navigates_the_rendered_editor" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_reference_rejects_wrong_source_or_position(fault: &quot;wrong-source&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="90a6ad91-7923-5b68-5cd0-03dbe357c22a">
+      <Execution id="f547142e-9237-4359-9e27-5a6c9172a993" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests" name="Diagnostic_reference_rejects_wrong_source_or_position" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fcc2da24-1e12-93cb-8278-e30af9ddd3bf" executionId="4562cf3c-6583-45bd-ae44-833754a4cdc3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6139f7e9-c24d-ba6d-0958-30aab2877764" executionId="68c7fe69-f9f9-4846-a1ed-ade17addc982" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec299a8c-2401-4cfd-39fa-626ea6d22edc" executionId="1a7959aa-5d77-48bb-add4-bb1e99ecbc02" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ff6077c-3e39-cc04-7093-206e7bb5d59d" executionId="713cfa5c-f804-48a3-865c-a84fae695c8e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="90a6ad91-7923-5b68-5cd0-03dbe357c22a" executionId="f547142e-9237-4359-9e27-5a6c9172a993" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="4" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.26]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.58]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.81]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=diagnostic-navigation-contract workspace=d4e89d81-e6fb-42e5-94e5-288bf6f305e2 view=e122853d-5e62-490a-ac80-aaeccfcb713b operation=694baf4f-1d82-4bd6-b248-28a7a74809c9 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=diagnostic-navigation-contract workspace=d4e89d81-e6fb-42e5-94e5-288bf6f305e2 view=e122853d-5e62-490a-ac80-aaeccfcb713b operation=53699adb-1c30-430b-950f-4e85f686ebdb outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=diagnostic-navigation-contract workspace=d4e89d81-e6fb-42e5-94e5-288bf6f305e2 view=e122853d-5e62-490a-ac80-aaeccfcb713b operation=56048659-6cd1-44f3-a644-0c811bce90f7 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=diagnostic-navigation-contract workspace=d4e89d81-e6fb-42e5-94e5-288bf6f305e2 view=e122853d-5e62-490a-ac80-aaeccfcb713b operation=eba8a4b6-7872-4218-a997-14689640aa2b outcome=ok
+[xUnit.net 00:00:03.13]       Assert.IsAssignableFrom() Failure: Value is null
+[xUnit.net 00:00:03.13]       Expected: typeof(System.Reflection.PropertyInfo)
+[xUnit.net 00:00:03.13]       Actual:   null
+[xUnit.net 00:00:03.13]       Stack Trace:
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs(117,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.LiveNavigation.Read(Object instance, String name)
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs(74,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.LiveNavigation.NavigateAsync(DiagnosticLocation request)
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs(26,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.VerifyNavigationAsync(INavigationPort editor, DiagnosticSource source)
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs(42,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor()
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs(42,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor()
+[xUnit.net 00:00:03.13]         /home/sharpninja/github/retro-ide/.worktrees/phase02-diagnostic-probe/tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs(42,0): at RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor()
+[xUnit.net 00:00:03.13]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:03.15]   Finished:    RetroIde.IntegrationTests (ID = 'c8b1afeaebbfea3e9af1eb11e04752f861dda866b8378e68cf410c2f70ee14c2')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T09:56:20.7948616-06:00">
+        <Text>[xUnit.net 00:00:03.13]     RetroIde.IntegrationTests.Phase02DiagnosticNavigationContractTests.Diagnostic_fixture_navigates_the_rendered_editor [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

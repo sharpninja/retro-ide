@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02b-no-textmate",
+  "test": "Supported_sources_get_syntax_highlighting_and_unknown_extensions_remain_plain_text",
+  "productionPath": "src/RetroIde.Workbench/DocumentSurface.cs",
+  "removedBehavior": "Grammars.GetLanguageByExtension(extension) is { } language",
+  "replacement": "Grammars.GetLanguageByExtension(extension + \".unsupported\") is { } language",
+  "testSha256": "359bf1339ea3d720d8cba3456ffaa81d0c248d4db2dd261228fe5bcb551e4cb7",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "d08507b3d9dee153fa37e2b71ed1c71cb7008d0f9ba2a9210650c16e2075f2a2",
+      "started": "2026-11-26T07:48:59.8977907-06:00",
+      "completed": "2026-11-26T07:49:06.2326664-06:00",
+      "runId": "3b902b99-7ee0-485d-ada7-8ef7edb46cca",
+      "result": "failed",
+      "runtimeFile": "02b-no-textmate-red.trx",
+      "trxSha256": "8fabbf322be58da85c0c77c885ff4cc4d01f9038e6b3f959d3b7e965e6110e31"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "da5b44ae3f076825831a9efb3a291286260215f98a39dc680823604f3008e6d0",
+      "started": "2026-11-26T07:49:06.2333255-06:00",
+      "completed": "2026-11-26T07:49:12.8324092-06:00",
+      "runId": "c8f1217e-41c1-4c6f-bbdc-9b84bb493f6c",
+      "result": "passed",
+      "runtimeFile": "02b-no-textmate-green.trx",
+      "trxSha256": "e847c9228a5a6dc3d744f131bdab71f85035fe33b8d9088f5c5dada5386a8c11"
+    }
+  ]
+}

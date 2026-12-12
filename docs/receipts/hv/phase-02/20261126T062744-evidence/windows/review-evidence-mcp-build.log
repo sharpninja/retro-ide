@@ -1,0 +1,9 @@
+  Determining projects to restore...
+  Restored /tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj (in 251 ms).
+/tmp/retro-phase02-scoped-mcp/Program.cs(68,15): warning MA0015: Use an overload of 'System.ArgumentException' with the parameter name (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0015.md) [/tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj]
+/tmp/retro-phase02-scoped-mcp/Program.cs(15,69): warning MA0099: Use Explicit enum value for 'FileAttributes' instead of 0 (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0099.md) [/tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj]
+/tmp/retro-phase02-scoped-mcp/Program.cs(21,8): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj]
+/tmp/retro-phase02-scoped-mcp/Program.cs(43,9): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj]
+/tmp/retro-phase02-scoped-mcp/Program.cs(47,9): warning MA0004: Use Task.ConfigureAwait(false) if the current SynchronizationContext is not needed (https://github.com/meziantou/Meziantou.Analyzer/blob/main/docs/Rules/MA0004.md) [/tmp/retro-phase02-scoped-mcp/ReviewEvidence.csproj]
+  ReviewEvidence -> /tmp/retro-phase02-scoped-mcp/bin/Release/net10.0/win-x64/ReviewEvidence.dll
+  ReviewEvidence -> /tmp/retro-hv-phase02-rpYC4d/packet/reviewer-input/

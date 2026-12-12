@@ -1,0 +1,7 @@
+  Determining projects to restore...
+  Restored /tmp/retroide-test-sensitivity-3yNSde/tests/RetroIde.AdapterFixture/RetroIde.AdapterFixture.csproj (in 310 ms).
+  Restored /tmp/retroide-test-sensitivity-3yNSde/src/RetroIde.Mcp.Stdio/RetroIde.Mcp.Stdio.csproj (in 313 ms).
+  Restored /tmp/retroide-test-sensitivity-3yNSde/src/RetroIde.Application/RetroIde.Application.csproj (in 310 ms).
+  Restored /tmp/retroide-test-sensitivity-3yNSde/src/RetroIde.Workbench/RetroIde.Workbench.csproj (in 317 ms).
+  Restored /tmp/retroide-test-sensitivity-3yNSde/src/RetroIde.Mcp/RetroIde.Mcp.csproj (in 310 ms).
+  Restored /tmp/retroide-test-sensitivity-3yNSde/tests/RetroIde.IntegrationTests/RetroIde.IntegrationTests.csproj (in 334 ms).

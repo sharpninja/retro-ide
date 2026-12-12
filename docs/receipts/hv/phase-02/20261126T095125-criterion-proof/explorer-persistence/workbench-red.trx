@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="c9b7d449-fe81-4484-a3db-7fb59f1ef6f6" name="@LAB-OMARCHY 2026-11-26 10:28:00" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T10:28:00.6449445-06:00" queuing="2026-11-26T10:28:00.6449447-06:00" start="2026-11-26T10:27:58.1445506-06:00" finish="2026-11-26T10:28:00.6554625-06:00" />
+  <TestSettings name="default" id="2156fd7a-600f-413d-9a77-3175bb08b489">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_10_28_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="642b3333-e3df-43f2-b23d-85dca4dd8372" testId="fb2559b6-5572-d2de-32fd-8f947b86e8c8" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-expansion&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0024480" startTime="2026-11-26T10:28:00.4754452-06:00" endTime="2026-11-26T10:28:00.4779371-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="642b3333-e3df-43f2-b23d-85dca4dd8372" />
+    <UnitTestResult executionId="b37ae42d-7eee-430e-bd34-7525a88a4783" testId="fbac0dc1-2a5b-4ae5-6ec1-9a4a6415dcbc" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0105040" startTime="2026-11-26T10:28:00.4610917-06:00" endTime="2026-11-26T10:28:00.4716468-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b37ae42d-7eee-430e-bd34-7525a88a4783" />
+    <UnitTestResult executionId="8bbb78dc-2df2-4c28-91ea-d6ebac3de278" testId="766d13a5-59c1-141f-8ba0-ad06c86470a0" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;load-old-workspace&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0025442" startTime="2026-11-26T10:28:00.4580051-06:00" endTime="2026-11-26T10:28:00.4605951-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8bbb78dc-2df2-4c28-91ea-d6ebac3de278" />
+    <UnitTestResult executionId="4165a22f-9c9e-4ca6-a2ea-6ef97b16077d" testId="0daf32db-8957-91c4-2f41-8647114f0e95" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing" computerName="LAB-OMARCHY" duration="00:00:00.5756718" startTime="2026-11-26T10:27:59.7621591-06:00" endTime="2026-11-26T10:28:00.3631002-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4165a22f-9c9e-4ca6-a2ea-6ef97b16077d">
+      <Output>
+        <ErrorInfo>
+          <Message>The live workbench did not advertise workspace_list_roots for Explorer persistence.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing() in /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs:line 25
+   at RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing() in /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs:line 29
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9e515343-99c9-41ee-b811-2cb67c31ac83" testId="b547b15f-3951-a5d5-d712-a1c1324f8f53" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-selection&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0028769" startTime="2026-11-26T10:28:00.4720989-06:00" endTime="2026-11-26T10:28:00.4750187-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e515343-99c9-41ee-b811-2cb67c31ac83" />
+    <UnitTestResult executionId="2ba9b361-5453-4dc6-ba93-ea7caa19e642" testId="fab51eab-2b71-c78a-17e8-91a93fae8f85" testName="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;return-old-listing&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0708181" startTime="2026-11-26T10:28:00.3832907-06:00" endTime="2026-11-26T10:28:00.4552409-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2ba9b361-5453-4dc6-ba93-ea7caa19e642" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="fbac0dc1-2a5b-4ae5-6ec1-9a4a6415dcbc">
+      <Execution id="b37ae42d-7eee-430e-bd34-7525a88a4783" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Reference_detects_persistence_and_workspace_ownership_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;load-old-workspace&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="766d13a5-59c1-141f-8ba0-ad06c86470a0">
+      <Execution id="8bbb78dc-2df2-4c28-91ea-d6ebac3de278" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Reference_detects_persistence_and_workspace_ownership_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="0daf32db-8957-91c4-2f41-8647114f0e95">
+      <Execution id="4165a22f-9c9e-4ca6-a2ea-6ef97b16077d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Explorer_restores_workspace_and_rejects_a_retired_listing" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-expansion&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="fb2559b6-5572-d2de-32fd-8f947b86e8c8">
+      <Execution id="642b3333-e3df-43f2-b23d-85dca4dd8372" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Reference_detects_persistence_and_workspace_ownership_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;return-old-listing&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="fab51eab-2b71-c78a-17e8-91a93fae8f85">
+      <Execution id="2ba9b361-5453-4dc6-ba93-ea7caa19e642" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Reference_detects_persistence_and_workspace_ownership_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Reference_detects_persistence_and_workspace_ownership_faults(fault: &quot;drop-selection&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b547b15f-3951-a5d5-d712-a1c1324f8f53">
+      <Execution id="9e515343-99c9-41ee-b811-2cb67c31ac83" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests" name="Reference_detects_persistence_and_workspace_ownership_faults" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fb2559b6-5572-d2de-32fd-8f947b86e8c8" executionId="642b3333-e3df-43f2-b23d-85dca4dd8372" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fbac0dc1-2a5b-4ae5-6ec1-9a4a6415dcbc" executionId="b37ae42d-7eee-430e-bd34-7525a88a4783" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="766d13a5-59c1-141f-8ba0-ad06c86470a0" executionId="8bbb78dc-2df2-4c28-91ea-d6ebac3de278" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0daf32db-8957-91c4-2f41-8647114f0e95" executionId="4165a22f-9c9e-4ca6-a2ea-6ef97b16077d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b547b15f-3951-a5d5-d712-a1c1324f8f53" executionId="9e515343-99c9-41ee-b811-2cb67c31ac83" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fab51eab-2b71-c78a-17e8-91a93fae8f85" executionId="2ba9b361-5453-4dc6-ba93-ea7caa19e642" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="6" executed="6" passed="5" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.27]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.60]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.85]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:01.78]       The live workbench did not advertise workspace_list_roots for Explorer persistence.
+[xUnit.net 00:00:01.78]       Stack Trace:
+[xUnit.net 00:00:01.78]         /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs(25,0): at RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing()
+[xUnit.net 00:00:01.78]         /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof/tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs(29,0): at RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing()
+[xUnit.net 00:00:01.78]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:01.91]   Finished:    RetroIde.IntegrationTests (ID = '5d7cd4ec032057dd1e5cf534134cd047080a8887fd4dd34c9c8f69b5610b29e6')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T10:28:00.3744647-06:00">
+        <Text>[xUnit.net 00:00:01.77]     RetroIde.IntegrationTests.Phase02ExplorerPersistenceContractTests.Explorer_restores_workspace_and_rejects_a_retired_listing [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

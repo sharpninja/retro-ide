@@ -1,0 +1,37 @@
+{
+  "gate": "LiveCorrection",
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T09:57:16.6450355-06:00",
+  "finished": "2026-11-26T09:57:25.1509774-06:00",
+  "recordedAt": "2026-11-26T09:57:30.0391465-06:00",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-proof",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "586f334fccfcfefa1fde7629ffcafc264c200fa7",
+  "testCommit": "aef615dd6cc89c1afa94213712d436d7bbe21d6a",
+  "test": "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs",
+  "testSha256": "c8cc796ba7137ba95a911442e8ccf3c2534dcc34c419816b03d56ed02fc47e5b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs",
+  "sourceFileSha256": "555160e66f1cbe706f6a1936aa4e3bceba38e447f33faaf9035f2ec816b323ac",
+  "runId": "39845086-4cfe-461a-b88d-b7651a5d0c51",
+  "trx": "workbench-red-corrected.trx",
+  "trxSha256": "1daad9cc161ec4d27a6948a5805960ab289610051df53a803cb62b2f58b3f6b6",
+  "testRequirements": [
+    "TEST-RETRO-011#ac-test-save-source"
+  ],
+  "passed": 4,
+  "failed": 1,
+  "failure": "The live workbench did not advertise diagnostic source navigation.",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02DiagnosticNavigationContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/diagnostic-navigation",
+    "--logger",
+    "trx;LogFileName=workbench-red-corrected.trx"
+  ]
+}

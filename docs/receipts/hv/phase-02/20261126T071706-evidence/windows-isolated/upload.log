@@ -1,0 +1,8 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> mkdir "/F:/GitHub/retro-ide-validation-97aec1559e384658b443fc03bb519081"
+sftp> put "/tmp/retro-phase02-win-runtime-ANayNw/windows-runtime.zip" "/F:/GitHub/retro-ide-validation-97aec1559e384658b443fc03bb519081/candidate.zip"
+sftp> put "/tmp/retro-phase02-win-launcher-PkWpMH/launcher/WindowsEvidence.dll" "/F:/GitHub/retro-ide-validation-97aec1559e384658b443fc03bb519081/WindowsEvidence.dll"
+sftp> put "/tmp/retro-phase02-win-launcher-PkWpMH/launcher/WindowsEvidence.deps.json" "/F:/GitHub/retro-ide-validation-97aec1559e384658b443fc03bb519081/WindowsEvidence.deps.json"
+sftp> put "/tmp/retro-phase02-win-launcher-PkWpMH/launcher/WindowsEvidence.runtimeconfig.json" "/F:/GitHub/retro-ide-validation-97aec1559e384658b443fc03bb519081/WindowsEvidence.runtimeconfig.json"

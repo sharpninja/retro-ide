@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="f5c7d9a2-ceff-4d18-bf55-cd454edf4ffb" name="@LAB-OMARCHY 2026-11-26 07:48:54" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T07:48:54.0106217-06:00" queuing="2026-11-26T07:48:54.0106218-06:00" start="2026-11-26T07:48:51.4882648-06:00" finish="2026-11-26T07:48:54.0178039-06:00" />
+  <TestSettings name="default" id="9f678442-f6b9-41ba-98fa-f80d158008be">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_07_48_54" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7f92f5e8-7b67-4d1a-bd87-7be11769e06b" testId="ebf83983-143e-a771-3ae8-0bfd49bf3805" testName="RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision" computerName="LAB-OMARCHY" duration="00:00:00.8598763" startTime="2026-11-26T07:48:52.9881396-06:00" endTime="2026-11-26T07:48:53.8740681-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f92f5e8-7b67-4d1a-bd87-7be11769e06b">
+      <Output>
+        <ErrorInfo>
+          <Message>Assert.Equal() Failure: Strings differ
+           ↓ (pos 0)
+Expected: "updated"
+Actual:   "original"
+           ↑ (pos 0)</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision() in /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs:line 150
+   at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision() in /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs:line 152
+   at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision() in /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs:line 152
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision" storage="/tmp/retroide-test-sensitivity-ff8jfx/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="ebf83983-143e-a771-3ae8-0bfd49bf3805">
+      <Execution id="7f92f5e8-7b67-4d1a-bd87-7be11769e06b" />
+      <TestMethod codeBase="/tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.DocumentRevisionTests" name="Scoped_mcp_opens_and_saves_an_editor_revision" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ebf83983-143e-a771-3ae8-0bfd49bf3805" executionId="7f92f5e8-7b67-4d1a-bd87-7be11769e06b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="1" executed="1" passed="0" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.23]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.53]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.78]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-test workspace=f9234a07-1ab4-4bf1-835a-ae11dcd0e440 view=d1f5ab4f-a9d2-4f15-9764-88fa313e4424 operation=36a9f4ef-60dc-4de2-8b7b-bd08e142f225 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-test workspace=f9234a07-1ab4-4bf1-835a-ae11dcd0e440 view=d1f5ab4f-a9d2-4f15-9764-88fa313e4424 operation=c239d076-a0b5-4a0b-bdef-c49640e5d1b6 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_edit_text actor=editor-test workspace=f9234a07-1ab4-4bf1-835a-ae11dcd0e440 view=d1f5ab4f-a9d2-4f15-9764-88fa313e4424 operation=09fbaf38-0900-4942-a8d4-268f55932b04 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_save_document actor=editor-test workspace=f9234a07-1ab4-4bf1-835a-ae11dcd0e440 view=d1f5ab4f-a9d2-4f15-9764-88fa313e4424 operation=c725f924-b59a-4c7a-a85a-2caf665b4681 outcome=document_changed
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_save_document actor=editor-test workspace=f9234a07-1ab4-4bf1-835a-ae11dcd0e440 view=d1f5ab4f-a9d2-4f15-9764-88fa313e4424 operation=cf84fac6-1965-4a14-b472-0e4aa653fcaf outcome=ok
+[xUnit.net 00:00:01.95]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:01.95]                  ↓ (pos 0)
+[xUnit.net 00:00:01.95]       Expected: "updated"
+[xUnit.net 00:00:01.95]       Actual:   "original"
+[xUnit.net 00:00:01.95]                  ↑ (pos 0)
+[xUnit.net 00:00:01.95]       Stack Trace:
+[xUnit.net 00:00:01.95]         /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs(150,0): at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision()
+[xUnit.net 00:00:01.95]         /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs(152,0): at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision()
+[xUnit.net 00:00:01.96]         /tmp/retroide-test-sensitivity-ff8jFX/tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs(152,0): at RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision()
+[xUnit.net 00:00:01.96]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:01.98]   Finished:    RetroIde.IntegrationTests (ID = '062dd1dae7247bcab10282aad5c15f7a2e96b4d966d8e9876c2cc318e150b644')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T07:48:53.8858619-06:00">
+        <Text>[xUnit.net 00:00:01.95]     RetroIde.IntegrationTests.DocumentRevisionTests.Scoped_mcp_opens_and_saves_an_editor_revision [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

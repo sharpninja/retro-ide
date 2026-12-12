@@ -1,0 +1,41 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-mixed-roots",
+  "covers": [
+    "keyboard activation",
+    "pointer activation",
+    "reveal exact source",
+    "repeat open preserves identity"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:14:53.9854925-06:00",
+  "finished": "2026-11-26T10:15:00.9846697-06:00",
+  "recordedAt": "2026-11-26T10:15:07.0465311-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "5650b931eb7328317ac1eae8083be0da06756881",
+  "testCommit": "70bcac9008133bb2628b358329a1ee45a7f0a7b6",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.cs",
+  "testSha256": "63c6dc046fa14aaa4a34c032889e53f4beeb108bf20e7d7ac3d20b7b9ded0a44",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.Live.cs",
+  "sourceFileSha256": "9e2326ad221616ae597099c6f2d8c3023e5dd6ba7b4291d3b4ed1221a555cda6",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerGestureContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-activation",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "10e8f4eb-9921-4498-8617-eef0d1e7ee01",
+  "trx": "workbench-red.trx",
+  "trxSha256": "a863e3ead96c31cdfe51d993eb1841769987cbffe208f3a815a3b8353fe35647",
+  "passed": 4,
+  "failed": 1,
+  "failure": "The live workbench did not expose the Explorer tree for source gestures."
+}

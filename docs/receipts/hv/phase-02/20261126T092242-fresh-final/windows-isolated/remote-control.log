@@ -1,0 +1,16 @@
+Native RemoteControl opened same-name files from mixed roots, edited and found source text, preserved the editor across float and redock, saved, and revealed the exact root-relative source.
+Native RemoteControl verified localized text, icon, accessible names, unchanged shortcut, and RTL in docked and floating windows and restored language and Explorer state on reopen (HWND).
+RemoteControl dispatched output during a pending Registers block, revision 1 -> 2.
+RemoteControl rendered HWND during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl dispatched explorer during a pending Registers block, revision 4 -> 5.
+RemoteControl rendered HWND during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl focused Registers once and verified a native Dock float and redock. Main: HWND; float: HWND. No desktop input was used.
+Production desktops selected PID=45900, WorkbenchAddress { ViewKey = c935cbab-0c01-47c3-8e7d-f27faac539e6, WorkspaceId = e196f3ae-8b5e-4771-8eaf-9fed3cc95d11, ActiveToolId = , WorkbenchRevision = 0 }; other PID=41280, WorkbenchAddress { ViewKey = 3cef7feb-4b63-4502-baa9-99d10406198b, WorkspaceId = 0de9d416-950e-4ffc-a949-25a8d8019c98, ActiveToolId = , WorkbenchRevision = 0 }.
+RemoteControl's production toolbar focused Registers at revision 2.
+HTTP and stdio focused Registers at revisions 4, 6.
+Wrong endpoint returned HTTP 401. Both selected clients rejected the other workspace and its context stayed unchanged.
+Both production MCP transports exercised Explorer, editor, and language operations. Each observed the other's live context, rejected stale or foreign requests, and saved only the intended source.
+HTTP after shutdown: transport unavailable (HttpRequestException).
+stdio after shutdown: bridge reported attachment unavailable.
+Both live clients lost access after the selected desktop closed. Both desktops exited normally and removed their descriptors.
+A fresh production process restored Registers and the workspace ID, then published a new ViewModel registration.

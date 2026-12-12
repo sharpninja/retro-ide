@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02a-no-persistence",
+  "test": "Restores_the_explorer_snapshot_with_an_unavailable_root",
+  "productionPath": "src/RetroIde.Application/Workspaces/WorkspaceExplorerStore.cs",
+  "removedBehavior": "File.Move(temporary, _path, overwrite: true);",
+  "replacement": "File.Delete(temporary);",
+  "testSha256": "385e7c6b308f4f7e4416325f21a9932fab30dd7f2fda377c10f77b99833fe923",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "694f6a009057c5251a97866ca6f36016c574057eea5d018d13dacb139e593f20",
+      "started": "2026-11-26T07:49:59.6836632-06:00",
+      "completed": "2026-11-26T07:50:05.5866462-06:00",
+      "runId": "8b154805-72fa-4a83-beef-a3cdb6a14334",
+      "result": "failed",
+      "runtimeFile": "02a-no-persistence-red.trx",
+      "trxSha256": "cfb8ae6219720ee6c08c9c784b211e6c6f557855af725f69f7911ceef8e4f08b"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "6ba90f7746f79a3891d30d780304ec801f865441da0040a19c57b593f9108212",
+      "started": "2026-11-26T07:50:05.5948306-06:00",
+      "completed": "2026-11-26T07:50:09.9999742-06:00",
+      "runId": "2f4ffd0c-0014-4d72-b8d5-2cadf9d25ff0",
+      "result": "passed",
+      "runtimeFile": "02a-no-persistence-green.trx",
+      "trxSha256": "3b179bc0c3e641cb42c9f81ac195da266e7789c4d72f9b7acdd59384ccdd658e"
+    }
+  ]
+}

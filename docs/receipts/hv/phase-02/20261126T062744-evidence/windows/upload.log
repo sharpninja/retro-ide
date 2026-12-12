@@ -1,0 +1,8 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> mkdir "/C:/Users/kingd/AppData/Local/Temp/retro-ide-cd4e09a2732143b4902989bffe62330d"
+sftp> put "/tmp/retro-phase02-win-runtime-WIcmNS/windows-runtime.zip" "/C:/Users/kingd/AppData/Local/Temp/retro-ide-cd4e09a2732143b4902989bffe62330d/candidate.zip"
+sftp> put "/tmp/retro-phase02-win-launcher-iT6AiR/launcher/WindowsEvidence.dll" "/C:/Users/kingd/AppData/Local/Temp/retro-ide-cd4e09a2732143b4902989bffe62330d/WindowsEvidence.dll"
+sftp> put "/tmp/retro-phase02-win-launcher-iT6AiR/launcher/WindowsEvidence.deps.json" "/C:/Users/kingd/AppData/Local/Temp/retro-ide-cd4e09a2732143b4902989bffe62330d/WindowsEvidence.deps.json"
+sftp> put "/tmp/retro-phase02-win-launcher-iT6AiR/launcher/WindowsEvidence.runtimeconfig.json" "/C:/Users/kingd/AppData/Local/Temp/retro-ide-cd4e09a2732143b4902989bffe62330d/WindowsEvidence.runtimeconfig.json"

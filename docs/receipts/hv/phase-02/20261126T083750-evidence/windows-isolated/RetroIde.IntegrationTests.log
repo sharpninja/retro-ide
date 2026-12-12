@@ -1,0 +1,7 @@
+VSTest version 18.7.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: F:\GitHub\retro-ide-validation-e722e1149baf437a80ed45bdf73820c5\runtime-9348f7d760964c4f8a463f118bad1626\results\RetroIde.IntegrationTests.trx
+
+Passed!  - Failed:     0, Passed:    65, Skipped:     0, Total:    65, Duration: 13 s - RetroIde.IntegrationTests.dll (net10.0)

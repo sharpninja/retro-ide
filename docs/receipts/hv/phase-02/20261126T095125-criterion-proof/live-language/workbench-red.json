@@ -1,0 +1,42 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-008#ac-test-live-language",
+  "covers": [
+    "refresh native labels icons and accessibility",
+    "docked and floating RTL",
+    "stable actions and shortcuts",
+    "handle expanded pseudo-localized labels",
+    "persist locale"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:34:07.8377291-06:00",
+  "finished": "2026-11-26T10:34:15.0863582-06:00",
+  "recordedAt": "2026-11-26T10:34:19.8932852-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "adb23b912d993d80d01b09628a0c93ea177eb61b",
+  "testCommit": "5b4a328232415d0088ad8e5391dc911645fb7482",
+  "test": "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.cs",
+  "testSha256": "14a5f8fa472e4ef915480cd4568befcb9a63aa4ef32648eca2a213cdbdd0f1d7",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.Live.cs",
+  "sourceFileSha256": "ff3ef1e3744a430f8a1ff7c52b3c609a3134ef9ed3a6534459e6135c06952449",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02LiveLanguageContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/live-language",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "b3b063e6-541f-474a-856b-f8cde46a0e6d",
+  "trx": "workbench-red.trx",
+  "trxSha256": "82fd387fc643cad7b834e8314027479803a11b1ac4a91ad7ef977f48ef4e644f",
+  "passed": 10,
+  "failed": 1,
+  "failure": "The live workbench does not expose a display-language command."
+}

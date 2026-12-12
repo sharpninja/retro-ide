@@ -1,0 +1,40 @@
+{
+  "gate": "Reference",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-changes",
+  "covers": [
+    "targeted create rename and delete refresh",
+    "collapsed branch lazy refresh",
+    "unavailable root isolation"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:29:56.8294111-06:00",
+  "finished": "2026-11-26T10:30:07.6835238-06:00",
+  "recordedAt": "2026-11-26T10:30:12.9591540-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "138c709737fdd7208be3f05c03babd0c3e7cc816",
+  "testCommit": "1d5735e9edffeab62ae5cea796d16771b7357495",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.cs",
+  "testSha256": "85a3048de4cc4e1483e3a8ac4ccf6df7b5dc1a3aabd7c9c3498bea1c67948f8a",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.cs",
+  "sourceFileSha256": "85a3048de4cc4e1483e3a8ac4ccf6df7b5dc1a3aabd7c9c3498bea1c67948f8a",
+  "reusedAdapter": false,
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerWatcherContractTests.Reference_detects_watcher_and_availability_faults",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-external-changes",
+    "--logger",
+    "trx;LogFileName=reference.trx"
+  ],
+  "runId": "4c08f50a-63df-402c-a9c2-d08a2ec0f838",
+  "trx": "reference.trx",
+  "trxSha256": "3000dacee118183ef7f593fcbb8fe2c446fb528c0cb9a2021953f54e44c67d0f",
+  "passed": 6,
+  "failed": 0,
+  "failure": null
+}

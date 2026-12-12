@@ -1,0 +1,38 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-changes",
+  "covers": [
+    "targeted create rename and delete refresh",
+    "collapsed branch lazy refresh",
+    "unavailable root isolation"
+  ],
+  "started": "2026-11-26T10:31:20.6594720-06:00",
+  "finished": "2026-11-26T10:31:28.0296189-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "4c08f50a-63df-402c-a9c2-d08a2ec0f838",
+  "baselineRunId": "534feba8-4ab8-4d9e-bf65-3c98a4082aca",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.cs": "85a3048de4cc4e1483e3a8ac4ccf6df7b5dc1a3aabd7c9c3498bea1c67948f8a",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.Live.cs": "bd074bea1e0db12f9dfbdbd65bf1413e5fd6d47c31f0a3c66d0d1291dda1e628"
+  },
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "729afc75-d30f-4000-b8fc-667670e74c06",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "83c4c664cdf13a9b09701c34c6120f32cd79051e43706a8dd82308253e99030a",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerWatcherContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-external-changes",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

@@ -1,0 +1,5 @@
+Test run for /home/sharpninja/github/retro-ide/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Results File: /home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T083750-evidence/linux/RetroIde.IntegrationTests.trx
+
+Passed!  - Failed:     0, Passed:    65, Skipped:     0, Total:    65, Duration: 16 s - RetroIde.IntegrationTests.dll (net10.0)

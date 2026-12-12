@@ -1,0 +1,33 @@
+{
+  "stage": "Mock and expected-negative controls",
+  "started": "2026-11-26T08:30:57.5114708-06:00",
+  "finished": "2026-11-26T08:31:06.9057987-06:00",
+  "host": "LAB-OMARCHY",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.cs",
+  "testSha256": "4983c6816d3f72eec733c96df88af8046f5a609cf9d9c3e7ecfe30c90d0bd92a",
+  "productionBaseline": "docs/receipts/hv/phase-02/20261126T071706-evidence/source.json",
+  "productionBaselineSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+  "testRequirements": [
+    "TEST-RETRO-007#ac-test-controller-ownership",
+    "TEST-RETRO-011#ac-test-save-source"
+  ],
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorSaveContractTests.Save_contract_mock",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T083057-editor-ordering",
+    "--logger",
+    "trx;LogFileName=editor-save-mock.trx"
+  ],
+  "passing": 5,
+  "failed": 0,
+  "runId": "ff495498-d337-49d9-be2f-ce82e9ed716f",
+  "trx": "editor-save-mock.trx",
+  "trxSha256": "261d37ff3a1ef2bef6590227c1e2e49d06a1a19572d34114e81a3f42d52d7a2f"
+}

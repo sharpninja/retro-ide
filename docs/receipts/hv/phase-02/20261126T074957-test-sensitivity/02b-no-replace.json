@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02b-no-replace",
+  "test": "Scoped_mcp_opens_and_saves_an_editor_revision",
+  "productionPath": "src/RetroIde.Application/Workspaces/PreparedDocumentSave.cs",
+  "removedBehavior": "File.Replace(temporaryPath, destination, destinationBackupFileName: null);",
+  "replacement": "GC.KeepAlive(destination);",
+  "testSha256": "359bf1339ea3d720d8cba3456ffaa81d0c248d4db2dd261228fe5bcb551e4cb7",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "67ddf0e057501785a24a0bf340f07024e90fe1063e7e395bf1d1c939ada62fe1",
+      "started": "2026-11-26T07:50:32.2073152-06:00",
+      "completed": "2026-11-26T07:50:37.5264065-06:00",
+      "runId": "168c3885-3b89-4f6f-8334-fa2a4a300c38",
+      "result": "failed",
+      "runtimeFile": "02b-no-replace-red.trx",
+      "trxSha256": "822195e8e0abb7c24ca0b5123660272a1f60c9189e1e9d7485ec64e21fa0aa4f"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "01680053e1d6060bcf7978d1221010fae5cd2b3591215fc7813630c50fb4b8e7",
+      "started": "2026-11-26T07:50:37.5273220-06:00",
+      "completed": "2026-11-26T07:50:42.8310371-06:00",
+      "runId": "8df74a10-2dd6-4c83-abfe-6dbb2c31ed1b",
+      "result": "passed",
+      "runtimeFile": "02b-no-replace-green.trx",
+      "trxSha256": "00516ed9a1e7a11ab79191c02869c21d96955a02d705b09d7ec6a1225ce8c52b"
+    }
+  ]
+}

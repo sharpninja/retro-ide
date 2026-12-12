@@ -1,0 +1,40 @@
+{
+  "gate": "Live",
+  "criterion": "TEST-RETRO-011#ac-test-buffer-state",
+  "covers": [
+    "independent buffers and undo/redo",
+    "caret and selection through float/redock",
+    "find and replace",
+    "syntax and plain fallback"
+  ],
+  "host": "LAB-OMARCHY",
+  "started": "2026-11-26T10:03:41.7668434-06:00",
+  "finished": "2026-11-26T10:03:50.0408309-06:00",
+  "recordedAt": "2026-11-26T10:03:54.7422205-06:00",
+  "acceptedCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "parentCommit": "ee33772dc43ed32ab292fb1edfd27c9ce6102ff8",
+  "testCommit": "7d118e4cb2a1df581a378eebe0e90ae8df6497e2",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.cs",
+  "testSha256": "1c7690d0bb6c46bc26b7165a31c1644ba4ea7167d6523c5df04a7cbb2638734b",
+  "sourceFile": "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.Live.cs",
+  "sourceFileSha256": "54d156ea8fa022d193f16167208eb8f4645398d1d5cd3bfd5938c3b3c181ee83",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorBufferContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/editor-buffer-state",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "4daaac4b-b598-4169-994d-281d99cfa13e",
+  "trx": "workbench-red.trx",
+  "trxSha256": "523badf79d1a0e4f167968d4f9bb34b08e0eb890e511d70d1c6719ed8baf1d68",
+  "passed": 9,
+  "failed": 1,
+  "failure": "The live workbench did not advertise editor buffer operations."
+}

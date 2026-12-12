@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="947e3a87-0af9-4933-bae6-73665a3860dd" name="@LAB-OMARCHY 2026-11-26 10:05:41" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T10:05:41.8032583-06:00" queuing="2026-11-26T10:05:41.8032584-06:00" start="2026-11-26T10:05:40.3391959-06:00" finish="2026-11-26T10:05:44.6280905-06:00" />
+  <TestSettings name="default" id="a628920e-c3bd-49ac-ae2b-83e4a5b16e26">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_10_05_41" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="10b58896-94e5-4c4e-99aa-cb0b2d6087eb" testId="907f35ca-4a74-3542-f5f1-a2b2b31b45e3" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;first-replacement-only&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0006632" startTime="2026-11-26T10:05:41.6977272-06:00" endTime="2026-11-26T10:05:41.6984370-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="10b58896-94e5-4c4e-99aa-cb0b2d6087eb" />
+    <UnitTestResult executionId="ede1b1ac-93a7-4c29-8b83-6b15b2daae54" testId="e54c05bd-aabb-eb52-485b-2a6ab3fd31e7" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-undo&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0474828" startTime="2026-11-26T10:05:41.6196071-06:00" endTime="2026-11-26T10:05:41.6795584-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ede1b1ac-93a7-4c29-8b83-6b15b2daae54" />
+    <UnitTestResult executionId="f2956f6a-fe21-4068-889d-350c2c7c32f1" testId="53a11aef-217b-aef6-9f63-19d5a7bd6d61" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;no-redo&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0024754" startTime="2026-11-26T10:05:41.6889226-06:00" endTime="2026-11-26T10:05:41.6914483-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f2956f6a-fe21-4068-889d-350c2c7c32f1" />
+    <UnitTestResult executionId="84637962-034a-4b83-b072-642865f87b81" testId="0fc0667a-ccba-78f1-2552-8e2b95d0909c" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Workbench_retains_independent_rendered_buffer_state" computerName="LAB-OMARCHY" duration="00:00:02.5635639" startTime="2026-11-26T10:05:41.9051098-06:00" endTime="2026-11-26T10:05:44.4688371-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="84637962-034a-4b83-b072-642865f87b81" />
+    <UnitTestResult executionId="ac40e2af-9bd6-43a7-be20-495a307e1b3a" testId="cd5bdd46-6e4d-cb82-5fb8-84356791de23" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;missing-syntax&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0017189" startTime="2026-11-26T10:05:41.6865112-06:00" endTime="2026-11-26T10:05:41.6883204-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac40e2af-9bd6-43a7-be20-495a307e1b3a" />
+    <UnitTestResult executionId="61248c3a-e134-451c-ae4d-ef6676f675cd" testId="1d563a45-43f6-9b60-c243-f4979140cbd3" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-caret&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0007990" startTime="2026-11-26T10:05:41.6965353-06:00" endTime="2026-11-26T10:05:41.6973726-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="61248c3a-e134-451c-ae4d-ef6676f675cd" />
+    <UnitTestResult executionId="aff2bef8-14b1-45b6-be45-2b90b52f9212" testId="832a3d0c-031a-c74b-c649-f3b60b24ef32" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;highlight-unknown&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0011350" startTime="2026-11-26T10:05:41.6987773-06:00" endTime="2026-11-26T10:05:41.6999462-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aff2bef8-14b1-45b6-be45-2b90b52f9212" />
+    <UnitTestResult executionId="4d136199-b7d8-4652-be83-115ae1c8d2d7" testId="e1aa0bc5-df71-7149-1b9c-728041492674" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;wrong-search-match&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0016817" startTime="2026-11-26T10:05:41.6917974-06:00" endTime="2026-11-26T10:05:41.6935130-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4d136199-b7d8-4652-be83-115ae1c8d2d7" />
+    <UnitTestResult executionId="9aaa1b51-57c1-4ae7-b2fd-7a3f2ba265e4" testId="e51e89ff-2d78-fd70-bf78-d61a4599bbf8" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-selection&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0007959" startTime="2026-11-26T10:05:41.6951590-06:00" endTime="2026-11-26T10:05:41.6959835-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9aaa1b51-57c1-4ae7-b2fd-7a3f2ba265e4" />
+    <UnitTestResult executionId="070264d9-3e9c-44a8-abbc-02805a971590" testId="908af9db-f59e-1431-8cb6-19adb652beb9" testName="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;shared-buffer&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0007921" startTime="2026-11-26T10:05:41.6940544-06:00" endTime="2026-11-26T10:05:41.6948814-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="070264d9-3e9c-44a8-abbc-02805a971590" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-selection&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="e51e89ff-2d78-fd70-bf78-d61a4599bbf8">
+      <Execution id="9aaa1b51-57c1-4ae7-b2fd-7a3f2ba265e4" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;missing-syntax&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="cd5bdd46-6e4d-cb82-5fb8-84356791de23">
+      <Execution id="ac40e2af-9bd6-43a7-be20-495a307e1b3a" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Workbench_retains_independent_rendered_buffer_state" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="0fc0667a-ccba-78f1-2552-8e2b95d0909c">
+      <Execution id="84637962-034a-4b83-b072-642865f87b81" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Workbench_retains_independent_rendered_buffer_state" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;no-redo&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="53a11aef-217b-aef6-9f63-19d5a7bd6d61">
+      <Execution id="f2956f6a-fe21-4068-889d-350c2c7c32f1" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;shared-buffer&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="908af9db-f59e-1431-8cb6-19adb652beb9">
+      <Execution id="070264d9-3e9c-44a8-abbc-02805a971590" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;highlight-unknown&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="832a3d0c-031a-c74b-c649-f3b60b24ef32">
+      <Execution id="aff2bef8-14b1-45b6-be45-2b90b52f9212" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;first-replacement-only&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="907f35ca-4a74-3542-f5f1-a2b2b31b45e3">
+      <Execution id="10b58896-94e5-4c4e-99aa-cb0b2d6087eb" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-undo&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="e54c05bd-aabb-eb52-485b-2a6ab3fd31e7">
+      <Execution id="ede1b1ac-93a7-4c29-8b83-6b15b2daae54" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;lost-caret&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="1d563a45-43f6-9b60-c243-f4979140cbd3">
+      <Execution id="61248c3a-e134-451c-ae4d-ef6676f675cd" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02EditorBufferContractTests.Reference_editor_rejects_each_buffer_fault(fault: &quot;wrong-search-match&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="e1aa0bc5-df71-7149-1b9c-728041492674">
+      <Execution id="4d136199-b7d8-4652-be83-115ae1c8d2d7" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02EditorBufferContractTests" name="Reference_editor_rejects_each_buffer_fault" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="907f35ca-4a74-3542-f5f1-a2b2b31b45e3" executionId="10b58896-94e5-4c4e-99aa-cb0b2d6087eb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e54c05bd-aabb-eb52-485b-2a6ab3fd31e7" executionId="ede1b1ac-93a7-4c29-8b83-6b15b2daae54" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53a11aef-217b-aef6-9f63-19d5a7bd6d61" executionId="f2956f6a-fe21-4068-889d-350c2c7c32f1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fc0667a-ccba-78f1-2552-8e2b95d0909c" executionId="84637962-034a-4b83-b072-642865f87b81" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cd5bdd46-6e4d-cb82-5fb8-84356791de23" executionId="ac40e2af-9bd6-43a7-be20-495a307e1b3a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1d563a45-43f6-9b60-c243-f4979140cbd3" executionId="61248c3a-e134-451c-ae4d-ef6676f675cd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="832a3d0c-031a-c74b-c649-f3b60b24ef32" executionId="aff2bef8-14b1-45b6-be45-2b90b52f9212" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1aa0bc5-df71-7149-1b9c-728041492674" executionId="4d136199-b7d8-4652-be83-115ae1c8d2d7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e51e89ff-2d78-fd70-bf78-d61a4599bbf8" executionId="9aaa1b51-57c1-4ae7-b2fd-7a3f2ba265e4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="908af9db-f59e-1431-8cb6-19adb652beb9" executionId="070264d9-3e9c-44a8-abbc-02805a971590" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="10" executed="10" passed="10" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.22]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.52]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.75]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=700a6cfd-5d0e-4fcb-84be-0b48cd01435c outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=7df3f1be-92bf-4257-96a4-a810c8a692da outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=2cc24947-186d-4d35-ac88-ba36cf3f0952 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=7397ad52-41dc-4eb9-8ab0-96a815e27f05 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=9d0eef7d-ad55-4788-b383-eb07ee3c4bbc outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=802de50f-7c8d-4773-b381-d97c25738aab outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=8c7e8c9f-ede5-4510-a0bf-67d9b8a6c0ba outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=8ab1ba1b-ba13-480b-9118-06a336f57174 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_edit_text actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=b0f343ac-f39e-45ca-ae0e-d8850ee9d6e0 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=fed8c84a-2fc0-44a0-936d-bc1ae31e9a71 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=be6a49d9-0764-48b4-83c3-cb0d5c019723 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=c3d52eb3-c298-4ce9-ba07-bdeb400b36f3 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=0da49e23-80c0-428d-931e-b23acf73a0d4 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_find_text actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=7ed25d54-a5ea-4c44-934d-a28da89306a2 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=6ff50d68-7ca6-4b23-9891-6839b5e156b3 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=ad164d9c-add0-4087-82ab-5717e14ae969 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_replace_text actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=8796ac40-947b-49bb-9c10-33853ff1d52e outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=4f9a8a9e-b779-4b74-b11d-d56b368dae83 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=f981085d-71e9-4609-9f36-fae47e9d6e47 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_undo actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=aea26db2-1bc5-4347-9365-e044d8c7b7b9 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=faec8613-b83d-4c3d-8a5e-fd3f85c91c63 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=8f2efbcc-28fe-4e62-9bdc-f411bb1c59f7 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=6444dc3b-76d6-400e-a429-7e07707a36c3 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=5e4a8253-68dd-4ab1-aaf4-714b13f88e67 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_redo actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=1b018c56-3689-415f-acf6-a36a2079f8cc outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=815c229d-7381-4c2d-b294-1c7fe6d9b1de outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=b6a6b8bf-ae34-4d8b-b427-166607051476 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_get_document actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=a17cc530-87b8-4572-bb44-90cd02c86064 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=6e6b369e-6dfc-4285-9b12-e3d1354a7337 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP editor_undo actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=f9cc66eb-0624-4687-81e2-2c144e96cc84 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=69c86dd6-a5ed-464d-97bd-9f704ac56edd outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=fd4ad6e0-66da-4f8c-bc0c-b1aebe35bebd outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=252311a6-d2fc-4354-8e05-1a0361486364 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_file actor=editor-buffer-contract workspace=72b286dd-3516-48b3-9bd5-47cfd3ac1777 view=14bfe6ef-3c54-45e0-9562-9049bf1cc923 operation=c7fe4951-fafc-4a49-969e-9541e5bce464 outcome=ok
+[xUnit.net 00:00:03.73]   Finished:    RetroIde.IntegrationTests (ID = 'bf759f5aeb8d7d80ee65061d5209b04dcab9244915d70121e81cbd6ac8e2072b')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,18 @@
+VSTest version 18.7.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+  Failed RetroIde.IntegrationTests.ShellLifecycleTests.Layout_reopens_with_tool_and_document_selection_while_session_survives [456 ms]
+  Error Message:
+   System.UnauthorizedAccessException : Access to the path 'RetroIde.AdapterFixture.dll' is denied.
+  Stack Trace:
+     at System.IO.FileSystem.RemoveDirectoryRecursive(String fullPath, WIN32_FIND_DATA& findData, Boolean topLevel)
+   at System.IO.FileSystem.RemoveDirectory(String fullPath, Boolean recursive)
+   at System.IO.DirectoryInfo.Delete(Boolean recursive)
+   at RetroIde.IntegrationTests.ShellLifecycleTests.Layout_reopens_with_tool_and_document_selection_while_session_survives()
+   at RetroIde.IntegrationTests.ShellLifecycleTests.Layout_reopens_with_tool_and_document_selection_while_session_survives()
+--- End of stack trace from previous location ---
+Results File: C:\Users\kingd\AppData\Local\Temp\retro-ide-phase02-runtime-caj5gree.0zo\results\RetroIde.IntegrationTests.trx
+
+Failed!  - Failed:     1, Passed:    56, Skipped:     0, Total:    57, Duration: 22 s - RetroIde.IntegrationTests.dll (net10.0)
+[xUnit.net 00:00:07.26]     RetroIde.IntegrationTests.ShellLifecycleTests.Layout_reopens_with_tool_and_document_selection_while_session_survives [FAIL]

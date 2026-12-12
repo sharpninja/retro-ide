@@ -1,0 +1,15 @@
+Xlib:  extension "GLX" missing on display ":272".
+Xlib:  extension "GLX" missing on display ":272".
+Native backend: XID; input: X11 / XTEST
+Verified effective X11 / XTEST Wait and restoration over docked Registers.
+Verified effective X11 / XTEST Wait and restoration over floating Registers.
+Native toolbar, keyboard, menu, dock/tab, tear-away, redock, layout restore, and scoped wait checks passed.
+Production desktops selected PID=1607309, WorkbenchAddress { ViewKey = ca001ff0-b832-4ec8-9696-a85083d2d354, WorkspaceId = 5f3763ca-e012-47f6-8d84-9a8af2430f12, ActiveToolId = , WorkbenchRevision = 0 }; other PID=1607048, WorkbenchAddress { ViewKey = e61625a1-240b-448e-a875-fec4d39042fa, WorkspaceId = 5c78220e-8c12-4c7d-82ea-129234f2a058, ActiveToolId = , WorkbenchRevision = 0 }.
+The native shortcut focused Registers at revision 2.
+HTTP and stdio focused Registers at revisions 4, 6.
+Wrong endpoint returned HTTP 401. Both selected clients rejected the other workspace and its context stayed unchanged.
+Both production MCP transports exercised Explorer, editor, and language operations. Each observed the other's live context, rejected stale or foreign requests, and saved only the intended source.
+HTTP after shutdown: transport unavailable (HttpRequestException).
+stdio after shutdown: bridge reported attachment unavailable.
+Both live clients lost access after the selected desktop closed. Both desktops exited normally and removed their descriptors.
+A fresh production process restored Registers and the workspace ID, then published a new ViewModel registration.

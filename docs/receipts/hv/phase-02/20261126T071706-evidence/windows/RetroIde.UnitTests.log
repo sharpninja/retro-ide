@@ -1,0 +1,7 @@
+VSTest version 18.7.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\kingd\AppData\Local\Temp\retro-ide-phase02-runtime-nqrlcdqz.wun\results\RetroIde.UnitTests.trx
+
+Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 182 ms - RetroIde.UnitTests.dll (net10.0)

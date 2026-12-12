@@ -1,0 +1,39 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-008#ac-test-pack-validation",
+  "covers": [
+    "malformed patterns",
+    "pack path containment",
+    "complete bundled coverage",
+    "incompatible message arguments and invalid resource types"
+  ],
+  "started": "2026-11-26T10:09:42.8351303-06:00",
+  "finished": "2026-11-26T10:09:49.0961982-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "2dc7b39a-a961-4e2f-bf9f-fee5f15c692a",
+  "baselineRunId": "20b2747e-d470-4441-b7de-81cd634c7e32",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.cs": "f025ca24e16b256040b3de43b7feb274b8d92782622a1826dedc0a3e6900f93c",
+    "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.Live.cs": "db074d1d5d7123e67a815362287b908eac031b6a2dc8c264db43f9ffddb7bb2b"
+  },
+  "passed": 7,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "7ee5d928-03f1-4a71-ab7f-9757c7822164",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "de74ea605ee89c4bd6d49b85e47dfbcba61e48933d390d965e4f5075980042a6",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02PackValidationContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/pack-validation",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

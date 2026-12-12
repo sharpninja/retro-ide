@@ -1,0 +1,7 @@
+VSTest version 18.7.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\kingd\AppData\Local\Temp\retro-ide-phase02-runtime-ph53zs40.c0p\results\RetroIde.IntegrationTests.trx
+
+Passed!  - Failed:     0, Passed:    56, Skipped:     0, Total:    56, Duration: 15 s - RetroIde.IntegrationTests.dll (net10.0)

@@ -1,0 +1,51 @@
+{
+  "commit": "61a312ea5c20831600d1cfd25bc8772a547df672",
+  "sourceSha256": "5b8a619224e829c8a16cb46c0573eb00664a966bc4d16acaacc05cc817205779",
+  "runtimeBundleSha256": "58a08f8fab45a3cd6b3aa7d7d805b1d1f45030cd928cf1335eb4fd9b4a086124",
+  "files": 96,
+  "nativeWindowsFiles": 222,
+  "runs": [
+    {
+      "file": "linux/RetroIde.UnitTests.trx",
+      "runId": "0cd353dd-bc79-4c3a-9548-175bd807af85",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "02a9c5fa05981100800700a634ebde7f878114e2fb375cd81072437c57b9a5ee"
+    },
+    {
+      "file": "linux/RetroIde.IntegrationTests.trx",
+      "runId": "3e3e6c5b-f3ce-4cd4-a8b9-e515be519608",
+      "passed": 128,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "cfaa765974114754c828613dd4325189ce09a629e6344545adc4ba41614acaee"
+    },
+    {
+      "file": "windows-isolated/RetroIde.UnitTests.trx",
+      "runId": "97751390-0a73-405b-b211-7e4357da008d",
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "af6044e0e4869f21d28062fe8e14ac2fafeb59c273c72074733ca24b2db96d26"
+    },
+    {
+      "file": "windows-isolated/RetroIde.IntegrationTests.trx",
+      "runId": "8b4404bb-f770-4e98-ab6c-29c152ca8737",
+      "passed": 128,
+      "failed": 0,
+      "skipped": 0,
+      "sha256": "42d36e9bfeb2df452d387d9b7245b1c08156417d766c2f0ad4c12f1e9721bc53"
+    }
+  ],
+  "traceLinks": 88,
+  "traceCriteria": 24,
+  "traceContracts": 32,
+  "native": [
+    "linux/remote-control.log",
+    "linux/x11-gestures.log",
+    "windows-isolated/native-launcher.log",
+    "windows-isolated/remote-control.log"
+  ],
+  "delivery": "docs/receipts/hv/phase-02/20261126T095125-criterion-proof/renewed-delivery.json"
+}

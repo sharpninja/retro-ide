@@ -1,0 +1,32 @@
+{
+  "stage": "Live Explorer routing against accepted Phase 01 workbench before Phase 02 delivery",
+  "started": "2026-11-26T09:08:59.4045513-06:00",
+  "finished": "2026-11-26T09:09:05.3730691-06:00",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "mockCommit": "56dfb913c25775cb22c3bfec59f216d99c8111d6",
+  "mockRunId": "8e39e47f-50e6-43c2-b4c9-ca8f3f1837cf",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.cs",
+  "testSha256": "27c94c56c554662d79ba9a359ed8267847509895bffda8c90eb36f11e47c9c08",
+  "binding": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs",
+  "bindingSha256": "d94868d49d3adfa7a4123305d016190d839498b3f790468a0b18a1c4757fadff",
+  "passed": 4,
+  "failed": 1,
+  "failure": "The live workbench did not advertise workspace_list_roots.",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerRoutingContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T090636-explorer-routing",
+    "--logger",
+    "trx;LogFileName=workbench-red.trx"
+  ],
+  "runId": "5943c327-e5a8-4223-b0a5-e2c01d87b284",
+  "trx": "workbench-red.trx",
+  "trxSha256": "df8249287d108fd585b05a389e199b07d15529e4fc026405cdf49d0926d4117c"
+}

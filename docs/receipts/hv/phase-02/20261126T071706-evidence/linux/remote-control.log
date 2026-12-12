@@ -1,0 +1,18 @@
+Xlib:  extension "GLX" missing on display ":267".
+Xlib:  extension "GLX" missing on display ":267".
+Native RemoteControl opened same-name files from mixed roots, edited and found source text, preserved the editor across float and redock, saved, and revealed the exact root-relative source.
+Native RemoteControl verified localized text, icon, accessible names, unchanged shortcut, and RTL in docked and floating windows and restored language and Explorer state on reopen (XID).
+RemoteControl dispatched output during a pending Registers block, revision 1 -> 2.
+RemoteControl rendered XID during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl dispatched explorer during a pending Registers block, revision 4 -> 5.
+RemoteControl rendered XID during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl focused Registers once and verified a native Dock float and redock. Main: XID; float: XID. No desktop input was used.
+Production desktops selected PID=1214576, WorkbenchAddress { ViewKey = baaf581f-af4f-4b33-965f-62f75f297160, WorkspaceId = 736f45ff-b65b-48aa-8339-68fde06f830b, ActiveToolId = , WorkbenchRevision = 0 }; other PID=1214491, WorkbenchAddress { ViewKey = 511ef311-ce13-407e-9f4a-6392366c59e9, WorkspaceId = 3a41518a-7c3e-41b4-8653-d13d36649508, ActiveToolId = , WorkbenchRevision = 0 }.
+RemoteControl’s production toolbar focused Registers at revision 2.
+HTTP and stdio focused Registers at revisions 4, 6.
+Wrong endpoint returned HTTP 401. Both selected clients rejected the other workspace and its context stayed unchanged.
+Both production MCP transports exercised Explorer, editor, and language operations. Each observed the other's live context, rejected stale or foreign requests, and saved only the intended source.
+HTTP after shutdown: transport unavailable (HttpRequestException).
+stdio after shutdown: bridge reported attachment unavailable.
+Both live clients lost access after the selected desktop closed. Both desktops exited normally and removed their descriptors.
+A fresh production process restored Registers and the workspace ID, then published a new ViewModel registration.

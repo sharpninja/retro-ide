@@ -1,0 +1,4 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+sftp> get "/C:/Users/kingd/AppData/Local/Temp/retro-ide-66d3c441e4134d7089701f935a6f9a72/receipt.zip" "/tmp/retro-phase02-win-launcher-HPCNFz/receipt.zip"

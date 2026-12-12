@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02c-no-argument-schema-check",
+  "test": "Translations_that_change_argument_names_or_types_are_skipped",
+  "productionPath": "src/RetroIde.Application/Localization/LocaleCatalog.cs",
+  "removedBehavior": "defaults.Text.TryGetValue(entry.Key, out var source) && !entry.Value.HasSameArguments(source)",
+  "replacement": "defaults.Text.ContainsKey(entry.Key) && string.IsNullOrEmpty(entry.Key)",
+  "testSha256": "ca4cdb39aed8c624a1deeb7fcc95b88d1a895677d93805a9554abbd5df18843d",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "d857f43f63c4b5719d4859c5db917c207dbb8ee60065347cc97f0b9f8da5766a",
+      "started": "2026-11-26T07:51:07.3442096-06:00",
+      "completed": "2026-11-26T07:51:13.7446542-06:00",
+      "runId": "7a53b370-0cf3-48a5-abb7-b6c31788d06f",
+      "result": "failed",
+      "runtimeFile": "02c-no-argument-schema-check-red.trx",
+      "trxSha256": "bfc1ccaf50e9a755fad03623d29c751112876cb30e3cdbc484f0fa3a4c05bf27"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "6f3b6366756fc190fb90126a6647249dd2ff72a849e518a8618047c3885dee3d",
+      "started": "2026-11-26T07:51:13.7465645-06:00",
+      "completed": "2026-11-26T07:51:18.2205848-06:00",
+      "runId": "f7b7fd8e-2417-4246-a7ee-b6b248a3d814",
+      "result": "passed",
+      "runtimeFile": "02c-no-argument-schema-check-green.trx",
+      "trxSha256": "e404d0b1e14ae1b4a5a7ffea656e6cccbb29ba157d80dc2996f663a6f65a033d"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="1e5fffce-7bfe-44b1-8d57-306efa80eb63" name="@LAB-OMARCHY 2026-11-26 10:25:11" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T10:25:11.7077880-06:00" queuing="2026-11-26T10:25:11.7077881-06:00" start="2026-11-26T10:25:09.7544435-06:00" finish="2026-11-26T10:25:15.2599630-06:00" />
+  <TestSettings name="default" id="c067446b-eddc-4a61-8d18-79ab86506272">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_10_25_11" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="2953bd05-3c7b-4623-b985-ae25f7cc5c19" testId="b09b932b-57fa-fe48-72f9-d427915ebc40" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity" computerName="LAB-OMARCHY" duration="00:00:03.7771287" startTime="2026-11-26T10:25:11.3639632-06:00" endTime="2026-11-26T10:25:15.1412638-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2953bd05-3c7b-4623-b985-ae25f7cc5c19" />
+    <UnitTestResult executionId="19ee0af0-305b-492b-8cfe-d7366c717a6d" testId="b71f1415-3dcb-495f-76a8-0c4c4fe39df8" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;reveal-keeps-old-selection&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0022393" startTime="2026-11-26T10:25:11.1375515-06:00" endTime="2026-11-26T10:25:11.1399359-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="19ee0af0-305b-492b-8cfe-d7366c717a6d" />
+    <UnitTestResult executionId="9f8b11ce-2c86-47d2-ab40-e2c8b4758e1f" testId="8a621f53-4039-e31f-6288-c81a5354ebf0" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;duplicates-tab&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0518914" startTime="2026-11-26T10:25:11.0547277-06:00" endTime="2026-11-26T10:25:11.1216027-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9f8b11ce-2c86-47d2-ab40-e2c8b4758e1f" />
+    <UnitTestResult executionId="5b37f1e5-eb9c-4303-9743-7a797076066f" testId="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-keyboard-file&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0013503" startTime="2026-11-26T10:25:11.1404772-06:00" endTime="2026-11-26T10:25:11.1418955-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b37f1e5-eb9c-4303-9743-7a797076066f" />
+    <UnitTestResult executionId="22d38bf1-e606-4cfb-8a85-4637a718047d" testId="5023702e-2b2c-3143-5075-58349f001473" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-pointer-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0008344" startTime="2026-11-26T10:25:11.1421984-06:00" endTime="2026-11-26T10:25:11.1430549-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="22d38bf1-e606-4cfb-8a85-4637a718047d" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;duplicates-tab&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="8a621f53-4039-e31f-6288-c81a5354ebf0">
+      <Execution id="9f8b11ce-2c86-47d2-ab40-e2c8b4758e1f" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;reveal-keeps-old-selection&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b71f1415-3dcb-495f-76a8-0c4c4fe39df8">
+      <Execution id="19ee0af0-305b-492b-8cfe-d7366c717a6d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-keyboard-file&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f">
+      <Execution id="5b37f1e5-eb9c-4303-9743-7a797076066f" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-pointer-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="5023702e-2b2c-3143-5075-58349f001473">
+      <Execution id="22d38bf1-e606-4cfb-8a85-4637a718047d" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b09b932b-57fa-fe48-72f9-d427915ebc40">
+      <Execution id="2953bd05-3c7b-4623-b985-ae25f7cc5c19" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Explorer_tree_gestures_and_reveal_preserve_source_identity" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b09b932b-57fa-fe48-72f9-d427915ebc40" executionId="2953bd05-3c7b-4623-b985-ae25f7cc5c19" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b71f1415-3dcb-495f-76a8-0c4c4fe39df8" executionId="19ee0af0-305b-492b-8cfe-d7366c717a6d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a621f53-4039-e31f-6288-c81a5354ebf0" executionId="9f8b11ce-2c86-47d2-ab40-e2c8b4758e1f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f" executionId="5b37f1e5-eb9c-4303-9743-7a797076066f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5023702e-2b2c-3143-5075-58349f001473" executionId="22d38bf1-e606-4cfb-8a85-4637a718047d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="5" executed="5" passed="5" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.25]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.56]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.79]   Starting:    RetroIde.IntegrationTests
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=eca4dab2-4375-4c96-b8c8-d9fbcf7b20e8 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=ded999fa-ef8d-4273-af9e-dabef14a9d19 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=b83c3ccb-d792-4990-b8b5-4aac66dc6529 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_set_expanded actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=4addfb97-0b18-4e53-afa3-eb982186a7fe outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=ae47424b-3a91-4042-a6a5-d2aa0cc40650 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_select_entry actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=5754fb09-2856-4956-9d5b-745cbab4ef3b outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=e997b2e3-7caf-45e4-9c14-569e41686ad8 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_open_root actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=de32b277-c8e1-4fda-8d85-c1136903d50c outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=7ae3d390-8989-4edf-84b7-998b1b553db0 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_set_expanded actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=d64b8bcf-cfa5-451c-ad3f-1f164709df2b outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=3f6ad831-b0b9-4710-826b-032f6b66282a outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_select_entry actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=c2b6c513-e0d2-44ac-9dd7-8d54f6fe3cb1 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=ed3bbbf3-4790-4e8c-a359-d9cc133c568e outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_select_entry actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=e75f6a84-acab-4788-87f8-202d891e3fce outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workbench_get_context actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=fb70f90e-72cf-4c92-8c22-82763c4bb366 outcome=ok
+info: RetroIde.Mcp.LoopbackMcpHost[1651034808]
+      MCP workspace_select_entry actor=explorer-gesture-contract workspace=f2e6fae7-e035-4e36-92d5-beff8c989b03 view=2f1ec12f-8494-4821-9277-18a58fe0f61e operation=0bcbca6d-1606-436c-b6ab-4d2624085cd8 outcome=ok
+[xUnit.net 00:00:04.97]   Finished:    RetroIde.IntegrationTests (ID = 'bf759f5aeb8d7d80ee65061d5209b04dcab9244915d70121e81cbd6ac8e2072b')
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

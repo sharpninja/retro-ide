@@ -1,0 +1,4 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+2026-11-26T12:54:43.688292Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"`\\\"C:\\\\\\\\Users\\\\\\\\kingd\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Microsoft\\\\\\\\WindowsApps\\\\\\\\pwsh.exe\\\" -NoProfile -Command \\\"Get-Content -LiteralPath 'C:\\\\\\\\Users\\\\\\\\kingd\\\\\\\\.codex\\\\\\\\skills\\\\\\\\add-profile\\\\\\\\SKILL.md' -Raw\\\"` rejected: blocked by policy\")" }

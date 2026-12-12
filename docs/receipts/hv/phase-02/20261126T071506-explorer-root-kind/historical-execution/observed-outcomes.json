@@ -1,0 +1,230 @@
+[
+  {
+    "slice": "02A",
+    "file": "retro-phase02-explorer-red.log",
+    "originalWriteTime": "2026-11-26T03:44:18.1057876-06:00",
+    "sha256": "3f48af7a3e79854a32c3228a688d3481c77d65cd0794e9610d44e7b94ba95a74",
+    "result": [
+      "Failed!  - Failed:     3, Passed:     0, Skipped:     0, Total:     3, Duration: 83 ms - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.Same_name_files_remain_scoped_to_their_open_root",
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.Listing_is_lazy_and_unavailable_roots_do_not_poison_other_branches",
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.Saved_roots_keep_their_identity"
+    ]
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-explorer-green.log",
+    "originalWriteTime": "2026-11-26T03:45:30.8629203-06:00",
+    "sha256": "75bc433fcc5bed98f97b48a52c93ee4a6ac7e795a84485c433ee03d2dbd02549",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 125 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    28, Skipped:     0, Total:    28, Duration: 4 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-persistence-focused.log",
+    "originalWriteTime": "2026-11-26T03:53:00.9619045-06:00",
+    "sha256": "19efef0943a32efce84987e607a62a4209d1da491fa807e2919d7203a22459a9",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 161 ms - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.Invalid_state_and_cancelled_save_leave_a_recoverable_workspace"
+    ]
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-persistence-linux.log",
+    "originalWriteTime": "2026-11-26T03:54:52.5396318-06:00",
+    "sha256": "8cb4f57d3d10b0909e404191c73736e215665d8b5a872eea830cda12fe332176",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 207 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    30, Skipped:     0, Total:    30, Duration: 5 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-watch-focused.log",
+    "originalWriteTime": "2026-11-26T04:27:34.8729249-06:00",
+    "sha256": "0fb7f2ef415a6d1157f3ca93f224cacdee7fb78226c51a05a38108c9e6f14a65",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     8, Skipped:     0, Total:     9, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.External_changes_refresh_only_affected_expanded_branches"
+    ]
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-watch-focused2.log",
+    "originalWriteTime": "2026-11-26T04:28:51.8241606-06:00",
+    "sha256": "82c32c0e066cde78fe546af91ada2fa318c391dd04767b553dbcef0e832cd813",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     8, Skipped:     0, Total:     9, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.ExplorerWorkspaceTests.External_changes_refresh_only_affected_expanded_branches"
+    ]
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-watch-focused3.log",
+    "originalWriteTime": "2026-11-26T04:29:55.5971827-06:00",
+    "sha256": "ee2cd4de8580e07e02bbc0ed820e19cc8c5310ee272535b6d4264589515d1e08",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 3 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02A",
+    "file": "retro-phase02-watch-linux.log",
+    "originalWriteTime": "2026-11-26T04:31:11.3673952-06:00",
+    "sha256": "53bf64359ca0a820d0b6b18265c165feb834cbe88e3652e090bf72b8ea394757",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 193 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    35, Skipped:     0, Total:    35, Duration: 7 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-editor-probe.log",
+    "originalWriteTime": "2026-11-26T04:32:21.9665233-06:00",
+    "sha256": "070c75ea3fc30dda42471018bd1461e3709540aaa7fd98573c0913ac8a2eb306",
+    "result": [],
+    "failedCases": []
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-document-focused4.log",
+    "originalWriteTime": "2026-11-26T04:50:15.6268826-06:00",
+    "sha256": "d05541b4279c31c3ce8d744f4b7b5fea6edaed482c991ca7f2b7c9196335b8bf",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 17 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.DocumentRevisionTests.Opens_same_name_sources_in_separate_registered_editor_tabs"
+    ]
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-document-focused6.log",
+    "originalWriteTime": "2026-11-26T04:52:10.3767328-06:00",
+    "sha256": "71f9e7c4d8cce0bfe6adbf3c57d7aec86b21458fa110565a127577d6a9ba7a45",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 16 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.DocumentRevisionTests.Opens_same_name_sources_in_separate_registered_editor_tabs"
+    ]
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-document-focused7.log",
+    "originalWriteTime": "2026-11-26T04:52:51.1333887-06:00",
+    "sha256": "540ecaa99b60ea87f695d34a9a974b08c49b47311dbf1ecc050c13af310ba601",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     4, Skipped:     0, Total:     5, Duration: 4 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.DocumentRevisionTests.Opens_same_name_sources_in_separate_registered_editor_tabs"
+    ]
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-document-pointer.log",
+    "originalWriteTime": "2026-11-26T04:53:20.2388568-06:00",
+    "sha256": "d6e564c0cf2953013879a914c6331fad3e4d10639a18b1fc788411407e83bb99",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 2 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.DocumentRevisionTests.Opens_same_name_sources_in_separate_registered_editor_tabs"
+    ]
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-editor-linux.log",
+    "originalWriteTime": "2026-11-26T04:55:01.1694781-06:00",
+    "sha256": "d81d2f22049f9b5929b6c414de30b106742f33f77a232f5882bad37807216180",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 184 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    40, Skipped:     0, Total:    40, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02B",
+    "file": "retro-phase02-editor-ops-focused2.log",
+    "originalWriteTime": "2026-11-26T05:06:21.3113548-06:00",
+    "sha256": "ef253f5ed97c031b0c911c09bcd8cc8398d546934fe2c8362597a964bd0c7732",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     9, Skipped:     0, Total:     9, Duration: 5 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02C",
+    "file": "retro-phase02-locale-ui-tests.log",
+    "originalWriteTime": "2026-11-26T05:23:09.8681632-06:00",
+    "sha256": "dc8ce63dadbc58799fa67690f740badc0f343e2cc512a07a7295f623a675bcfc",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 129 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Failed!  - Failed:     1, Passed:    43, Skipped:     0, Total:    44, Duration: 9 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.WorkbenchDispatchTests.Menu_toolbar_and_shortcut_share_one_eligible_focus_command"
+    ]
+  },
+  {
+    "slice": "02C",
+    "file": "retro-phase02-locale-focused.log",
+    "originalWriteTime": "2026-11-26T05:24:15.918352-06:00",
+    "sha256": "9140a2c3cd26c95a62250b07a84fd52d730a02bf4c6901a51d8b64e50e73f2da",
+    "result": [
+      "Failed!  - Failed:     1, Passed:     2, Skipped:     0, Total:     3, Duration: 1 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": [
+      "RetroIde.IntegrationTests.LocalizationWorkflowTests.Language_change_refreshes_open_surfaces_and_persists_after_reopen"
+    ]
+  },
+  {
+    "slice": "02C",
+    "file": "retro-phase02-locale-ui-tests2.log",
+    "originalWriteTime": "2026-11-26T05:25:19.1674804-06:00",
+    "sha256": "e4c1ef157b74939aedfc1f6cf7833bb037ed024803602cdbcbfb4593fbf3dbee",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 221 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    47, Skipped:     0, Total:    47, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02C",
+    "file": "retro-phase02-locale-ui-tests3.log",
+    "originalWriteTime": "2026-11-26T05:26:49.08007-06:00",
+    "sha256": "615d1081d457a87281b0ec7733a81851d5ebcbaea3f4cfe513d0d9b49fd5e4d9",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 119 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    48, Skipped:     0, Total:    48, Duration: 11 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  },
+  {
+    "slice": "02C",
+    "file": "retro-phase02-locale-windows.log",
+    "originalWriteTime": "2026-11-26T05:29:41.4860793-06:00",
+    "sha256": "9185327331023d090098e32056c1462fce6b137d51e1ef711d64bac2ecfb8a46",
+    "result": [
+      "Passed!  - Failed:     0, Passed:     2, Skipped:     0, Total:     2, Duration: 116 ms - RetroIde.UnitTests.dll (net10.0)",
+      "Passed!  - Failed:     0, Passed:    48, Skipped:     0, Total:    48, Duration: 14 s - RetroIde.IntegrationTests.dll (net10.0)"
+    ],
+    "failedCases": []
+  }
+]

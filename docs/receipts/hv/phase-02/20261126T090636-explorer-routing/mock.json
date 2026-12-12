@@ -1,0 +1,37 @@
+{
+  "stage": "Independent mock before live binding or production delivery",
+  "started": "2026-11-26T09:06:36.4276025-06:00",
+  "finished": "2026-11-26T09:07:05.6655688-06:00",
+  "host": "LAB-OMARCHY",
+  "worktree": "/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first",
+  "baseCommit": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "archiveSha256": "269f4219f6ccf46fd8777d4a5ecb0e86b9103fda8986119fb0e2c1458557b5d2",
+  "test": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.cs",
+  "testSha256": "27c94c56c554662d79ba9a359ed8267847509895bffda8c90eb36f11e47c9c08",
+  "testRequirements": [
+    "TEST-RETRO-012#ac-test-explorer-mixed-roots"
+  ],
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerRoutingContractTests.Scripted_routing_accepts_the_contract_and_rejects_the_fault",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T090636-explorer-routing",
+    "--logger",
+    "trx;LogFileName=mock.trx"
+  ],
+  "runId": "8e39e47f-50e6-43c2-b4c9-ca8f3f1837cf",
+  "passed": 4,
+  "faultControls": [
+    "duplicate-root",
+    "wrong-branch",
+    "wrong-document",
+    "duplicate-document"
+  ],
+  "trx": "mock.trx",
+  "trxSha256": "08c74c0219b0bb2b6585cabed36f01bef7f73fe5511803338df1214d66d724a8"
+}

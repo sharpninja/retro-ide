@@ -1,0 +1,12 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Host PAYTON-LEGION2 session 0 verified 222 Linux-built files and bundle 0cabc585c197919cb8a1f2bd6b2c5a29fdca552926ac8e3c0c1e2c65f91d2fd8.
+RetroIde.UnitTests 2/2 TRX 93c0c4c4-2ada-430f-8209-6ef220f4d3b1
+RetroIde.IntegrationTests 57/57 TRX 395adcbe-55ec-4ae1-a92b-c5a9a49b0825
+Windows evidence archive SHA256 08b838bffe4747dd3de9dd521866eeaa07f73d3701cce9dedbb9dc4d6265ba21.
+Unhandled exception. System.InvalidOperationException: remote-control exited with 1. The archived log contains its output.
+   at Program.<>c__DisplayClass0_0.<<<Main>$>g__RunAsync|1>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Program.<Main>$(String[] args)
+   at Program.<Main>(String[] args)

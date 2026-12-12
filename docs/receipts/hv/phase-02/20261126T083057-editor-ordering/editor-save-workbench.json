@@ -1,0 +1,42 @@
+{
+  "stage": "Registered Avalonia document controller and real staged file write",
+  "started": "2026-11-26T08:37:21.7973304-06:00",
+  "finished": "2026-11-26T08:37:35.6528257-06:00",
+  "host": "LAB-OMARCHY",
+  "test": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.cs",
+  "testSha256": "4983c6816d3f72eec733c96df88af8046f5a609cf9d9c3e7ecfe30c90d0bd92a",
+  "binding": "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.Live.cs",
+  "bindingSha256": "69ba80acf22b1cd05b081396091539701fee8206f712c93fc5131bbe22de33ca",
+  "mockRunId": "ff495498-d337-49d9-be2f-ce82e9ed716f",
+  "mockFinished": "2026-11-26T08:31:06.9057987-06:00",
+  "redRunId": "755bc20f-9aa4-456c-b802-99b6bc90e67e",
+  "redFinished": "2026-11-26T08:33:42.0344881-06:00",
+  "source": "src/RetroIde.Application/Workspaces/ExplorerFeatures.cs",
+  "redSourceSha256": "1d0ef29d1bca7681b119a4f7c5ac9b5c55458c78da5c35037e4d2734080b5580",
+  "sourceSha256": "c3cf2a51a6be936838c43b95c08dfe1684d6049c4f4e0bdab63321cbdf693d0a",
+  "testRequirements": [
+    "TEST-RETRO-007#ac-test-controller-ownership",
+    "TEST-RETRO-011#ac-test-save-source"
+  ],
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--no-restore",
+    "--filter",
+    "FullyQualifiedName~Phase02EditorSaveContractTests|FullyQualifiedName~DocumentRevisionTests|FullyQualifiedName~WorkbenchDispatchTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T083057-editor-ordering",
+    "--logger",
+    "trx;LogFileName=editor-save-workbench.trx"
+  ],
+  "productionBaseline": "docs/receipts/hv/phase-02/20261126T071706-evidence/source.json",
+  "productionBaselineSha256": "5b15b149adf2eab7e0aee56a033fa95ceefa649acd04c3e41fcd0606a87ccbab",
+  "passing": 26,
+  "failed": 0,
+  "runId": "594566eb-4c8d-4f62-acc8-0abce848fcc3",
+  "trx": "editor-save-workbench.trx",
+  "trxSha256": "ed6be921e0e7673c8e024202c5f01d48150c7cf634a44491eb07ff842e301dfe"
+}

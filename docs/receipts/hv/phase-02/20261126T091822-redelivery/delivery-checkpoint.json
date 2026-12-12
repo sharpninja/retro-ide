@@ -1,0 +1,89 @@
+{
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "parent": "9281e43be89399c9b96f67e21b9313b22d174d72",
+  "recordedAt": "2026-11-26T09:22:38.2180147-06:00",
+  "testedSource": "ce068fa0ecbe0865748ece46eb189771b27f154ac5db34266936564c2b0fb17a",
+  "focusedRunId": "a6346759-2746-4580-b0c9-f33b731d54db",
+  "fixtureReproductionRunId": "06969153-9b5e-42b7-b090-db0227418ddd",
+  "scope": [
+    "Directory.Packages.props",
+    "docs/requirements/phase-02-test-criteria.yaml",
+    "eng/Verify-Phase01Trace.ps1",
+    "src/RetroIde.Application/FeatureOutcome.cs",
+    "src/RetroIde.Application/Localization/ILocalizationRegistration.cs",
+    "src/RetroIde.Application/Localization/LanguagePack.cs",
+    "src/RetroIde.Application/Localization/LocaleCatalog.cs",
+    "src/RetroIde.Application/Localization/LocalizationFeatures.cs",
+    "src/RetroIde.Application/Localization/LocalizedMessage.cs",
+    "src/RetroIde.Application/Localization/MessagePatternValidator.cs",
+    "src/RetroIde.Application/Localization/PackImageLoader.cs",
+    "src/RetroIde.Application/RetroIde.Application.csproj",
+    "src/RetroIde.Application/ViewContextContract.cs",
+    "src/RetroIde.Application/WorkbenchDispatch.cs",
+    "src/RetroIde.Application/Workspaces/DocumentContext.cs",
+    "src/RetroIde.Application/Workspaces/DocumentFeatures.cs",
+    "src/RetroIde.Application/Workspaces/DocumentSaveSnapshot.cs",
+    "src/RetroIde.Application/Workspaces/DocumentSearch.cs",
+    "src/RetroIde.Application/Workspaces/ExplorerFeatures.cs",
+    "src/RetroIde.Application/Workspaces/IExplorerRegistration.cs",
+    "src/RetroIde.Application/Workspaces/PreparedDocumentSave.cs",
+    "src/RetroIde.Application/Workspaces/SourcePosition.cs",
+    "src/RetroIde.Application/Workspaces/WorkspaceExplorer.cs",
+    "src/RetroIde.Application/Workspaces/WorkspaceExplorerStore.cs",
+    "src/RetroIde.Application/Workspaces/WorkspaceWatchSet.cs",
+    "src/RetroIde.Workbench/CommandPresentation.cs",
+    "src/RetroIde.Workbench/DockLayout.cs",
+    "src/RetroIde.Workbench/DocumentController.cs",
+    "src/RetroIde.Workbench/DocumentSurface.cs",
+    "src/RetroIde.Workbench/DocumentViewModel.cs",
+    "src/RetroIde.Workbench/ExplorerPane.cs",
+    "src/RetroIde.Workbench/ExplorerTreeNode.cs",
+    "src/RetroIde.Workbench/ExplorerViewModel.cs",
+    "src/RetroIde.Workbench/Program.cs",
+    "src/RetroIde.Workbench/Resources/en.json",
+    "src/RetroIde.Workbench/RetroIde.Workbench.csproj",
+    "src/RetroIde.Workbench/WorkbenchApp.cs",
+    "src/RetroIde.Workbench/WorkbenchCommands.cs",
+    "src/RetroIde.Workbench/WorkbenchController.cs",
+    "src/RetroIde.Workbench/WorkbenchLocalization.cs",
+    "src/RetroIde.Workbench/WorkbenchSession.cs",
+    "src/RetroIde.Workbench/WorkbenchText.cs",
+    "src/RetroIde.Workbench/WorkbenchViewModel.cs",
+    "src/RetroIde.Workbench/WorkbenchWindow.cs",
+    "tests/RetroIde.IntegrationTests/DocumentRevisionTests.cs",
+    "tests/RetroIde.IntegrationTests/ExplorerWorkspaceTests.cs",
+    "tests/RetroIde.IntegrationTests/LocalizationWorkflowTests.cs",
+    "tests/RetroIde.IntegrationTests/McpWorkbenchTransportTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02EditorSaveContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/WorkbenchDispatchTests.cs",
+    "tests/RetroIde.NativeTests/Phase02AttachmentTests.cs",
+    "tests/RetroIde.NativeTests/ProductionAttachmentTests.cs",
+    "tests/RetroIde.NativeTests/RemoteControlDockingTests.cs",
+    "tests/RetroIde.NativeTests/RemoteControlWorkflowTests.cs",
+    "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs",
+    "tests/Support/WorkbenchRemoteControl.cs"
+  ],
+  "pluginVerification": [
+    {
+      "file": "src/RetroIde.Application/Workspaces/ExplorerFeatures.cs",
+      "status": "succeeded"
+    },
+    {
+      "file": "src/RetroIde.Workbench/WorkbenchSession.cs",
+      "status": "succeeded"
+    },
+    {
+      "file": "tests/RetroIde.IntegrationTests/Phase02ExplorerRoutingContractTests.Live.cs",
+      "status": "succeeded"
+    },
+    {
+      "file": "tests/RetroIde.NativeTests/RemoteControlWorkflowTests.cs",
+      "status": "succeeded"
+    },
+    {
+      "file": "tests/RetroIde.UnitTests/ViewModelContextContractTests.cs",
+      "status": "succeeded"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="02c072e9-4f32-4965-a979-12416ac03670" name="@LAB-OMARCHY 2026-11-26 09:16:53" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T09:16:53.8861560-06:00" queuing="2026-11-26T09:16:53.8861561-06:00" start="2026-11-26T09:16:52.4442435-06:00" finish="2026-11-26T09:16:53.8963074-06:00" />
+  <TestSettings name="default" id="6374a87a-5237-4934-b812-b010ff440a49">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_09_16_53" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="471d4e10-ae0c-4481-940e-d648edc7a6c8" testId="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;wrong-formatting-culture&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0020498" startTime="2026-11-26T09:16:53.7209801-06:00" endTime="2026-11-26T09:16:53.7230720-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="471d4e10-ae0c-4481-940e-d648edc7a6c8" />
+    <UnitTestResult executionId="e3a77663-27d8-4814-9e4e-86f40ba454f6" testId="a8cdf082-7d81-2cd9-0e6e-584b24268140" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;skip-english&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000819" startTime="2026-11-26T09:16:53.7234269-06:00" endTime="2026-11-26T09:16:53.7235401-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e3a77663-27d8-4814-9e4e-86f40ba454f6" />
+    <UnitTestResult executionId="49ac8bd4-a2e7-42d2-8ffe-d3987d96f89c" testId="9e53e550-1823-649f-b2c4-2e8c654abfb2" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract" computerName="LAB-OMARCHY" duration="00:00:00.0026648" startTime="2026-11-26T09:16:53.7254859-06:00" endTime="2026-11-26T09:16:53.7425356-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49ac8bd4-a2e7-42d2-8ffe-d3987d96f89c">
+      <Output>
+        <ErrorInfo>
+          <Message>The workbench application did not expose the typed locale catalog.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract() in /home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.Live.cs:line 19
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="88a27020-a4de-4ba6-8d2b-ebf9c211616e" testId="83bc5ccf-3de5-5dc4-199e-adeff07177a0" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-image&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0000975" startTime="2026-11-26T09:16:53.7205840-06:00" endTime="2026-11-26T09:16:53.7207170-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88a27020-a4de-4ba6-8d2b-ebf9c211616e" />
+    <UnitTestResult executionId="58b0370e-5f24-4e48-a425-9af02fbd568f" testId="d9f77de2-09c7-2a89-9df0-650d7106ba8d" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;invalid-entry-unreported&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0274708" startTime="2026-11-26T09:16:53.6766249-06:00" endTime="2026-11-26T09:16:53.7132432-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="58b0370e-5f24-4e48-a425-9af02fbd568f" />
+    <UnitTestResult executionId="9e7b3648-baa0-4c6c-bf55-69d00ec7363f" testId="01511126-5a15-020b-92ee-35ad9a15b3ff" testName="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-text&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0020056" startTime="2026-11-26T09:16:53.7180113-06:00" endTime="2026-11-26T09:16:53.7201296-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e7b3648-baa0-4c6c-bf55-69d00ec7363f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;invalid-entry-unreported&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="d9f77de2-09c7-2a89-9df0-650d7106ba8d">
+      <Execution id="58b0370e-5f24-4e48-a425-9af02fbd568f" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-image&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="83bc5ccf-3de5-5dc4-199e-adeff07177a0">
+      <Execution id="88a27020-a4de-4ba6-8d2b-ebf9c211616e" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;skip-english&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="a8cdf082-7d81-2cd9-0e6e-584b24268140">
+      <Execution id="e3a77663-27d8-4814-9e4e-86f40ba454f6" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="9e53e550-1823-649f-b2c4-2e8c654abfb2">
+      <Execution id="49ac8bd4-a2e7-42d2-8ffe-d3987d96f89c" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Workbench_catalog_applies_the_typed_resource_contract" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;no-parent-text&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="01511126-5a15-020b-92ee-35ad9a15b3ff">
+      <Execution id="9e7b3648-baa0-4c6c-bf55-69d00ec7363f" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02LocalizationContractTests.Scripted_resources_distinguish_fallback_and_validation_faults(fault: &quot;wrong-formatting-culture&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa">
+      <Execution id="471d4e10-ae0c-4481-940e-d648edc7a6c8" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02LocalizationContractTests" name="Scripted_resources_distinguish_fallback_and_validation_faults" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="2f0e14c1-955f-7514-5ac4-b07d7c53f4fa" executionId="471d4e10-ae0c-4481-940e-d648edc7a6c8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8cdf082-7d81-2cd9-0e6e-584b24268140" executionId="e3a77663-27d8-4814-9e4e-86f40ba454f6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e53e550-1823-649f-b2c4-2e8c654abfb2" executionId="49ac8bd4-a2e7-42d2-8ffe-d3987d96f89c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="83bc5ccf-3de5-5dc4-199e-adeff07177a0" executionId="88a27020-a4de-4ba6-8d2b-ebf9c211616e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9f77de2-09c7-2a89-9df0-650d7106ba8d" executionId="58b0370e-5f24-4e48-a425-9af02fbd568f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="01511126-5a15-020b-92ee-35ad9a15b3ff" executionId="9e7b3648-baa0-4c6c-bf55-69d00ec7363f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="6" executed="6" passed="5" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.24]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.51]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.75]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:00.91]       The workbench application did not expose the typed locale catalog.
+[xUnit.net 00:00:00.91]       Stack Trace:
+[xUnit.net 00:00:00.91]         /home/sharpninja/github/retro-ide/.worktrees/phase02-test-first/tests/RetroIde.IntegrationTests/Phase02LocalizationContractTests.Live.cs(19,0): at RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract()
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.92]   Finished:    RetroIde.IntegrationTests (ID = 'a1ddfa2f896eaaea89f982523e7341dbe956083778b116d532b596a8f95af2d4')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T09:16:53.7524893-06:00">
+        <Text>[xUnit.net 00:00:00.90]     RetroIde.IntegrationTests.Phase02LocalizationContractTests.Workbench_catalog_applies_the_typed_resource_contract [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

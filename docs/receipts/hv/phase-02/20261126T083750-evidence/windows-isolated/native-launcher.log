@@ -1,0 +1,8 @@
+** WARNING: connection is not using a post-quantum key exchange algorithm.
+** This session may be vulnerable to "store now, decrypt later" attacks.
+** The server may need to be upgraded. See https://openssh.com/pq.html
+Host PAYTON-LEGION2 session 0 verified 222 Linux-built files and bundle 6422a7f3e06b935080cab054f8b7b12f85cf4d66a33b544c433e84eaea49838d.
+RetroIde.UnitTests 2/2 TRX 1be5b15e-ccb5-4755-ac18-26005ed57d12
+RetroIde.IntegrationTests 65/65 TRX 924f60f5-4ba2-489e-8fe4-c3085d916721
+Native RemoteControl passed on Windows.
+Windows evidence archive SHA256 7d4850e5a225a8f92970d53069b5ccf50f1586d088c2be5f70a692657bb17d68.

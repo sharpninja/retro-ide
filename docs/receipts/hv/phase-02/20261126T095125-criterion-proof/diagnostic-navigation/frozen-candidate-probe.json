@@ -1,0 +1,18 @@
+{
+  "stage": "Separate compatibility probe of the already reviewed frozen candidate",
+  "started": "2026-11-26T09:57:53.8092171-06:00",
+  "finished": "2026-11-26T09:58:02.3751169-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "preProductionBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "516f3aee-6617-4358-89f4-8d02a9d9e621",
+  "baselineRunId": "39845086-4cfe-461a-b88d-b7651a5d0c51",
+  "testFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs": "c8cc796ba7137ba95a911442e8ccf3c2534dcc34c419816b03d56ed02fc47e5b",
+    "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs": "555160e66f1cbe706f6a1936aa4e3bceba38e447f33faaf9035f2ec816b323ac"
+  },
+  "initialHarnessFailureSha256": "cdd2faf4fd3eb905d671ff0757d4bfeffe4ed22f99e02d7dafd7907c2b286630",
+  "passed": 5,
+  "runId": "b3d5574c-cc96-492d-85f8-b6f25e6730b0",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "0d95d9c1b8aa2af8b50b602ea2a29112ec7a08b0fdf47f6c099f3a7d85ac3462"
+}

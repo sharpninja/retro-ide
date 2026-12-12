@@ -1,0 +1,39 @@
+{
+  "stage": "Separate check of the already reviewed runtime",
+  "criterion": "TEST-RETRO-012#ac-test-explorer-mixed-roots",
+  "covers": [
+    "keyboard activation",
+    "pointer activation",
+    "reveal exact source",
+    "repeat open preserves identity"
+  ],
+  "started": "2026-11-26T10:23:48.2680245-06:00",
+  "finished": "2026-11-26T10:23:58.2849644-06:00",
+  "commit": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "acceptedBaseline": "772dc1404158b9d671290afd7db616c29558c0ca",
+  "referenceRunId": "5d2b4ebd-300c-4f51-a3cf-b09cd1b2ae50",
+  "baselineRunId": "fe51caa3-982b-4066-abe4-32a7fbeaeb7e",
+  "sourceFiles": {
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.cs": "63c6dc046fa14aaa4a34c032889e53f4beeb108bf20e7d7ac3d20b7b9ded0a44",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.Live.cs": "df0b6ad624ef654e6fbff45e88a8aadf3ce4d32da3c3dff51aef7e6ac9512906"
+  },
+  "passed": 5,
+  "failed": 0,
+  "skipped": 0,
+  "runId": "0a9f4e37-2c8d-45fa-ac9b-f4caf401d5a3",
+  "trx": "frozen-candidate-probe.trx",
+  "trxSha256": "f2365983ed70724bb1e3323af52c7175ffb6ad40b39a3bd3966e7c34a4c50324",
+  "command": [
+    "dotnet",
+    "test",
+    "tests/RetroIde.IntegrationTests",
+    "-c",
+    "Release",
+    "--filter",
+    "FullyQualifiedName~Phase02ExplorerGestureContractTests",
+    "--results-directory",
+    "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/explorer-activation",
+    "--logger",
+    "trx;LogFileName=frozen-candidate-probe.trx"
+  ]
+}

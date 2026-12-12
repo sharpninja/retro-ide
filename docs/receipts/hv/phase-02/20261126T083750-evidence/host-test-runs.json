@@ -1,0 +1,38 @@
+[
+  {
+    "file": "linux/RetroIde.UnitTests.trx",
+    "runId": "a3e6d532-af2b-4ecd-898c-2d12d91dda48",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "1d27a4059989dcfe4c9dba67d1894b454deedf143d5402a3bd73002d6d6b896d"
+  },
+  {
+    "file": "linux/RetroIde.IntegrationTests.trx",
+    "runId": "120575a4-5ac6-4e75-be38-157b7ff6316a",
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "b4ebdd2065982f6db06e6a0c4eb018032578c43bc9c29f95db7f753155faf35c"
+  },
+  {
+    "file": "windows-isolated/RetroIde.UnitTests.trx",
+    "runId": "1be5b15e-ccb5-4755-ac18-26005ed57d12",
+    "total": 2,
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "8e0e5702784c82cb5b69429a3780b65d9dd06bef4476e014e455b1ebd8dd4aff"
+  },
+  {
+    "file": "windows-isolated/RetroIde.IntegrationTests.trx",
+    "runId": "924f60f5-4ba2-489e-8fe4-c3085d916721",
+    "total": 65,
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "sha256": "b57cf994490f075aa35bdb34627e4a205b6be1a845dc71ec36adae61701118b5"
+  }
+]

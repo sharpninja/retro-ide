@@ -1,0 +1,31 @@
+{
+  "description": "Controlled test-sensitivity experiment on a copy after the original work. It records current behavior and cannot establish the original implementation chronology.",
+  "label": "02c-no-parent-fallback",
+  "test": "Partial_packs_resolve_text_and_images_with_diagnostics_for_invalid_entries",
+  "productionPath": "src/RetroIde.Application/Localization/LocaleCatalog.cs",
+  "removedBehavior": "if (_languages.TryGetValue(locale, out var pack))",
+  "replacement": "if (string.Equals(locale, tag, StringComparison.Ordinal) && _languages.TryGetValue(locale, out var pack))",
+  "testSha256": "ca4cdb39aed8c624a1deeb7fcc95b88d1a895677d93805a9554abbd5df18843d",
+  "runs": [
+    {
+      "stage": "red",
+      "sourceSha256": "2c8193ee5b235e0458c374dbaba5db74ffe93debcebdfe4cb3d4999a60cdaed6",
+      "started": "2026-11-26T07:50:55.7324653-06:00",
+      "completed": "2026-11-26T07:51:00.4393439-06:00",
+      "runId": "b0f67aa1-ebd4-4da2-afec-476651976cb7",
+      "result": "failed",
+      "runtimeFile": "02c-no-parent-fallback-red.trx",
+      "trxSha256": "1f5de16e12d4d9f901057311e1f818011410cba717deba39e58974da2cbb932d"
+    },
+    {
+      "stage": "green",
+      "sourceSha256": "6f3b6366756fc190fb90126a6647249dd2ff72a849e518a8618047c3885dee3d",
+      "started": "2026-11-26T07:51:00.4400527-06:00",
+      "completed": "2026-11-26T07:51:07.3418216-06:00",
+      "runId": "83a6df76-9d48-48d5-9e48-c8746ac79563",
+      "result": "passed",
+      "runtimeFile": "02c-no-parent-fallback-green.trx",
+      "trxSha256": "440af454012a800b557ba162c3e74ca4e4249694711ad3970f39ef66ab99c50c"
+    }
+  ]
+}

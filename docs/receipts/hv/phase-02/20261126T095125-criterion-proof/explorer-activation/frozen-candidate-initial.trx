@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="0601925f-09dc-4c1e-ac04-d0121b810dcb" name="@LAB-OMARCHY 2026-11-26 10:15:19" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-26T10:15:19.4716615-06:00" queuing="2026-11-26T10:15:19.4716616-06:00" start="2026-11-26T10:15:17.5373865-06:00" finish="2026-11-26T10:15:20.1465644-06:00" />
+  <TestSettings name="default" id="f1c2e1ce-8f4e-41fd-a571-0d13de6f11d0">
+    <Deployment runDeploymentRoot="_LAB-OMARCHY_2026-11-26_10_15_19" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="12ec4d54-d72c-4e8d-8dfc-2271d534c842" testId="b71f1415-3dcb-495f-76a8-0c4c4fe39df8" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;reveal-keeps-old-selection&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0019847" startTime="2026-11-26T10:15:18.8966945-06:00" endTime="2026-11-26T10:15:18.8987829-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="12ec4d54-d72c-4e8d-8dfc-2271d534c842" />
+    <UnitTestResult executionId="bb87d63d-ff9a-4ac0-b7dd-57faeeb3a0e1" testId="b09b932b-57fa-fe48-72f9-d427915ebc40" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity" computerName="LAB-OMARCHY" duration="00:00:00.8835182" startTime="2026-11-26T10:15:19.1315653-06:00" endTime="2026-11-26T10:15:20.0302568-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bb87d63d-ff9a-4ac0-b7dd-57faeeb3a0e1">
+      <Output>
+        <ErrorInfo>
+          <Message>The live workbench did not expose the Explorer tree for source gestures.</Message>
+          <StackTrace>   at RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity() in /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.Live.cs:line 38
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="541d8234-c92b-42b3-8f8b-bd39b3ceffad" testId="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-keyboard-file&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0012727" startTime="2026-11-26T10:15:18.8992824-06:00" endTime="2026-11-26T10:15:18.9005940-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="541d8234-c92b-42b3-8f8b-bd39b3ceffad" />
+    <UnitTestResult executionId="c646c516-4092-481a-96ed-2befc0f705f5" testId="5023702e-2b2c-3143-5075-58349f001473" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-pointer-root&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0010500" startTime="2026-11-26T10:15:18.9009815-06:00" endTime="2026-11-26T10:15:18.9020609-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c646c516-4092-481a-96ed-2befc0f705f5" />
+    <UnitTestResult executionId="ef3c6355-bef0-46c2-884f-66342a534850" testId="8a621f53-4039-e31f-6288-c81a5354ebf0" testName="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;duplicates-tab&quot;)" computerName="LAB-OMARCHY" duration="00:00:00.0439878" startTime="2026-11-26T10:15:18.8328430-06:00" endTime="2026-11-26T10:15:18.8879839-06:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ef3c6355-bef0-46c2-884f-66342a534850" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;duplicates-tab&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="8a621f53-4039-e31f-6288-c81a5354ebf0">
+      <Execution id="ef3c6355-bef0-46c2-884f-66342a534850" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;reveal-keeps-old-selection&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b71f1415-3dcb-495f-76a8-0c4c4fe39df8">
+      <Execution id="12ec4d54-d72c-4e8d-8dfc-2271d534c842" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-keyboard-file&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f">
+      <Execution id="541d8234-c92b-42b3-8f8b-bd39b3ceffad" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Reference_detects_activation_and_reveal_faults(fault: &quot;wrong-pointer-root&quot;)" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="5023702e-2b2c-3143-5075-58349f001473">
+      <Execution id="c646c516-4092-481a-96ed-2befc0f705f5" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Reference_detects_activation_and_reveal_faults" />
+    </UnitTest>
+    <UnitTest name="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity" storage="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/retroide.integrationtests/bin/release/net10.0/retroide.integrationtests.dll" id="b09b932b-57fa-fe48-72f9-d427915ebc40">
+      <Execution id="bb87d63d-ff9a-4ac0-b7dd-57faeeb3a0e1" />
+      <TestMethod codeBase="/home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/bin/Release/net10.0/RetroIde.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests" name="Explorer_tree_gestures_and_reveal_preserve_source_identity" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b71f1415-3dcb-495f-76a8-0c4c4fe39df8" executionId="12ec4d54-d72c-4e8d-8dfc-2271d534c842" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b09b932b-57fa-fe48-72f9-d427915ebc40" executionId="bb87d63d-ff9a-4ac0-b7dd-57faeeb3a0e1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2e0bc178-7212-4f9b-bdc6-e7febbd0e48f" executionId="541d8234-c92b-42b3-8f8b-bd39b3ceffad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5023702e-2b2c-3143-5075-58349f001473" executionId="c646c516-4092-481a-96ed-2befc0f705f5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a621f53-4039-e31f-6288-c81a5354ebf0" executionId="ef3c6355-bef0-46c2-884f-66342a534850" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="4" failed="1" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.14)
+[xUnit.net 00:00:00.25]   Discovering: RetroIde.IntegrationTests
+[xUnit.net 00:00:00.56]   Discovered:  RetroIde.IntegrationTests
+[xUnit.net 00:00:00.78]   Starting:    RetroIde.IntegrationTests
+[xUnit.net 00:00:02.07]       The live workbench did not expose the Explorer tree for source gestures.
+[xUnit.net 00:00:02.07]       Stack Trace:
+[xUnit.net 00:00:02.07]         /home/sharpninja/github/retro-ide/.worktrees/phase02-criterion-probe/tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.Live.cs(38,0): at RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity()
+[xUnit.net 00:00:02.07]         --- End of stack trace from previous location ---
+[xUnit.net 00:00:02.10]   Finished:    RetroIde.IntegrationTests (ID = 'bf759f5aeb8d7d80ee65061d5209b04dcab9244915d70121e81cbd6ac8e2072b')
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="LAB-OMARCHY" outcome="Error" timestamp="2026-11-26T10:15:20.0391661-06:00">
+        <Text>[xUnit.net 00:00:02.07]     RetroIde.IntegrationTests.Phase02ExplorerGestureContractTests.Explorer_tree_gestures_and_reveal_preserve_source_identity [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

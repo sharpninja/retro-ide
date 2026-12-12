@@ -1,0 +1,22 @@
+{
+  "candidate": "61a312ea5c20831600d1cfd25bc8772a547df672",
+  "testOnlyParent": "9039faeafd914097c10c6bf6b9597bcf6f585235",
+  "sourceEquivalentTo": "60457dc861dc3451da2b49145155c3d5d5e38141",
+  "addedTestFiles": [
+    "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02DiagnosticNavigationContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02EditorBufferContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerGestureContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerPersistenceContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02ExplorerWatcherContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02LiveLanguageContractTests.cs",
+    "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.Live.cs",
+    "tests/RetroIde.IntegrationTests/Phase02PackValidationContractTests.cs"
+  ],
+  "proofManifest": "/home/sharpninja/github/retro-ide/docs/receipts/hv/phase-02/20261126T095125-criterion-proof/all-criterion-proofs.json"
+}

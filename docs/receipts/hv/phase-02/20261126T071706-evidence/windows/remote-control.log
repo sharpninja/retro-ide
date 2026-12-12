@@ -1,0 +1,25 @@
+Native RemoteControl opened same-name files from mixed roots, edited and found source text, preserved the editor across float and redock, saved, and revealed the exact root-relative source.
+Native RemoteControl verified localized text, icon, accessible names, unchanged shortcut, and RTL in docked and floating windows and restored language and Explorer state on reopen (HWND).
+RemoteControl dispatched output during a pending Registers block, revision 1 -> 2.
+RemoteControl rendered HWND during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl dispatched explorer during a pending Registers block, revision 4 -> 5.
+RemoteControl rendered HWND during a block, verified the Wait overlay and an available command, and exercised overlapping success, cancellation, and failure.
+RemoteControl focused Registers once and verified a native Dock float and redock. Main: HWND; float: HWND. No desktop input was used.
+Production desktops selected PID=44196, WorkbenchAddress { ViewKey = 3af5ddda-9d69-4aea-b6f3-896b6d23c314, WorkspaceId = b056e57d-c6fe-470e-b8ef-7804a00b5d46, ActiveToolId = , WorkbenchRevision = 0 }; other PID=22168, WorkbenchAddress { ViewKey = ffb421c4-cf79-4527-904f-d1b7cf476bee, WorkspaceId = 048ac913-c009-47cf-b312-21decf77f95a, ActiveToolId = , WorkbenchRevision = 0 }.
+RemoteControl's production toolbar focused Registers at revision 2.
+HTTP and stdio focused Registers at revisions 4, 6.
+Wrong endpoint returned HTTP 401. Both selected clients rejected the other workspace and its context stayed unchanged.
+System.InvalidOperationException: editor_save_document expected ok, got {"operationId":"60f5a213-1dcb-4544-9f60-9f51a34a3a99","code":"save_failed","summary":"Unable to replace the source file."}.
+   at RetroIde.NativeTests.Phase02AttachmentTests.Require(Boolean condition, String message)
+   at RetroIde.NativeTests.Phase02AttachmentTests.CallAsync(McpClient client, String name, Dictionary`2 arguments, String expected, CancellationToken token)
+   at RetroIde.NativeTests.Phase02AttachmentTests.WriteAsync(McpClient client, String name, Object input, CancellationToken token)
+   at RetroIde.NativeTests.Phase02AttachmentTests.VerifyDocumentAsync(McpClient writer, McpClient reader, DocumentContext original, String path, CancellationToken token)
+   at RetroIde.NativeTests.Phase02AttachmentTests.ExerciseAsync(McpClient writer, McpClient reader, McpClient other, String fixture, String kind, String locale, CancellationToken token)
+   at RetroIde.NativeTests.Phase02AttachmentTests.RunAsync(McpClient http, McpClient stdio, McpClient other, String fixture, CancellationToken token)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.ProductionAttachmentTests.RunAsync(Boolean useNativeShortcut)
+   at RetroIde.NativeTests.NativeDockingTests.Main(String[] args)
