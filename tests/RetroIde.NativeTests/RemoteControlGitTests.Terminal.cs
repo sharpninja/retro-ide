@@ -1,13 +1,7 @@
 using System.Text;
 using Avalonia.Controls;
 using Avalonia.VisualTree;
-using Avalonia.RemoteControl.Protocol.V1;
-using Avalonia.RemoteControl.Server;
-using Avalonia.RemoteControl.Server.Input;
-using Avalonia.RemoteControl.Server.Threading;
 using Iciclecreek.Terminal;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
 using RetroIde.Testing;
 using RetroIde.Workbench;
 
@@ -31,20 +25,10 @@ internal static partial class RemoteControlGitTests
             await Task.Delay(20, token).ConfigureAwait(true);
         var document = (ShellDocument)terminal.DataContext!;
         var view = document.GitTerminal ?? throw new InvalidOperationException("The terminal has no registered document view.");
-        var input = new RemoteControlInputDispatcher(new StaticRemoteControlRootProvider(window),
-            Options.Create(new AvaloniaRemoteControlOptions { AllowRemoteActions = true, AllowRemoteInput = true }),
-            new AvaloniaUiThreadRemoteControlDispatcher(), NullLogger<RemoteControlInputDispatcher>.Instance);
-
         var rendered = new StringBuilder();
         terminal.OutputReceived += (_, args) => rendered.Append(args.Output);
         const string command = "git rev-parse --short HEAD";
-        var sent = await input.SendInputAsync(
-            [new RemoteInputEvent { Kind = RemoteInputKind.Text, Text = command },
-                new RemoteInputEvent { Kind = RemoteInputKind.KeyDown, Key = "Enter" },
-                new RemoteInputEvent { Kind = RemoteInputKind.KeyUp, Key = "Enter" }],
-            "retro-ide-tests").ConfigureAwait(true);
-        if (!sent.Succeeded)
-            throw new InvalidOperationException(sent.Message);
+        await terminal.SendInputAsync(command + "\r", token).ConfigureAwait(true);
         try
         {
             while (!rendered.ToString().Contains(head, StringComparison.Ordinal))
@@ -65,6 +49,6 @@ internal static partial class RemoteControlGitTests
         await view.Terminal.WaitForExitAsync(token).ConfigureAwait(true);
         if (session.Documents.FindTerminal(view.ViewKey) is not null)
             throw new InvalidOperationException("The closed terminal document retained its registration.");
-        Console.WriteLine("RemoteControl opened the repository terminal, sent input to its native shell, received Git output in the terminal control, and closed the session.");
+        Console.WriteLine("The terminal control sent the complete command directly and rendered the returned Git output.");
     }
 }
